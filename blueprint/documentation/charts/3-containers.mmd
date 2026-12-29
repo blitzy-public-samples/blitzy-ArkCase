@@ -1,0 +1,75 @@
+---
+title: Logical containers of the proposed ServiceNow target
+config:
+  look: classic
+  theme: base
+  themeCSS: >-
+    .nodeLabel, .edgeLabel, .cluster-label, .flowchartTitleText { font-family: Arial, sans-serif; }
+    .cluster-label .nodeLabel { font-size: 16px; }
+    .cluster-label foreignObject { overflow: visible; }
+    .cluster[id$="-app"] .cluster-label p { width: 104px; white-space: normal; transform: translateX(-32%); }
+    .cluster[id$="-network"] .cluster-label p { transform: translateX(80%); }
+  themeVariables:
+    fontFamily: 'Arial, sans-serif'
+    fontSize: '18px'
+    lineColor: '#333333'
+    edgeLabelBackground: '#FFFFFF'
+    titleColor: '#111111'
+  flowchart:
+    htmlLabels: true
+    wrappingWidth: 166
+    nodeSpacing: 18
+    rankSpacing: 10
+    padding: 7
+    curve: linear
+---
+flowchart TB
+    accTitle: Logical containers of the proposed ServiceNow target
+    accDescr: Staff use platform single sign-on. Their platform session carries Complaints reads and writes from Case workspace to Scoped Scripted REST, which checks role and record access before dispatching. The portal uses its own sign-in, and the intake adapter uses an integration account. Both enter Scoped Scripted REST separately from the workspace. The MID Server reaches the directory and calendar. It reaches the content repository only during coexistence, and bridges to ArkCase only then and when a callable interface is ready.
+
+    staff["Staff users"]
+    portal["Connected portal<br/>Separate sign-in"]
+    capture["Capture system<br/>and intake adapter"]
+    sso["Platform single<br/>sign-on (SSO)"]
+
+    subgraph app["Scoped app: x_arkcase"]
+        workspace["Case workspace"]
+        rest["Scoped<br/>Scripted REST"]
+        logic["Rules and server logic<br/>Business Rules<br/>and Script Includes"]
+        workflow["Flows and tasks<br/>Flow Designer"]
+        records["Records and<br/>attachments"]
+    end
+
+    search["Platform search<br/>and events"]
+    integrations["Integration services<br/>IntegrationHub<br/>Email and notifications"]
+
+    subgraph network["Customer network"]
+        mid["MID Server"]
+        services["On-premises services<br/>Directory, calendar;<br/>repository during<br/>coexistence"]
+        arkcase["ArkCase<br/>During coexistence"]
+    end
+
+    staff -->|Signs in| sso
+    sso -->|Staff session| workspace
+    portal -->|Submits requests| rest
+    capture -->|Uses integration account| rest
+    workspace -->|Complaints reads and writes| rest
+    rest -->|Checks and dispatches| logic
+    logic -->|Starts flows| workflow
+    logic -->|Reads and saves| records
+    logic -->|Queries and publishes| search
+    integrations ---|Flow connectors| workflow
+    integrations -->|Private connections| mid
+    mid -->|Connects| services
+    mid <-.->|Typed bridge when ready| arkcase
+
+    classDef scoped fill:#0072B2,stroke:#005582,color:#FFFFFF
+    classDef shared fill:#BFBFBF,stroke:#333333,color:#111111
+    classDef external fill:#E69F00,stroke:#333333,color:#111111
+    classDef conditional fill:#F0E442,stroke:#333333,stroke-dasharray:6 4,color:#111111
+    class workspace,rest,logic,workflow,records scoped
+    class sso,search,integrations,mid,services shared
+    class staff,portal,capture external
+    class arkcase conditional
+    style app fill:none,stroke:#0072B2,stroke-width:2px,color:#111111
+    style network fill:none,stroke:#333333,stroke-dasharray:6 4,color:#111111

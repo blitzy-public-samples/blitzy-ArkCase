@@ -1,0 +1,44 @@
+---
+title: Classification of planned parity cases
+config:
+  theme: base
+  look: classic
+  layout: dagre
+  htmlLabels: false
+  themeCSS: 'text { font-family: Arial, sans-serif; }'
+  themeVariables:
+    fontFamily: 'Arial, sans-serif'
+    fontSize: '20px'
+    lineColor: '#333333'
+    edgeLabelBackground: '#FFFFFF'
+  flowchart:
+    nodeSpacing: 24
+    rankSpacing: 36
+    padding: 10
+    wrappingWidth: 230
+    minNodeWidth: 100
+    curve: linear
+---
+flowchart TB
+    accTitle: Classification of planned parity cases
+    accDescr: Choose matches if the plan keeps ArkCase behavior. Choose replaced if standard platform behavior takes its place, subject to customer confirmation. Otherwise, name the planned deviation as an intended difference.
+
+    sameBehavior{"Match ArkCase<br/>behavior?"}
+    standardBehavior{"Standard platform<br/>replacement?"}
+    matches["matches<br/>Expect the recorded behavior"]
+    replaced["replaced<br/>Requires customer confirmation"]
+    intendedDifference["intended difference<br/>Name the planned deviation"]
+
+    sameBehavior -->|Yes| matches
+    sameBehavior -->|No| standardBehavior
+    standardBehavior -->|Yes| replaced
+    standardBehavior -->|No| intendedDifference
+
+    classDef decision fill:#BFBFBF,stroke:#333333,color:#111111
+    classDef match fill:#0072B2,stroke:#333333,color:#FFFFFF
+    classDef confirmation fill:#F0E442,stroke:#333333,color:#111111
+    classDef deviation fill:#E69F00,stroke:#333333,color:#111111
+    class sameBehavior,standardBehavior decision
+    class matches match
+    class replaced confirmation
+    class intendedDifference deviation

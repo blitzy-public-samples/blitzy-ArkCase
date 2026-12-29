@@ -1,0 +1,99 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Modules by domain and assigned phase",
+    "subtitle": [
+      "Phase assignments are design intent. Where both apply, the labels list Complaints first.",
+      "Shared platform is a roll-up, not a capability domain."
+    ],
+    "anchor": "start"
+  },
+  "description": "Unique modules by domain and planned phase. Complaints starts the stack; domain-wave modules follow. Shared platform is a roll-up.",
+  "background": "white",
+  "width": 395,
+  "height": {"step": 27},
+  "padding": 10,
+  "data": {
+    "values": [
+      {"domain": "Case management", "complaints": 2, "domain_waves": 13, "total": 15},
+      {"domain": "External request integration", "complaints": 0, "domain_waves": 2, "total": 2},
+      {"domain": "Discovery", "complaints": 0, "domain_waves": 1, "total": 1},
+      {"domain": "Oversight", "complaints": 0, "domain_waves": 5, "total": 5},
+      {"domain": "Operational visibility", "complaints": 0, "domain_waves": 7, "total": 7},
+      {"domain": "Case support", "complaints": 0, "domain_waves": 1, "total": 1},
+      {"domain": "Reference data", "complaints": 0, "domain_waves": 5, "total": 5},
+      {"domain": "Shared platform", "complaints": 0, "domain_waves": 55, "total": 55},
+      {"domain": "Access administration", "complaints": 0, "domain_waves": 11, "total": 11},
+      {"domain": "Content management", "complaints": 0, "domain_waves": 24, "total": 24},
+      {"domain": "Work management", "complaints": 0, "domain_waves": 8, "total": 8},
+      {"domain": "Privacy/SAR extension", "complaints": 0, "domain_waves": 1, "total": 1},
+      {"domain": "Financial support", "complaints": 0, "domain_waves": 6, "total": 6},
+      {"domain": "U.S. Government FOIA extension", "complaints": 0, "domain_waves": 2, "total": 2}
+    ]
+  },
+  "encoding": {
+    "y": {
+      "field": "domain",
+      "type": "nominal",
+      "sort": [
+        "Case management", "External request integration", "Discovery", "Oversight",
+        "Operational visibility", "Case support", "Reference data", "Shared platform",
+        "Access administration", "Content management", "Work management",
+        "Privacy/SAR extension", "Financial support", "U.S. Government FOIA extension"
+      ],
+      "axis": {"title": null, "labelLimit": 210, "labelPadding": 8, "ticks": false, "domain": false}
+    }
+  },
+  "layer": [
+    {
+      "transform": [
+        {"fold": ["complaints", "domain_waves"], "as": ["phase_key", "modules"]},
+        {"filter": "datum.modules > 0"},
+        {"calculate": "datum.phase_key === 'complaints' ? 'Complaints' : 'Domain waves 1 to 4'", "as": "phase"},
+        {"calculate": "datum.phase_key === 'complaints' ? 0 : 1", "as": "phase_order"}
+      ],
+      "mark": {"type": "bar", "size": 17, "stroke": "white", "strokeWidth": 1},
+      "encoding": {
+        "x": {
+          "field": "modules",
+          "type": "quantitative",
+          "stack": "zero",
+          "axis": {"title": "Modules", "tickMinStep": 1}
+        },
+        "color": {
+          "field": "phase",
+          "type": "nominal",
+          "scale": {"domain": ["Complaints", "Domain waves 1 to 4"], "range": ["#E69F00", "#0072B2"]},
+          "legend": {"title": null, "orient": "top", "direction": "horizontal"}
+        },
+        "order": {"field": "phase_order", "type": "quantitative", "sort": "ascending"},
+        "tooltip": [
+          {"field": "domain", "type": "nominal", "title": "Domain or roll-up"},
+          {"field": "phase", "type": "nominal", "title": "Assigned phase"},
+          {"field": "modules", "type": "quantitative", "title": "Modules", "format": ",d"},
+          {"field": "total", "type": "quantitative", "title": "Group total", "format": ",d"}
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "calculate": "datum.complaints > 0 && datum.domain_waves > 0 ? format(datum.complaints, ',d') + ' + ' + format(datum.domain_waves, ',d') : datum.complaints > 0 ? format(datum.complaints, ',d') + ' (Complaints)' : datum.domain_waves > 0 ? format(datum.domain_waves, ',d') + ' (Domain waves 1 to 4)' : format(datum.total, ',d')",
+          "as": "count_label"
+        }
+      ],
+      "mark": {"type": "text", "align": "left", "dx": 5, "fontSize": 12, "fontWeight": "bold", "aria": false},
+      "encoding": {
+        "x": {"field": "total", "type": "quantitative"},
+        "text": {"field": "count_label", "type": "nominal"}
+      }
+    }
+  ],
+  "config": {
+    "font": "sans-serif",
+    "view": {"stroke": null},
+    "axis": {"labelFontSize": 12, "titleFontSize": 12, "gridColor": "#BFBFBF", "gridOpacity": 0.45},
+    "legend": {"labelFontSize": 12},
+    "title": {"fontSize": 16, "subtitleFontSize": 12, "offset": 10}
+  }
+}

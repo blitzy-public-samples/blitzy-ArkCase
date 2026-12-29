@@ -1,0 +1,55 @@
+---
+title: Proposed adoption flow for one case type
+config:
+  theme: base
+  themeCSS: '.nodeLabel, .edgeLabel, .flowchartTitleText { font-family: Arial, sans-serif; } .edge-pattern-dotted { stroke-dasharray: 3 3 !important; }'
+  themeVariables:
+    fontFamily: 'Arial, sans-serif'
+    fontSize: '18px'
+    lineColor: '#333333'
+    edgeLabelBackground: '#FFFFFF'
+  flowchart:
+    htmlLabels: false
+    nodeSpacing: 24
+    rankSpacing: 38
+    padding: 10
+    wrappingWidth: 320
+    curve: linear
+---
+flowchart TB
+    accTitle: Proposed adoption flow for one case type
+    accDescr: Adoption follows the code gate, production approval and a successful rollback rehearsal. M-06 proves data tooling on test data and changes no live ownership. No case type starts live transfer before whole-system cutover readiness (M-08). Retirement follows live reconciliation, rollback verification and customer acceptance for the case type. Rollback to ArkCase requires a reconciled delta.
+
+    arkcase(["Case type on ArkCase"])
+    adoption{{"Code gate passed,<br/>production approved and<br/>rollback rehearsal passed?"}}
+    coexistence["Adopted on ServiceNow<br/>Coexists with ArkCase"]
+    tooling["M-06: Data tooling on test<br/>Live ownership unchanged"]
+    readiness[/"Whole-system cutover<br/>readiness (M-08) met?"\]
+    acceptance{{"Live transfer reconciled,<br/>rollback verified and<br/>customer acceptance received?"}}
+    retirement(["Retire ArkCase for this case type"])
+    recovery{{"Recoverable delta<br/>reconciled in ArkCase?"}}
+    hold["Stop this step<br/>Keep ArkCase in service"]
+
+    arkcase --> adoption
+    adoption -->|All met| coexistence
+    coexistence --> readiness
+    tooling -.->|Prerequisite only| readiness
+    readiness -->|Yes: start live transfer| acceptance
+    acceptance -->|All met| retirement
+    coexistence -.->|Rollback requested| recovery
+    recovery -.->|Yes: return to ArkCase| arkcase
+    adoption -.->|Any unmet| hold
+    readiness -.->|No| hold
+    acceptance -.->|Any unmet| hold
+    recovery -.->|No: block rollback| hold
+
+    classDef legacy fill:#E69F00,stroke:#333333,color:#111111;
+    classDef target fill:#0072B2,stroke:#005984,color:#FFFFFF;
+    classDef gate fill:#F0E442,stroke:#333333,color:#111111;
+    classDef shared fill:#F0E442,stroke:#333333,stroke-width:3px,color:#111111;
+    classDef paused fill:#BFBFBF,stroke:#333333,color:#111111;
+    class arkcase legacy;
+    class coexistence,retirement target;
+    class adoption,acceptance,recovery gate;
+    class readiness shared;
+    class tooling,hold paused;

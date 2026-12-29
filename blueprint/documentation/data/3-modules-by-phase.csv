@@ -1,0 +1,144 @@
+module,domain,wave,phase,fit_class,source_files,lines
+acm-plugins/acm-default-plugins/acm-complaint-plugin,Case management,Sample,Complaints,configure,118,14024
+acm-forms/acm-form-close-complaint,Case management,Sample,Complaints,configure,10,1080
+acm-plugins/acm-default-plugins/acm-case-file-plugin,Case management,Wave 1,Domain waves 1 to 4,configure,162,17140
+acm-plugins/acm-default-plugins/acm-object-association-plugin,Case management,Wave 1,Domain waves 1 to 4,configure,25,1983
+acm-forms/acm-form-plain-configuration,Case management,Wave 1,Domain waves 1 to 4,configure,7,1000
+acm-services/acm-service-note,Case management,Wave 1,Domain waves 1 to 4,configure,21,2103
+acm-forms/acm-form-case-file,Case management,Wave 1,Domain waves 1 to 4,configure,9,1300
+acm-forms/acm-form-project,Case management,Wave 1,Domain waves 1 to 4,configure,11,1217
+acm-forms/acm-form-change-case-status,Case management,Wave 1,Domain waves 1 to 4,configure,7,721
+acm-forms/acm-form-electronic-communication,Case management,Wave 1,Domain waves 1 to 4,configure,5,547
+acm-forms/acm-form-report-of-investigation,Case management,Wave 1,Domain waves 1 to 4,configure,11,1006
+acm-services/acm-service-milestone,Case management,Wave 1,Domain waves 1 to 4,configure,9,601
+acm-forms/acm-form-plain,Case management,Wave 1,Domain waves 1 to 4,configure,6,426
+acm-plugins/acm-extra-plugins/acm-personnel-security-plugin,Case management,Wave 1,Domain waves 1 to 4,configure,11,1749
+acm-services/acm-service-object-change-status,Case management,Wave 1,Domain waves 1 to 4,configure,4,193
+acm-services/acm-service-portal-gateway,External request integration,Wave 1,Domain waves 1 to 4,custom,46,3854
+acm-services/acm-service-message-broker,External request integration,Wave 1,Domain waves 1 to 4,custom,7,744
+acm-services/acm-service-search,Discovery,Wave 1,Domain waves 1 to 4,out of the box,94,10780
+acm-services/acm-service-object-history,Oversight,Wave 1,Domain waves 1 to 4,out of the box,16,1320
+acm-services/acm-service-audit,Oversight,Wave 1,Domain waves 1 to 4,out of the box,30,3704
+acm-services/acm-service-history,Oversight,Wave 1,Domain waves 1 to 4,out of the box,5,434
+acm-plugins/acm-default-plugins/acm-analytics-audit-plugin,Oversight,Wave 1,Domain waves 1 to 4,out of the box,1,14
+acm-plugins/acm-default-plugins/acm-audit-plugin,Oversight,Wave 1,Domain waves 1 to 4,out of the box,10,967
+acm-services/acm-service-state-of-arkcase,Operational visibility,Wave 1,Domain waves 1 to 4,configure,15,985
+acm-tool-integrations/acm-report-configuration,Operational visibility,Wave 1,Domain waves 1 to 4,configure,11,890
+acm-plugins/acm-default-plugins/acm-report-plugin,Operational visibility,Wave 1,Domain waves 1 to 4,configure,33,4063
+acm-plugins/acm-default-plugins/acm-state-of-arkcase-plugin,Operational visibility,Wave 1,Domain waves 1 to 4,configure,6,378
+acm-plugins/acm-default-plugins/acm-analytics-plugin,Operational visibility,Wave 1,Domain waves 1 to 4,configure,3,186
+acm-plugins/acm-default-plugins/acm-dashboard-plugin,Operational visibility,Wave 1,Domain waves 1 to 4,configure,76,6898
+acm-plugins/acm-default-plugins/acm-phone-home-plugin,Operational visibility,Wave 1,Domain waves 1 to 4,configure,5,270
+acm-plugins/acm-default-plugins/acm-consultation-plugin,Case support,Wave 1,Domain waves 1 to 4,configure,77,8907
+acm-plugins/acm-default-plugins/acm-person-plugin,Reference data,Wave 1,Domain waves 1 to 4,configure,144,17227
+acm-plugins/acm-default-plugins/acm-addressable-plugin,Reference data,Wave 1,Domain waves 1 to 4,configure,29,2679
+acm-services/acm-service-tag,Reference data,Wave 1,Domain waves 1 to 4,configure,35,2945
+acm-plugins/acm-default-plugins/acm-category-plugin,Reference data,Wave 1,Domain waves 1 to 4,configure,14,1795
+acm-services/acm-service-suggestion,Reference data,Wave 1,Domain waves 1 to 4,configure,8,570
+acm-core-api,Shared platform,Wave 2,Domain waves 1 to 4,custom,55,3415
+acm-services/acm-service-pipeline,Shared platform,Wave 2,Domain waves 1 to 4,custom,8,547
+acm-tool-integrations/acm-spring-data-source,Shared platform,Wave 2,Domain waves 1 to 4,custom,62,3958
+acm-services/acm-service-data,Shared platform,Wave 2,Domain waves 1 to 4,custom,8,439
+acm-services/acm-service-form-configuration,Shared platform,Wave 2,Domain waves 1 to 4,custom,37,4394
+acm-tool-integrations/acm-object-converter,Shared platform,Wave 2,Domain waves 1 to 4,custom,16,1357
+acm-services/acm-service-notification,Shared platform,Wave 2,Domain waves 1 to 4,custom,71,8288
+acm-tool-integrations/acm-configuration,Shared platform,Wave 2,Domain waves 1 to 4,custom,56,5552
+acm-services/acm-service-email,Shared platform,Wave 2,Domain waves 1 to 4,custom,57,5052
+acm-tool-integrations/acm-camel-context-manager,Shared platform,Wave 2,Domain waves 1 to 4,custom,48,3601
+acm-web,Shared platform,Wave 2,Domain waves 1 to 4,custom,23,1773
+acm-tool-integrations/acm-encryption,Shared platform,Wave 2,Domain waves 1 to 4,custom,13,1777
+acm-tool-integrations/acm-spring-context-holder,Shared platform,Wave 2,Domain waves 1 to 4,custom,6,548
+acm-services/acm-service-config,Shared platform,Wave 2,Domain waves 1 to 4,custom,35,4114
+acm-services/acm-service-plugin-manager,Shared platform,Wave 2,Domain waves 1 to 4,custom,18,1369
+acm-services/acm-service-object-lock,Shared platform,Wave 2,Domain waves 1 to 4,custom,24,2774
+acm-services/acm-service-labels,Shared platform,Wave 2,Domain waves 1 to 4,custom,8,1090
+acm-tool-integrations/acm-quartz-scheduler,Shared platform,Wave 2,Domain waves 1 to 4,custom,14,1804
+acm-services/acm-service-data-update,Shared platform,Wave 2,Domain waves 1 to 4,custom,48,4589
+acm-tool-integrations/acm-files-folder-watcher,Shared platform,Wave 2,Domain waves 1 to 4,custom,29,2551
+acm-tool-integrations/acm-drools-rule-monitor,Shared platform,Wave 2,Domain waves 1 to 4,custom,6,404
+acm-tool-integrations/acm-email,Shared platform,Wave 2,Domain waves 1 to 4,custom,5,657
+acm-tool-integrations/acm-object-data-processing-api,Shared platform,Wave 2,Domain waves 1 to 4,custom,6,381
+acm-tool-integrations/acm-object-diff,Shared platform,Wave 2,Domain waves 1 to 4,custom,24,2324
+acm-services/acm-service-object-title,Shared platform,Wave 2,Domain waves 1 to 4,custom,7,290
+acm-tool-integrations/acm-files-property-file-manager,Shared platform,Wave 2,Domain waves 1 to 4,custom,4,426
+acm-services/acm-service-sequence-manager,Shared platform,Wave 2,Domain waves 1 to 4,custom,46,4834
+acm-tool-integrations/acm-reload-properties,Shared platform,Wave 2,Domain waves 1 to 4,custom,2,69
+(root),Shared platform,Wave 2,Domain waves 1 to 4,custom,5,2285
+acm-forms,Shared platform,Wave 2,Domain waves 1 to 4,custom,1,26
+acm-jmeter,Shared platform,Wave 2,Domain waves 1 to 4,custom,2,2328
+acm-plugins,Shared platform,Wave 2,Domain waves 1 to 4,custom,1,19
+acm-plugins/acm-default-plugins,Shared platform,Wave 2,Domain waves 1 to 4,custom,1,37
+acm-plugins/acm-default-plugins/acm-object-lock-plugin,Shared platform,Wave 2,Domain waves 1 to 4,custom,4,441
+acm-plugins/acm-extra-plugins,Shared platform,Wave 2,Domain waves 1 to 4,custom,1,21
+acm-plugins/acm-plugins-samples,Shared platform,Wave 2,Domain waves 1 to 4,custom,1,18
+acm-plugins/acm-plugins-samples/armedia-blog-plugin,Shared platform,Wave 2,Domain waves 1 to 4,custom,4,102
+acm-plugins/acm-plugins-samples/hello-world-plugin,Shared platform,Wave 2,Domain waves 1 to 4,custom,4,101
+acm-services,Shared platform,Wave 2,Domain waves 1 to 4,custom,1,75
+acm-services/acm-service-arkcase-identifier,Shared platform,Wave 2,Domain waves 1 to 4,custom,13,799
+acm-services/acm-service-configuration,Shared platform,Wave 2,Domain waves 1 to 4,custom,5,215
+acm-services/acm-service-email-smtp,Shared platform,Wave 2,Domain waves 1 to 4,custom,10,1559
+acm-services/acm-service-frevvo-forms,Shared platform,Wave 2,Domain waves 1 to 4,custom,8,1205
+acm-services/acm-service-subscription,Shared platform,Wave 2,Domain waves 1 to 4,custom,34,3266
+acm-standard-applications,Shared platform,Wave 2,Domain waves 1 to 4,custom,1,19
+acm-standard-applications/arkcase,Shared platform,Wave 2,Domain waves 1 to 4,custom,1428,127620
+acm-tool-integrations,Shared platform,Wave 2,Domain waves 1 to 4,custom,1,45
+acm-tool-integrations/acm-activemq-configuration,Shared platform,Wave 2,Domain waves 1 to 4,custom,7,608
+acm-tool-integrations/acm-form-configuration,Shared platform,Wave 2,Domain waves 1 to 4,custom,2,41
+acm-tool-integrations/acm-hazelcast-integration,Shared platform,Wave 2,Domain waves 1 to 4,custom,2,70
+acm-tool-integrations/acm-proxy-http,Shared platform,Wave 2,Domain waves 1 to 4,custom,4,1295
+acm-tool-integrations/acm-spring-classpath-copier,Shared platform,Wave 2,Domain waves 1 to 4,custom,5,607
+acm-tool-integrations/acm-websockets,Shared platform,Wave 2,Domain waves 1 to 4,custom,12,930
+acm-user-interface,Shared platform,Wave 2,Domain waves 1 to 4,custom,1,17
+acm-user-interface/ark-angular-starter,Shared platform,Wave 2,Domain waves 1 to 4,custom,4,677
+acm-services/acm-service-users,Access administration,Wave 3,Domain waves 1 to 4,configure,174,20927
+acm-services/acm-service-participants,Access administration,Wave 3,Domain waves 1 to 4,configure,26,2599
+acm-services/acm-service-login,Access administration,Wave 3,Domain waves 1 to 4,configure,104,11163
+acm-services/acm-service-data-access-control,Access administration,Wave 3,Domain waves 1 to 4,configure,33,4246
+acm-services/acm-service-authentication-token,Access administration,Wave 3,Domain waves 1 to 4,configure,15,1012
+acm-plugins/acm-default-plugins/acm-profile-plugin,Access administration,Wave 3,Domain waves 1 to 4,configure,27,2518
+acm-services/acm-service-ldap-syncer,Access administration,Wave 3,Domain waves 1 to 4,configure,5,194
+acm-services/acm-service-functional-access-control,Access administration,Wave 3,Domain waves 1 to 4,configure,19,2085
+acm-plugins/acm-default-plugins/acm-admin-plugin,Access administration,Wave 3,Domain waves 1 to 4,configure,119,11574
+acm-services/acm-service-alfresco-ldap-syncer,Access administration,Wave 3,Domain waves 1 to 4,configure,5,309
+acm-services/acm-service-protect-url,Access administration,Wave 3,Domain waves 1 to 4,configure,14,1082
+acm-services/acm-service-ecm,Content management,Wave 3,Domain waves 1 to 4,custom,288,41719
+acm-services/acm-service-media-engine,Content management,Wave 3,Domain waves 1 to 4,custom,61,5499
+acm-services/acm-service-template-configuration,Content management,Wave 3,Domain waves 1 to 4,custom,10,1563
+acm-tool-integrations/acm-media-engine,Content management,Wave 3,Domain waves 1 to 4,custom,13,772
+acm-services/acm-service-convert-folder,Content management,Wave 3,Domain waves 1 to 4,custom,11,1077
+acm-tool-integrations/acm-zylab-integration,Content management,Wave 3,Domain waves 1 to 4,custom,20,1834
+acm-tool-integrations/acm-pdf-utilities,Content management,Wave 3,Domain waves 1 to 4,custom,6,1004
+acm-services/acm-service-correspondence,Content management,Wave 3,Domain waves 1 to 4,custom,23,2942
+acm-tool-integrations/acm-transcribe-tool,Content management,Wave 3,Domain waves 1 to 4,custom,27,2516
+acm-tool-integrations/acm-comprehend-medical,Content management,Wave 3,Domain waves 1 to 4,custom,14,1350
+acm-plugins/acm-extra-plugins/acm-alfresco-rma-integration,Content management,Wave 3,Domain waves 1 to 4,custom,40,4385
+acm-services/acm-service-convert-file,Content management,Wave 3,Domain waves 1 to 4,custom,11,1154
+acm-services/acm-service-zylab-integration,Content management,Wave 3,Domain waves 1 to 4,custom,17,1524
+acm-services/acm-service-compress-folder,Content management,Wave 3,Domain waves 1 to 4,custom,15,1967
+acm-plugins/acm-default-plugins/acm-document-repository-plugin,Content management,Wave 3,Domain waves 1 to 4,custom,24,2038
+acm-services/acm-service-ocr,Content management,Wave 3,Domain waves 1 to 4,custom,22,2955
+acm-services/acm-service-transcribe,Content management,Wave 3,Domain waves 1 to 4,custom,37,5668
+acm-tool-integrations/acm-ocr-tool,Content management,Wave 3,Domain waves 1 to 4,custom,6,464
+acm-tool-integrations/acm-ephesoft,Content management,Wave 3,Domain waves 1 to 4,custom,5,1243
+acm-plugins/acm-extra-plugins/acm-onlyoffice-plugin,Content management,Wave 3,Domain waves 1 to 4,custom,55,4516
+acm-plugins/acm-extra-plugins/acm-wopi-plugin,Content management,Wave 3,Domain waves 1 to 4,custom,13,1118
+acm-services/acm-service-comprehend-medical,Content management,Wave 3,Domain waves 1 to 4,custom,20,2911
+acm-services/acm-service-electronic-signature,Content management,Wave 3,Domain waves 1 to 4,custom,17,1204
+acm-services/acm-service-webdav,Content management,Wave 3,Domain waves 1 to 4,custom,17,2081
+acm-services/acm-service-ms-outlook-integration,Work management,Wave 4,Domain waves 1 to 4,configure,53,6557
+acm-services/acm-service-calendar,Work management,Wave 4,Domain waves 1 to 4,configure,36,3529
+acm-plugins/acm-default-plugins/acm-task-plugin,Work management,Wave 4,Domain waves 1 to 4,configure,90,15738
+acm-tool-integrations/acm-activiti-configuration,Work management,Wave 4,Domain waves 1 to 4,configure,32,3305
+acm-plugins/acm-default-plugins/acm-business-process-plugin,Work management,Wave 4,Domain waves 1 to 4,configure,20,1357
+acm-services/acm-service-holiday,Work management,Wave 4,Domain waves 1 to 4,configure,13,1138
+acm-plugins/acm-extra-plugins/acm-ms-outlook-plugin,Work management,Wave 4,Domain waves 1 to 4,configure,23,2046
+acm-services/acm-service-calendar-integration-exchange,Work management,Wave 4,Domain waves 1 to 4,configure,20,3137
+acm-standard-applications/acm-privacy,Privacy/SAR extension,Wave 4,Domain waves 1 to 4,custom,356,46830
+acm-services/acm-service-billing,Financial support,Wave 4,Domain waves 1 to 4,custom,37,3804
+acm-services/acm-service-timesheet,Financial support,Wave 4,Domain waves 1 to 4,custom,49,4940
+acm-services/acm-service-costsheet,Financial support,Wave 4,Domain waves 1 to 4,custom,46,4555
+acm-plugins/acm-default-plugins/acm-billing-plugin,Financial support,Wave 4,Domain waves 1 to 4,custom,4,503
+acm-forms/acm-form-cost,Financial support,Wave 4,Domain waves 1 to 4,custom,7,883
+acm-forms/acm-form-time,Financial support,Wave 4,Domain waves 1 to 4,custom,7,1312
+acm-services/acm-service-exemption,U.S. Government FOIA extension,Wave 4,Domain waves 1 to 4,custom,32,2078
+acm-standard-applications/acm-foia,U.S. Government FOIA extension,Wave 4,Domain waves 1 to 4,custom,460,66143

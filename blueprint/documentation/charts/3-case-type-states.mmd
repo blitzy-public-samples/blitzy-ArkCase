@@ -1,0 +1,56 @@
+---
+title: Case-type states with rollback
+config:
+  theme: base
+  themeCSS: 'text { font-family: Arial, sans-serif; }'
+  htmlLabels: false
+  themeVariables:
+    fontFamily: 'Arial, sans-serif'
+    fontSize: '16px'
+    lineColor: '#333333'
+    edgeLabelBackground: '#FFFFFF'
+  flowchart:
+    nodeSpacing: 12
+    rankSpacing: 12
+    wrappingWidth: 245
+    padding: 5
+    curve: linear
+---
+flowchart TB
+    accTitle: Case-type states with rollback
+    accDescr: Adoption requires a passed code gate, production approval and a test rehearsal in which the rollback delta loads and reconciles. Any unmet prerequisite keeps the case type on ArkCase. M-06 proves data tooling on test data and changes no live ownership. No case type starts live transfer before whole-system cutover readiness (M-08). Failure to reconcile, verify rollback or gain customer acceptance leaves the case type in coexistence. Rollback to ArkCase requires a recoverable delta that loads and reconciles. ArkCase stops serving this case type after the customer accepts its live transfer.
+
+    legacy["ArkCase service"]
+    rehearsal["Rollback rehearsal on test"]
+    coexist["Adopted: coexistence"]
+    holdAdoption["Hold adoption<br/>Stay on ArkCase"]
+    tooling["M-06: Data tooling on test<br/>Live ownership unchanged"]
+    rollback["Rollback to<br/>ArkCase service"]
+    readiness[/"Whole-system cutover<br/>readiness (M-08) required"\]
+    transfer["Live transfer and checks<br/>Reconcile live data and content<br/>Verify rollback delta<br/>Obtain customer acceptance"]
+    accepted["Live transfer accepted"]
+    holdTransfer["Hold transfer<br/>Stay in coexistence"]
+    retired(["ArkCase retired for the case type"])
+
+    legacy --> rehearsal
+    rehearsal -->|Code gate passed,<br/>production approved and<br/>rehearsal delta loads<br/>and reconciles| coexist
+    rehearsal -.->|Any prerequisite unmet| holdAdoption
+    coexist -.->|Only if delta loads<br/>and reconciles| rollback
+    coexist --> readiness
+    tooling -.->|Prerequisite only| readiness
+    readiness -->|Gate met| transfer
+    readiness -.->|Gate unmet| holdTransfer
+    transfer -->|All checks pass| accepted
+    transfer -.->|Any check unmet| holdTransfer
+    accepted -->|ArkCase stops serving<br/>this case type| retired
+
+    classDef legacy fill:#E69F00,stroke:#333333,color:#111111
+    classDef gate fill:#F0E442,stroke:#333333,color:#111111
+    classDef shared fill:#F0E442,stroke:#333333,stroke-width:3px,color:#111111
+    classDef interim fill:#BFBFBF,stroke:#333333,color:#111111
+    classDef target fill:#0072B2,stroke:#0072B2,color:#FFFFFF
+    class legacy,holdAdoption,rollback legacy
+    class rehearsal,transfer gate
+    class readiness shared
+    class coexist,tooling,holdTransfer interim
+    class accepted,retired target

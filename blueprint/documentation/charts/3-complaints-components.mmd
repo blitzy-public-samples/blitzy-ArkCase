@@ -1,0 +1,77 @@
+---
+title: Proposed Complaints components and the PS-01 read path
+config:
+  theme: base
+  look: classic
+  layout: dagre
+  themeCSS: '.nodeLabel, .edgeLabel, .flowchartTitleText, .cluster-label { font-family: Arial, sans-serif; }'
+  themeVariables:
+    fontFamily: 'Arial, sans-serif'
+    fontSize: '16px'
+    lineColor: '#333333'
+    edgeLabelBackground: '#FFFFFF'
+    clusterBkg: 'transparent'
+    clusterBorder: '#333333'
+  flowchart:
+    htmlLabels: false
+    nodeSpacing: 18
+    rankSpacing: 18
+    padding: 5
+    curve: linear
+---
+flowchart TB
+    accTitle: Proposed Complaints components and the PS-01 read path
+    accDescr: PS-01 proposes the BL-001 list and BL-002 detail with minimum read controls. WP-01 and WP-02 use recorded related data on development and test. Dashed arrows show later behavior. The external adapter uses its own integration account and OAuth to submit batches to ComplaintApi. ComplaintChannels handles scoped mail and intake processing. Its calendar requests reach the private calendar server via MID Server. During coexistence and only with callable interfaces, ArkCaseBridge sends typed calls to ArkCase and exchanges change events both ways via MID Server.
+
+    adapter["External capture adapter<br/>Own integration account"]
+    subgraph scope["Scoped application: x_arkcase"]
+        workspace["ComplaintWorkspace<br/>PS-01: list and detail pages"]
+        api["ComplaintApi<br/>PS-01: list and detail resources"]
+        access["ComplaintAccess<br/>PS-01: minimum read role"]
+        service["ComplaintService<br/>WP-01 and WP-02: fixture-backed reads"]
+        tables["x_arkcase_complaint<br/>PS-01: complaint table"]
+        runtime["ArkCaseRuntime<br/>Shared request support"]
+        rules["ComplaintRules<br/>Later: record rules"]
+        flows["ComplaintFlows<br/>Later: review and closure"]
+        channels["ComplaintChannels<br/>Later: mail, intake and calendar"]
+        bridge["ArkCaseBridge<br/>Coexistence outside PS-01<br/>Callable interfaces only"]
+    end
+
+    platform["Platform case<br/>and task tables"]
+    subgraph network["Customer network"]
+        mid["MID Server"]
+        legacy["ArkCase"]
+        calendar["Private calendar server"]
+    end
+
+    workspace -->|List and detail| api
+    adapter -.->|OAuth: BL-043 intake| api
+    api -->|Read access| access
+    api -->|Read methods| service
+    service -->|Request support| runtime
+    service -->|Reads complaints| tables
+    access -->|Read and query rules| tables
+    tables -->|Extends case| platform
+    rules -.->|Applies rules| tables
+    api -.->|Starts flows| flows
+    flows -.->|Service methods| service
+    rules -..->|Calendar subflow| channels
+    rules -.->|Change events| bridge
+    channels -.->|Service methods| service
+    flows -.->|Typed subflows| bridge
+    service -.->|Related records| bridge
+    bridge -.->|Typed calls| mid
+    bridge <-.->|Change events| mid
+    mid -.->|Typed calls| legacy
+    mid <-.->|Change events| legacy
+    channels -.->|Calendar requests| mid
+    mid -.->|Calendar requests| calendar
+
+    classDef read fill:#0072B2,stroke:#0072B2,color:#FFFFFF
+    classDef shared fill:#BFBFBF,stroke:#333333,color:#111111
+    classDef later fill:#E69F00,stroke:#333333,color:#111111
+    classDef external fill:#F0E442,stroke:#333333,color:#111111
+    class workspace,api,access,service,tables read
+    class runtime,platform shared
+    class rules,flows,channels,bridge later
+    class adapter,mid,legacy,calendar external
