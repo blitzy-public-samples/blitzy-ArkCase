@@ -1,0 +1,15 @@
+domain,entities,content_types,relationships,field_count
+Case management,10,0,"Mapped joins: 6 one-to-one, 1 one-to-many, 3 many-to-one, 1 many-to-many; Mapped composite joins: 1 one-to-one, 10 one-to-many; Typed ID/type pointers: 6 (cardinality not stated in the plan); Fixed-target scalar references: 1 (cardinality not stated in the plan)",156
+Work management,5,0,"Mapped joins: 1 one-to-one, 1 one-to-many, 1 many-to-one; Mapped composite joins: 1 one-to-many; Typed ID/type pointers: 1 (cardinality not stated in the plan)",33
+Reference data,14,0,"Mapped joins: 17 one-to-one, 8 one-to-many, 8 many-to-one, 8 many-to-many; Mapped composite joins: 2 one-to-many; Mapped value collections: 2 one-to-many; Typed ID/type pointers: 3 (cardinality not stated in the plan)",204
+Content management,15,2,"Mapped joins: 9 one-to-one, 6 one-to-many, 9 many-to-one; Mapped composite joins: 1 one-to-one, 4 one-to-many; Typed ID/type pointers: 3 (cardinality not stated in the plan); Fixed-target scalar references: 2 (cardinality not stated in the plan); CMIS references: 3 (cardinality not stated in the plan)",201
+Discovery,0,0,0,0
+Access administration,12,0,"Mapped joins: 4 one-to-one, 1 one-to-many, 3 many-to-one, 4 many-to-many; Typed ID/type pointers: 2 (cardinality not stated in the plan); Fixed-target scalar references: 3 (cardinality not stated in the plan)",123
+Oversight,4,0,Mapped value collections: 1 one-to-many; Typed ID/type pointers: 6 (cardinality not stated in the plan); Fixed-target scalar references: 1 (cardinality not stated in the plan),49
+Operational visibility,6,0,"Mapped joins: 1 one-to-one, 3 many-to-one; Fixed-target scalar references: 1 (cardinality not stated in the plan)",23
+External request integration,0,0,0,0
+U.S. Government FOIA extension,12,0,Mapped joins: 1 one-to-many; Mapped value collections: 2 one-to-many; Typed ID/type pointers: 2 (cardinality not stated in the plan); Fixed-target scalar references: 3 (cardinality not stated in the plan); Inherited tables: 6 (subtype of one parent),101
+Privacy/SAR extension,8,0,Mapped value collections: 2 one-to-many; Inherited tables: 6 (subtype of one parent),33
+Case support,2,0,"Mapped joins: 1 one-to-one; Mapped composite joins: 1 one-to-one, 5 one-to-many; Typed ID/type pointers: 1 (cardinality not stated in the plan)",38
+Financial support,6,0,"Mapped joins: 3 one-to-one, 3 one-to-many, 4 many-to-one; Mapped composite joins: 2 one-to-many; Typed ID/type pointers: 5 (cardinality not stated in the plan)",86
+Shared platform,9,0,Mapped joins: 1 many-to-many; Typed ID/type pointers: 5 (cardinality not stated in the plan); Fixed-target scalar references: 1 (cardinality not stated in the plan),85
