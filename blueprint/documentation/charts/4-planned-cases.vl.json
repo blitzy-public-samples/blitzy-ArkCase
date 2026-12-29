@@ -12,7 +12,7 @@
   "data": {
     "values": [
       {"view": "List", "matches": 10, "replaced": 2, "intended_difference": 4, "total": 16},
-      {"view": "Detail", "matches": 3, "replaced": 1, "intended_difference": 4, "total": 8}
+      {"view": "Detail", "matches": 3, "replaced": 1, "intended_difference": 5, "total": 9}
     ]
   },
   "transform": [

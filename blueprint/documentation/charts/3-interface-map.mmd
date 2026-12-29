@@ -23,10 +23,11 @@ config:
 ---
 flowchart TB
     accTitle: Complaints interfaces and proposed ServiceNow mechanisms
-    accDescr: One inbound REST node lists 132 Complaints operations in four families. Separate inbound and outbound nodes cover email, directory and SSO, repository and content, and messaging. Search indexing separates internal queues from outbound dead-letter queues. A note lists unnumbered browser actions. Grouping does not show call paths.
+    accDescr: Inbound REST has 663 operations: 565 value-only, 89 no body, 8 stream-only and 1 mixed value/export-stream (IF-511). One inbound REST node lists 132 Complaints operations in four families. Separate inbound and outbound nodes cover email, directory and SSO, repository and content, and messaging. Search indexing separates internal queues from outbound dead-letter queues. A note lists unnumbered browser actions. Grouping does not show call paths.
 
     rest["<b>Inbound REST</b>
-Spring controllers to Scripted REST (design intent). 663 operations: 566 value, 89 no body, 8 streams.
+Spring controllers to Scripted REST (design intent).
+663 operations: 565 value-only, 89 no body, 8 stream-only and 1 mixed value/export-stream (IF-511).
 132 Complaints operations in four families; 531 other REST operations. 706 estate entries; 148 for Complaints, 16 non-REST.
 <span class='rest-columns'><span class='rest-column'><b>Complaint, forms<br/>and search (33)</b>
 IF-148 Save complaint

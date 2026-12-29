@@ -190,7 +190,7 @@ These are savings on sized work only. A time saving or time-compression percenta
 
 | Assumed stage | Benchmark `name` key | Days | Length | Codebase work |
 | --- | --- | --- | ---: | --- |
-| Reverse engineering | `benchmark_reverse_engineering_days` | 1 to 2 | 2 days | Work from the frozen rule, workflow and interface inventory and define the recorded cases. S-01 remains a prior prerequisite. |
+| Reverse engineering | `benchmark_reverse_engineering_days` | 1 to 2 | 2 days | Package the Complaints baseline already recorded before step 1, including its case definitions, with the frozen rule, workflow and interface inventory. S-01 remains a prior prerequisite; this stage adds no recording work. |
 | Target code completion | `benchmark_target_code_completion_days` | 3 to 10 | 8 days | Complete tables, rules, flows, access controls, REST resources and pages; coding does not enter a later pass. |
 | Platform build and parity closure | `benchmark_platform_build_and_parity_days` | 11 to 15 | 5 days | Close PS-01, remaining reads and then write/workflow/interface gates with ATF and harness replay; include the bridge in the final pass. |
 | **Total** | `benchmark_planning_days` | **1 to 15** | **15 days** | **First-slice planning span; gate-run fit is to be verified.** |

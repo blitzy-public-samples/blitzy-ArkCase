@@ -16,7 +16,7 @@
       {"rule_area": "List and history", "preserved": 38, "not_preserved": 14, "total": 52},
       {"rule_area": "Documents and calendar", "preserved": 16, "not_preserved": 2, "total": 18},
       {"rule_area": "Review", "preserved": 7, "not_preserved": 32, "total": 39},
-      {"rule_area": "Closure", "preserved": 65, "not_preserved": 87, "total": 152},
+      {"rule_area": "Closure", "preserved": 64, "not_preserved": 88, "total": 152},
       {"rule_area": "Channels", "preserved": 55, "not_preserved": 66, "total": 121}
     ]
   },

@@ -32,18 +32,18 @@ config:
 ---
 flowchart TB
     accTitle: Complaint detail request and its planned proof check
-    accDescr: The detail page calls the registered ArkCase IF-150 handler, FindComplaintByIdAPIController, which reads through ComplaintDao. PC-012 starts with a complaint ID independently verified absent in both systems. After the ArkCase baseline capture, ParityHarness maps the recorded ArkCase ID to its ServiceNow ID only for an existing complaint. A missing or ambiguous mapping blocks evidence. PC-012 reuses the verified absent ID without mapping. The proposed ServiceNow detail GET uses a different path. ComplaintApi calls ComplaintAccess before ComplaintService reads the complaint table and uses recorded fixtures for related data. The PS-01 check uses the ArkCase and ServiceNow captures. See Requirements and acceptance, Functional parity matrix. PC-012 is an intended difference between ArkCase 500 and planned ServiceNow 404, not a replay result.
+    accDescr: The detail page calls the registered ArkCase IF-150 handler, FindComplaintByIdAPIController, which reads through ComplaintDao. For PC-012, each endpoint uses a contract-valid complaint ID independently verified absent there. After the ArkCase baseline capture, ParityHarness maps the recorded ArkCase ID to its ServiceNow ID only for an existing complaint. PC-012 skips map lookup. The proposed ServiceNow detail GET uses a different path. ComplaintApi calls ComplaintAccess before ComplaintService reads the complaint table and uses recorded fixtures for related data. The planned PS-01 check compares both captures. It normalizes corresponding returned complaint and related-record IDs through the same typed map before comparing fields. Missing or ambiguous mappings block evidence. See Requirements and acceptance, Functional parity matrix. PC-012 is an intended difference between ArkCase 500 and planned ServiceNow 404, not a replay result.
 
-    caller["Complaint detail page (BL-002, T1)<br/>PC-012 starts with a complaint ID<br/>independently verified absent<br/>in both systems."]
+    caller["Complaint detail page (BL-002, T1)<br/>PC-012 uses a contract-valid<br/>complaint ID per endpoint,<br/>independently verified absent there."]
     current["FindComplaintByIdAPIController<br/>ArkCase: registered IF-150 GET"]
     database["ComplaintDao"]
     record["ArkCase baseline capture<br/>Request, response and case state<br/>before and after the read"]
-    harness["ParityHarness<br/>Maps the recorded ArkCase ID<br/>to its ServiceNow ID only for<br/>an existing complaint.<br/>A missing or ambiguous mapping<br/>blocks evidence.<br/>PC-012 reuses the verified<br/>absent ID without mapping."]
+    harness["ParityHarness<br/>Maps recorded ArkCase IDs to<br/>ServiceNow IDs only for existing<br/>complaints. Missing or ambiguous<br/>mappings block evidence.<br/>PC-012 skips map lookup."]
     target["ComplaintApi<br/>Proposed ServiceNow detail GET<br/>Uses the replay input ID<br/>Intended difference: endpoint path"]
     access["ComplaintAccess<br/>Read role and record read rule"]
     service["ComplaintService<br/>Reads the complaint table and uses<br/>recorded fixtures for related data."]
     replay["ServiceNow replay capture<br/>Request, response and case state<br/>before and after the read"]
-    compare["Planned PS-01 comparison<br/>Checks both captures. See<br/>Requirements and acceptance,<br/>Functional parity matrix."]
+    compare["Planned PS-01 comparison<br/>Normalizes corresponding returned<br/>complaint and related-record IDs<br/>through the same typed map<br/>before comparing fields. See<br/>Requirements and acceptance,<br/>Functional parity matrix."]
     difference["PC-012: Intended difference<br/>ArkCase: 500; planned ServiceNow: 404<br/>Not a replay result"]
 
     caller --> current --> database --> record --> harness

@@ -14,7 +14,7 @@ The catalog identifies which behaviors to keep, which controls to map, and which
 
 **Complaints decisions.** Business rule and workflow entries distinguish the current rules and process branches. Future-state business rules identifies the proposed replacements and their conditions.
 
-**Proposed read-only check.** PS-01 checks the [complaint list (BL-001) and detail (BL-002)](../analysis/sample-plan.csv) by comparing recorded requests, responses and resulting case state field by field. See Requirements and acceptance, Functional parity matrix.
+**Proposed read-only check.** PS-01's field-by-field comparison covers [complaint list (BL-001) and detail (BL-002)](../analysis/sample-plan.csv) requests, responses and resulting case state: ArkCase recordings versus ServiceNow replays. See Requirements and acceptance, Functional parity matrix.
 
 **Evidence limits.** Claims rest only on one commit's statically read source and configuration, not a running system, live data or customer environment; process sign-off remains open.
 
@@ -33,7 +33,7 @@ Preservation means the target keeps both the condition and the outcome. The assi
 | List and history | 🟦🟦🟦🟦⬜⬜ | 38 + 14 = **52** |
 | Documents and calendar | 🟦🟦⬜ | 16 + 2 = **18** |
 | Review | 🟦⬜⬜⬜⬜ | 7 + 32 = **39** |
-| Closure | 🟦🟦🟦🟦🟦🟦🟦⬜⬜⬜⬜⬜⬜⬜⬜⬜ | 65 + 87 = **152** |
+| Closure | 🟦🟦🟦🟦🟦🟦🟦⬜⬜⬜⬜⬜⬜⬜⬜⬜ | 64 + 88 = **152** |
 | Channels | 🟦🟦🟦🟦🟦🟦⬜⬜⬜⬜⬜⬜⬜ | 55 + 66 = **121** |
 
 *Complaints rules and workflow branches by preservation decision*
@@ -45,15 +45,14 @@ Preservation means the target keeps both the condition and the outcome. The assi
 | List and history | 38 | 14 | **52** |
 | Documents and calendar | 16 | 2 | **18** |
 | Review | 7 | 32 | **39** |
-| Closure | 65 | 87 | **152** |
+| Closure | 64 | 88 | **152** |
 | Channels | 55 | 66 | **121** |
 
-The figure counts each rule and each distinct sample workflow branch once. It excludes workflow rows that only assign a realization.
+The 425 rules and decided sample branches include 209 preserved and 216 not preserved.
 
 ### Current-state business rules
 
 The [current-rule catalog](data/2-business-rules.csv) contains 380 rows, one condition and outcome per rule.
-The paragraphs below group their outcomes.
 
 **Complaint reads and access.** With blank filters and active-only on (the default), the index excludes COMPLETE, DELETE, CLOSED, CLOSE, INVALID and INACTIVE, not DELETED. ID lookup returns the database record and publishes a viewed event, or returns 500 if absent. Caught persistence or transaction errors publish a failed view and return 400. Number lookup checks read permission before returning a match. Denial returns 403; an unknown number causes a query error mapped to 500. Login derives session privileges from authorities. The interceptor uses those privileges to check configured methods and paths, separately from method security and record permissions.
 
@@ -71,7 +70,7 @@ The paragraphs below group their outcomes.
 
 **Frevvo close submission.** Invalid forms or missing complaints return false. Non-edits for IN APPROVAL or CLOSED complaints return true without further action. Edits reuse a found request and replace participants; otherwise ArkCase saves a new request. It copies supplied disposition, date, case number and referral contact, agency and method. It logs creation or modification by mode. Eligible non-edits save the complaint as IN APPROVAL and publish an update. ArkCase saves attachments, publishes the form event and returns true.
 
-**Native close submission.** With both referral IDs resolved, ArkCase links and saves the external person and organization before saving the request, even if later refused. The pre-save check refuses a null form or missing complaint even in edit mode. Non-edits reject IN APPROVAL or CLOSED complaints. If the non-edit request status differs from the flag's status, the check sets the complaint IN APPROVAL or CLOSED accordingly. Post-save, even edits save the request's actual status on the complaint and publish an update. The last handler looks up the close PDF and publishes the close-request event, with or without a match. HTTP 200 carries approval or closure according to the flag, or a caught failure in `info`.
+**Native close submission.** With both referral IDs resolved, ArkCase saves the association before the request, even if later refused. Pre-save rejects null forms or missing complaints in either mode. Non-edits also reject IN APPROVAL or CLOSED complaints and resolve status mismatches using the flag. After save, either mode copies the request status to the complaint and publishes an update. The close-request event follows the PDF lookup, even without a match. HTTP 200 reports the flag's outcome or a caught failure in `info`.
 
 **Close routing.** Both listeners skip dispatch on edit or buckslip and select the process named in the workbook. Native takes no action for an unmatched status or disabled IN APPROVAL review. It closes CLOSED directly even when review is disabled. Frevvo starts when enabled without checking status, otherwise does nothing, and never closes directly. Both pass approvers, optional XML references and a configured task name or Task plus complaint number. Only native adds candidate groups. The checked-in workbook enables WF-008 (BR-047, BR-190). Neither listener passes its priority of 50 or due expression P3D (BR-191, BR-192). WF-008 sets its own three-day deadlines and priorities: 50 for review, 75 for author rework.
 
@@ -81,7 +80,7 @@ The paragraphs below group their outcomes.
 
 **Scanned intake.** Capture additions must contain readable ComplaintTracking batch data. Identified, non-attachment documents with parsed data reach a complaint save attempt. It uses available originator and employer data. Attachments need type Attachment and a matching main document ID. Uploads need a resolved folder and object type. Creation and individual upload failures log without stopping the batch.
 
-**History and calendar closure.** Earlier history gates priority, detail, old-and-new status, location and per-member addition or removal events. Location changes on added or removed address IDs or edits to type, street, city, country, ZIP or state. Assignment saves and publishes only if the assignee differs from the prior one or null. Calendar removal needs a change to a configured closed status, folder ID, calendar user and enabled removal. It also needs CLOSED purge or CalendarConfigurationException. It moves the folder to Deleted Items, then removes the creator reference.
+**History and calendar closure.** Prior history gates separate change events (BR-030 to BR-034). A changed assignee is recorded and published, including the first. Calendar cleanup precedes the status event. It requires a newly closed status, folder ID, calendar user, enabled removal and CLOSED purge or CalendarConfigurationException. It moves the folder to Deleted Items, then removes the creator reference.
 
 **Records.** Declaration requires integration, declare-on-close, successful closure and a complaint. Otherwise the listener skips declaration. It processes all container files except links and existing records; handled listing and declaration failures only log. On successful creation, enabled integration and automatic folder creation create or find a dated Alfresco records folder. The folder listener skips unsuccessful creations and does nothing when either setting is off. Folder failures only log.
 
@@ -124,7 +123,7 @@ The planned ServiceNow rules name a primary artifact. Realization class describe
 | Flow | 22 |
 | Service level definition | 1 |
 
-The [future-state rule catalog](data/2-future-rules.csv) has 57 rules and gives the full text, realization class and primary artifact of each. The seven rules in the table replace current rules from two or more modules. They rank by that count, then by rule ID.
+The [future-state catalog](data/2-future-rules.csv) lists 57 rules with their text, class and primary artifact. The seven rules below rank by modules reached (two or more), then ID.
 
 | ID | Planned behavior | Realization class | Area | Primary artifact |
 | --- | --- | --- | --- | --- |
@@ -154,14 +153,15 @@ The [future-state rule catalog](data/2-future-rules.csv) has 57 rules and gives 
 - FBR-07: Assignees and default participants can read. No Access participants cannot.
 - FBR-08: Roles govern which actions a user can start.
 - FBR-09: Restriction blocks default reads without changing other participant rules.
-- FBR-33: Only working participants can save or add files: assignee, co-owner, supervisor, owning group, collaborator group, approver and collaborator.
-- FBR-34: Working participants, readers, followers and the default `*` can upload or replace files. Neither action is allowed at CLOSED, DELETE or DELETED.
+- FBR-33: Separate `addFile` (BR-014) and `save` (BR-015) grants cover only working participants: assignee, co-owner, supervisor, owning group, collaborator group, approver and collaborator.
+- FBR-34: `uploadOrReplaceFile` covers working participants, readers, followers and default participant `*` outside CLOSED, DELETE and DELETED (BR-016). The grant is denied in those statuses (BR-017).
 - FBR-35: The default `*` lets everyone comment, subscribe and tag without individual entries. Request authorization applies separately to FBR-33 to FBR-35.
+- **ArkCase checks.** Both regular upload mappings check parent complaint `uploadOrReplaceFile` and destination folder `write|group-write`. Upload manager whole-file and chunk requests check only destination folder `write|group-write`. Replacement checks only file `write|group-write`.
 
 **List and history.** Reads and history use separate controls.
 
 - FBR-10: With blank filters and active-only on, the list excludes COMPLETE, DELETE, CLOSED, CLOSE, INVALID and INACTIVE.
-- FBR-14: Earlier history enables separate ComplaintService events for priority, details, status, location and each participant addition or removal. Status events carry old and new values.
+- FBR-14: Prior history gates separate ComplaintService events for priority, details, status and location changes, plus one per participant added or removed. Status events carry old and new values after any applicable calendar cleanup returns. Location events require an added or removed address ID or differences between ID-matched addresses in type, street address, city, country, ZIP code or state.
 - FBR-15: ComplaintService records the first or changed assignee and publishes the assignment event.
 - FBR-28: Audit controls describes platform capture and masking.
 - FBR-49: The standard list reads the platform table instead of relying on index refresh, subject to customer confirmation.
@@ -190,7 +190,7 @@ The [future-state rule catalog](data/2-future-rules.csv) has 57 rules and gives 
 - FBR-38: A form without a matching rule starts no workflow.
 - FBR-41: Outside Frevvo, ComplaintRules generates the close PDF once the saved request is visible. Failure stops later close steps. Rollback takes no separate action.
 - FBR-52: The native close form reuses a found request on edit and replaces its participants. Otherwise it saves a new request with disposition and referral data. It records the action and saves attachments. Intended difference: native errors, status and events replace Frevvo results, the approval write and form copies.
-- FBR-53: With both external IDs supplied, ComplaintRules links the person and organization before saving the close request. Further external contact is not stated in the plan.
+- FBR-53: On acceptance, ComplaintRules links the resolved person and organization before saving the request. Further contact is not stated in the plan.
 
 **Channels.** Intake, filing and notifications have separate triggers.
 
@@ -237,7 +237,7 @@ The [future-state rule catalog](data/2-future-rules.csv) has 57 rules and gives 
 | Wave 4 | WF-020 foia-extension-release-process | `acm-foia` | Flow Designer release subflow for Freedom of Information Act requests. |
 | Wave 4 | WF-021 foia-extension-suspend-process | `acm-foia` | Flow Designer suspension subflow for Freedom of Information Act requests. |
 
-**Complaints workflow decisions.** ArkCase's review endpoint publishes a request event. WF-001 defines task behavior once the process starts, without deciding closure. Native and Frevvo close paths lead to separate dispatch decisions. The checked-in close route selects WF-008, a shared content management process. Current-state business rules describes what ArkCase does in each branch. These sample branches do not add process definitions.
+**Complaints workflow decisions.** The review endpoint publishes a request event; WF-001 defines tasks, not closure. Native and Frevvo use different dispatch guards for the shared WF-008 process. These rows map branches, not additional processes.
 
 | Workflow | Branch | Design intent | Preservation |
 | --- | --- | --- | --- |
@@ -251,7 +251,7 @@ The [future-state rule catalog](data/2-future-rules.csv) has 57 rules and gives 
 | WF-008 | Native close: Unreadable or invalid body | ComplaintApi rejects unreadable or invalid input with HTTP 400 before saving. | Not preserved: ArkCase falls back to HTTP 500 on request binding failures. |
 | WF-008 | Native close: Valid body, complaint not found | ComplaintRules refuses to save without a complaint. | Not preserved: The response replacing HTTP 200 with an info message is not stated in the plan. |
 | WF-008 | Native close: Edit mode | The native path checks input, saves status and publishes both events. It skips status checks, review and direct closure. | Preserved |
-| WF-008 | Native close: Both external referral IDs supplied | ComplaintRules links the person and organization before saving the close request (FBR-53). | Not preserved: Link survival after a failed close is not stated in the plan. |
+| WF-008 | Native close: Both external referral IDs supplied | Link before request save on acceptance with both IDs resolved (FBR-53). | Not preserved: The target refuses before any write and leaves the association unchanged. ArkCase retains its pre-refusal write. |
 | WF-008 | Native close: Non-edit, already IN APPROVAL or CLOSED | ComplaintApi returns HTTP 409 on refusal (FBR-19). | Not preserved: HTTP 409 replaces the HTTP 200 refusal. |
 | WF-008 | Native close: Non-edit, request status differs from flag | Before saving outside edit mode, ComplaintRules compares request status with the flag. A mismatch sets the complaint to IN APPROVAL if the flag is on, or CLOSED otherwise (FBR-20). After saving the request, ComplaintRules persists its status on the complaint (FBR-36). | Preserved |
 | WF-008 | Native close: Save status and publish events | After saving the request and completing FBR-41 if applicable, ComplaintRules saves the request status on the complaint (FBR-36). It publishes the update before the close event with mode and any PDF context. | Preserved |
@@ -279,7 +279,7 @@ The [future-state rule catalog](data/2-future-rules.csv) has 57 rules and gives 
 | WF-008 | Author submits rework | The parallel stage repeats with the same assignments, groups and completion guards. | Not preserved: ArkCase repeats review tasks with P3D and priority 50. The target deadline and priority are not stated in the plan. |
 | WF-008 | Author cancels rework | The subflow restores only the PDF to DRAFT and ends review without closure. | Preserved |
 | WF-008 | Close process-end handler: Event, request type or outcome differs | The handler accepts only a close-request process end with exact APPROVE (FBR-22). | Preserved |
-| WF-008 | Close process-end handler: APPROVE with missing context | The handler fails before approval if COMPLAINT or REQUEST_ID is missing or unresolved. It writes no closure state and publishes no terminal events (FBR-22). | Not preserved: Early validation replaces downstream failure and engine rollback. |
+| WF-008 | Close process-end handler: APPROVE with missing context | If COMPLAINT or REQUEST_ID is missing or unresolved, the handler fails without approval writes or terminal events (FBR-22). | Not preserved: ArkCase attempts to save a found request as APPROVED before looking up the complaint. The transaction determines what commits (BR-225). |
 | WF-008 | Close process-end handler: APPROVE with valid context | When COMPLAINT and REQUEST_ID resolve, the handler invokes the approval service for disposition separately from the PDF status write (FBR-22 and FBR-23). | Preserved |
 | WF-008 | Approved or direct closure: Common transition | ComplaintFlows saves the request as APPROVED and complaint as CLOSED with its disposition (FBR-22, FBR-23 and FBR-37). After successful save and flush, it publishes a successful complaint closed event, then the complaint updated event. Failure suppresses both events and FBR-40. | Preserved |
 | WF-008 | Approved or direct closure: Open full investigation | ComplaintFlows creates an ACTIVE case with the complaint's type, title, priority, incident date and details (FBR-23). Details format is not stated in the plan (BR-056). It copies associations, links both ways and uses ArkCaseBridge during coexistence. Platform attachments hold content. Closure continues after handled content errors are logged. | Not preserved: ArkCase's case-side REFERENCE records CLOSED. The complaint-side REFERENCE records the new case as ACTIVE. Target link kind and stored statuses are not stated in the plan. Attachments replace repository reparenting. RECORD and case events are not stated in the plan. |
@@ -511,6 +511,7 @@ Technical Specification sections 2.1, 4.1, 6.2 and 6.4 locate the capability cat
 | Personal-data fields and associations | ENT-026: `PERSON/model/Person.java:116-134`; ENT-023: `PERSON/model/Organization.java:119-128`; ENT-002: `ADDRESSABLE/model/PostalAddress.java:107-123`. |
 | Defaults and record save | `CJ/service/SaveComplaintTransaction.java:57-70`; `CP/resources/rules/drools-complaint-number-rules.xlsx:Sheet1 rows 20-21`; `CP/resources/spring/spring-library-complaint.xml:76-90`. |
 | Assignment and object rules | `ACCESS/resources/rules/drools-assignment-rules.xlsx:Sheet1 rows 19-20,23,27`; `ACCESS/resources/rules/drools-access-control-rules.xlsx:Sheet1 rows 20-31`. |
+| Complaint attachment authorization (FBR-33 and FBR-34) | `ACCESSJ/service/impl/AcmPrivilegeService.java:86-93,134-140`; `ECM/java/com/armedia/acm/plugins/ecm/web/api/FileUploadAPIController.java:96,108,120,132,221,236`; `ECM/java/com/armedia/acm/plugins/ecm/web/api/ReplaceFileAPIController.java:80`. |
 | Complaint review API and event | `CJ/web/api/ComplaintWorkflowAPIController.java:68-86`; `MVC/AcmSpringMvcErrorManager.java:86-90`; `CJ/service/ComplaintEventPublisher.java:104-109`; `CJ/model/ComplaintApprovalWorkflowRequestedEvent.java:44-59`. |
 | Complaint review process and endpoint binding | `CP/resources/activiti/DefaultComplaintWorkflow_v5.bpmn20.xml:5-25`; `CJ/service/ComplaintUpdateStatusPredicate.java:60-71`. The production references to the request event and process ID do not establish a start binding. |
 | Native close input and save | `CJ/web/api/CloseComplaintFormAPIController.java:58-95`; `MVC/AcmSpringMvcErrorManager.java:135-139`; `CJ/pipeline/presave/CheckCloseComplaintRequest.java:44-79`; `CJ/pipeline/postsave/CloseComplaintHandler.java:48-62`; `CJ/pipeline/postsave/CreateTaskCloseComplaintHandler.java:51-65`; `CP/resources/spring/spring-library-complaint.xml:222-233`. |
@@ -558,6 +559,8 @@ Roles and permission groups count together because the inventory does not separa
 | --- | --- | --- |
 | Role ownership and grants | Which module and domain own ROLE-006? Which deployed roles, permission groups, default assignee and owning group apply, and what are their effective grants? | NOT VERIFIED |
 | Authentication and access policy | Which login profile and staff identity provider apply? Which document-control, restricted-field and participant policies are effective? | NOT VERIFIED |
+| Operation covered by `addFile` | Which operation consumes this grant? No checked-in authorization call checks `addFile` or the workbook's `add file`; the operation is not stated in the plan. | NOT VERIFIED |
+| Target attachment authorization | How should ServiceNow compose `addFile`, `save` and `uploadOrReplaceFile` with destination and request authorization? The composition is not stated in the plan. | NOT VERIFIED |
 | Personal data and audit | Which fields require restricted access or encryption? Which events, destinations and confidential patterns apply to audit capture and masking? | NOT VERIFIED |
 | Code-level findings | What findings, if any, are supported by security evidence? | NOT VERIFIED |
 | Complaint review dispatch | Does the customer environment connect the review-request event to WF-001? That binding is not stated in the plan. | NOT VERIFIED |
@@ -572,7 +575,7 @@ Roles and permission groups count together because the inventory does not separa
 | Declared schema and deployed estate | Which schema is deployed, and what are its record and attachment volumes and configured file types? | NOT VERIFIED |
 | Complaints reference cardinalities | What evidence establishes the cardinality of each reference: the close request's complaint ID, the container's typed owner pointer, and the disposition's case number? | NOT VERIFIED |
 | Retention and holds | What additional retention rules apply? Which retention periods and hold policies apply? | NOT VERIFIED |
-| Referral after an association write | Should the target retain the saved association if close fails? | NOT VERIFIED |
+| Referral after an association write | Retention after a subsequent close-request save failure is not stated in the plan. Should the target retain or undo the written association? | NOT VERIFIED |
 | Unresolved Frevvo edit | Does the target record creation or modification when an unresolved edit saves a new request? | NOT VERIFIED |
 | Case disposition references | What kind of link does the target use in each direction? Do the links store the separate complaint and case statuses? | NOT VERIFIED |
 | Case disposition content and events | How are the new case details formatted (BR-056)? How do attachments represent RECORD files? Which case events replace ArkCase behavior? | NOT VERIFIED |

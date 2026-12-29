@@ -20,7 +20,7 @@ config:
 ---
 flowchart TB
     accTitle: Planned acceptance lifecycle
-    accDescr: Agree on the criterion and check release eligibility. Hold entry if prerequisites are unmet and recheck them before collecting phase evidence. Run ATF only on test. For adoption, add accessibility and role checks for the confirmed case type and a rollback rehearsal on test. If evidence falls short, correct the gaps and repeat the checks. Record customer sign-off and production approval independently where required. At cutover, check readiness before reconciling live data and verifying rollback. Hold transfer and reassess if readiness, live checks or customer acceptance is missing. Retire the case type only when AC-37 is met. Shut down ArkCase only after every confirmed type retires.
+    accDescr: Agree on the criterion and check release eligibility. Hold entry if prerequisites are unmet and recheck them before collecting phase evidence. Run ATF only on test. For adoption, add accessibility and role checks for the confirmed case type and a rollback rehearsal on test. If evidence falls short, correct the gaps and repeat the checks. Record customer sign-off and production approval independently where required. At cutover, check readiness before evaluating AC-36. Reconcile live record, field and attachment counts and checksums, verify that the rollback delta loads and reconciles, and obtain customer acceptance. If readiness or AC-36 is unmet, hold transfer, leave ownership unchanged and reassess readiness. Once AC-36 is met and transfer completes, ServiceNow owns all records for the case type. Evaluate AC-37 separately, including native records declaration and editing evidence for Complaints. If AC-37 is unmet, hold only retirement and recheck AC-37 without reopening transfer or changing ownership. If AC-37 is met, retire ArkCase for that type. AC-38 allows shutdown only after every confirmed type retires.
 
     criterion(["Agree on the criterion"])
     eligible["Check release eligibility"]
@@ -31,9 +31,10 @@ flowchart TB
     correction["Correct gaps"]
     approval(["Customer sign-off and<br/>production approval<br/>where required"])
     readiness{{"Cutover ready?"}}
-    live["Reconcile live counts and<br/>checksums for records,<br/>fields and attachments"]
-    acceptance{{"Live checks met<br/>and customer accepts?"}}
+    acceptance{{"AC-36: Accept live transfer?<br/>Reconcile record, field and<br/>attachment counts and checksums<br/>Verify the rollback delta<br/>Obtain customer acceptance"}}
     hold["Hold transfer"]
+    retirementGate{{"Live transfer accepted<br/>ServiceNow owns all records<br/>AC-37 met?"}}
+    holdRetirement["Hold retirement<br/>ServiceNow owns all records"]
     retirement["Retire ArkCase<br/>for this case type"]
     shutdown(["Shut down ArkCase"])
 
@@ -49,11 +50,13 @@ flowchart TB
     review -->|Met| approval
     approval -->|At cutover| readiness
     hold -.->|Reassess| readiness
-    acceptance -.->|Any unmet| hold
+    acceptance -.->|AC-36 unmet| hold
     readiness -...->|Not ready| hold
-    readiness -->|Ready| live
-    live -->|Submit live evidence| acceptance
-    acceptance -->|AC-37 met| retirement
+    readiness -->|Ready| acceptance
+    acceptance -->|AC-36 met| retirementGate
+    retirementGate -.->|AC-37 unmet| holdRetirement
+    holdRetirement -.->|Recheck AC-37| retirementGate
+    retirementGate -->|AC-37 met| retirement
     retirement -->|Every confirmed type retired| shutdown
 
     classDef action fill:#0072B2,stroke:#333333,color:#FFFFFF
@@ -61,6 +64,6 @@ flowchart TB
     classDef gate fill:#F0E442,stroke:#333333,color:#111111
     classDef rework fill:#E69F00,stroke:#333333,color:#111111
     class criterion,approval,retirement,shutdown action
-    class phase,adoption,live evidence
-    class eligible,review,readiness,acceptance gate
-    class entryHold,correction,hold rework
+    class phase,adoption evidence
+    class eligible,review,readiness,acceptance,retirementGate gate
+    class entryHold,correction,hold,holdRetirement rework
