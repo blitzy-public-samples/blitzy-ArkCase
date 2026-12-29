@@ -16,7 +16,7 @@
   "padding": 10,
   "data": {
     "values": [
-      {"phase": "Proof slice", "step_1": "M-02", "step_2": null, "step_3": null, "step_4": null, "prerequisite": "M-01"},
+      {"phase": "Proof slice", "step_1": "M-02", "step_2": null, "step_3": null, "step_4": null},
       {"phase": "Complaints, first pass", "step_1": "active", "step_2": null, "step_3": null, "step_4": null},
       {"phase": "Complaints, remainder", "step_1": "M-03", "step_2": null, "step_3": null, "step_4": null},
       {"phase": "Wave 1", "step_1": "active", "step_2": "active", "step_3": null, "step_4": null},

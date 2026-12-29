@@ -53,13 +53,16 @@
       {"domain": "U.S. Government FOIA extension", "segment": "acm-service-exemption", "group": "Named other modules", "segment_order": 1, "modules": 1, "source_files": 32, "lines": 2078}
     ]
   },
+  "transform": [
+    {"calculate": "datum.domain === 'Shared platform' ? 'Shared platform (roll-up)' : datum.domain", "as": "domain_label"}
+  ],
   "encoding": {
     "y": {
-      "field": "domain",
+      "field": "domain_label",
       "type": "nominal",
       "sort": [
         "Case management", "External request integration", "Discovery", "Oversight",
-        "Operational visibility", "Case support", "Reference data", "Shared platform",
+        "Operational visibility", "Case support", "Reference data", "Shared platform (roll-up)",
         "Access administration", "Content management", "Work management",
         "Privacy/SAR extension", "Financial support", "U.S. Government FOIA extension"
       ],
@@ -87,7 +90,7 @@
         },
         "order": {"field": "segment_order", "type": "quantitative", "sort": "ascending"},
         "tooltip": [
-          {"field": "domain", "type": "nominal", "title": "Domain or roll-up"},
+          {"field": "domain_label", "type": "nominal", "title": "Domain or roll-up"},
           {"field": "segment", "type": "nominal", "title": "Module or group"},
           {"field": "source_files", "type": "quantitative", "title": "Source files", "format": ",d"}
         ]

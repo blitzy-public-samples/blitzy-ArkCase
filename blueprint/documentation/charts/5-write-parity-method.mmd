@@ -18,7 +18,7 @@ config:
 ---
 flowchart TB
     accTitle: Planned write and workflow parity method
-    accDescr: The REST replay harness uses the same recorded request definition for an ArkCase run and a ServiceNow test run seeded from comparable fixtures. Each run takes a before-state snapshot of case, task, audit log and content, then captures and checks its response at replay. Both runs use a shared post-state checkpoint defined by an observable condition for each recorded transition. Each run takes an after-state snapshot of those same categories only after it meets that condition. The harness compares the responses and the before- and after-state snapshots field by field as separate checks. It accounts for configured audit capture and masking. It reports incomplete effects or timeouts separately from field differences. Separate server and user interface ATF tests run only on the test instance, never on production. Role-based access and accessibility checks apply where relevant. The planned checks supply evidence for gate review.
+    accDescr: The REST replay harness uses the same recorded request definition for an ArkCase run and a ServiceNow test run seeded from comparable fixtures. Each run takes a before-state snapshot of case, task, audit log and content, then captures and checks its response at replay. Both runs use a shared post-state checkpoint defined by an observable condition for each recorded transition. Each run takes an after-state snapshot of those same categories only after it meets that condition. The harness compares the responses and the before- and after-state snapshots field by field as separate checks. It accounts for configured audit capture and masking. It reports incomplete effects or timeouts separately from field differences. Separate server and user interface ATF tests run only on the test instance, never on production. Role-based access and accessibility checks apply to every confirmed case type. The planned checks supply evidence for gate review.
 
     subgraph paired["Paired REST replay"]
         request["Recorded request definition<br/>Write or workflow transition"]
@@ -45,7 +45,7 @@ flowchart TB
 
     subgraph checks["Separate ServiceNow checks"]
         atf["Automated Test<br/>Framework (ATF)<br/>Server and user interface tests<br/>Test only; no production ATF"]
-        access["Role-based access<br/>and accessibility<br/>Check where applicable"]
+        access["Role-based access<br/>and accessibility<br/>For every confirmed<br/>case type"]
         atf ~~~ access
     end
 

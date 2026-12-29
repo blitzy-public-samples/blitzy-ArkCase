@@ -18,7 +18,7 @@ config:
 ---
 flowchart LR
     accTitle: Planned acceptance lifecycle
-    accDescr: Agree the criterion and check release eligibility before gathering evidence. Collect phase ATF evidence only on test. For each confirmed case type, add accessibility and role-based access checks and a rollback rehearsal on test. An unmet criterion returns for correction and new evidence. Obtain customer sign-off and production approval where required. Live transfer requires cutover readiness. If reconciliation, rollback verification or customer acceptance is missing, keep ArkCase in service. Retire a case type only once all its modules run on ServiceNow and its accepted live data has moved. Shut down ArkCase only after every confirmed case type retires.
+    accDescr: Agree the criterion and check release eligibility before gathering evidence. Collect phase ATF evidence only on test. For each confirmed case type, add accessibility and role-based access checks and a rollback rehearsal on test. An unmet criterion returns for correction and new evidence. Obtain customer sign-off and production approval where required. Live transfer requires cutover readiness. If reconciliation, rollback verification or customer acceptance is missing, keep ArkCase in service. Retire a case type only once all its modules run on ServiceNow and its accepted live data has moved. Complaints retirement also requires passing AC-37 evidence of automatic and manual records declaration and native document editing with the bridge unavailable. Hold Complaints retirement until that evidence passes. Shut down ArkCase only after every confirmed case type retires.
 
     subgraph assessment["Acceptance item"]
         direction TB
@@ -54,7 +54,7 @@ flowchart LR
         live -->|Submit live evidence| acceptance
         acceptance -.->|Any unmet| hold
         hold -.->|Reassess| readiness
-        acceptance -->|All type modules on ServiceNow<br/>and live data moved| retirement
+        acceptance -->|All type modules on<br/>ServiceNow and<br/>live data moved.<br/>Complaints only:<br/>AC-37 must pass with<br/>the bridge unavailable:<br/>automatic and manual<br/>records declaration and<br/>native document editing.<br/>Hold retirement if unmet.| retirement
         retirement -->|Every confirmed type retired| shutdown
     end
 

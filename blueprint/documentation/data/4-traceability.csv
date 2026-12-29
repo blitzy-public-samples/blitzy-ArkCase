@@ -15,7 +15,7 @@ FBR-13,FR-013,ComplaintChannels apply_calendar_folder (remove),BL-044,ATF closed
 FBR-14,FR-014,ComplaintService complaint change event publication,BL-034,ATF history-backed field and participant change events,AC-08
 FBR-15,FR-015,ComplaintService assignment change recording,BL-035,ATF first and changed assignee records and events,AC-08
 FBR-16,FR-016,ComplaintRules review request validation,BL-036,ATF review request saved-ID validation and acceptance or refusal events,AC-08
-FBR-17,FR-017,ComplaintFlows start_complaint_review,BL-036,ATF dispatch one parallel task per approver and complete review without closure,AC-08
+FBR-17,FR-017,ComplaintApi POST /complaints/{complaint_id}/review; ComplaintFlows start_complaint_review,BL-036,"ATF complaint review API handoff: submit requests with multiple approvers through POST /complaints/{complaint_id}/review using a saved complaint ID and an unresolved ID. Verify acceptance for the saved ID and refusal with no review dispatch for the unresolved ID. On acceptance, verify exactly one parallel task per approver and that all are active before any completes. Verify the review stays incomplete until the last task finishes and then completes without closing the complaint.",AC-08
 FBR-18,FR-018,ComplaintFlows complaint review task service level definition,BL-036,ATF each parallel complaint review task is due three days after its own creation,AC-08
 FBR-19,FR-019,ComplaintRules close request validation,BL-038,ATF close validation by mode for invalid bodies and repeated or unresolved complaints,AC-08
 FBR-20,FR-020,ComplaintRules close status-flow check,BL-038,ATF pre-save close status follows the flag on non-edit mismatch,AC-08
