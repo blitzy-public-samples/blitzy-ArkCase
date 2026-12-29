@@ -1,0 +1,61 @@
+name,value,unit,source
+estate_modules,143,modules,MEASURED: blueprint/analysis/size-by-module.csv; count all owner rows
+estate_source_files,5977,source files,MEASURED: blueprint/analysis/size-by-module.csv; sum source_files across all owners
+estate_lines,646571,nonblank lines,MEASURED: blueprint/analysis/size-by-module.csv; sum lines across all owners
+estate_declared_tables,199,distinct declared table names,MEASURED: blueprint/analysis/method.md (Schema comparison); declaration union across database branches and not a deployed count
+estate_declared_columns,2080,column declarations,MEASURED: blueprint/analysis/method.md (Schema comparison); declaration union across database branches and not a deployed count
+estate_deployed_schema,not stated in the plan,deployed schema,UNAVAILABLE: blueprint/analysis/method.md (Schema comparison); declarations do not identify a deployed schema
+estate_content_types,2,repository content types,MEASURED: blueprint/analysis/method.md (Data entities and content types: ENT-104 and ENT-105); cmis:folder and cmis:document
+complaints_modules,2,modules,MEASURED: blueprint/analysis/size-by-module.csv; acm-plugins/acm-default-plugins/acm-complaint-plugin and acm-forms/acm-form-close-complaint only
+complaints_source_files,128,source files,MEASURED: blueprint/analysis/size-by-module.csv; sum source_files for the two Complaints owners
+complaints_lines,15104,nonblank lines,MEASURED: blueprint/analysis/size-by-module.csv; sum lines for the two Complaints owners rather than PS-01
+complaints_web_subtree_owner,acm-standard-applications/arkcase,module path,MEASURED: blueprint/analysis/method.md (Source size and mechanism totals: Complaints web subtree); screen files remain part of the estate but are not added to Complaints
+benchmark_poc_scope,x_casemgmt,application scope,RECORDED: 89e76760599fb9a4320244d58303d93a86e54332:servicenow-case-management-poc/README.md:852-858; the benchmark is not PS-01
+benchmark_case_table_inheritance,extends no platform table,table inheritance,RECORDED: 89e76760599fb9a4320244d58303d93a86e54332:servicenow-case-management-poc/tables/x_casemgmt_case.xml:168; empty super_class
+benchmark_case_task_table_inheritance,extends no platform table,table inheritance,RECORDED: 89e76760599fb9a4320244d58303d93a86e54332:servicenow-case-management-poc/tables/x_casemgmt_case_task.xml:218; empty super_class
+benchmark_case_party_table_inheritance,extends no platform table,table inheritance,RECORDED: 89e76760599fb9a4320244d58303d93a86e54332:servicenow-case-management-poc/tables/x_casemgmt_case_party.xml:222; empty super_class
+target_complaint_table_inheritance,x_arkcase_complaint extends the platform customer service case table which extends task,table inheritance,INFERRED: proposed target architecture in AAP 0.4.4 and ADR-002; not benchmark behavior
+benchmark_scope_coverage,six named modules plus two proxies for Pentaho/Solr aggregates,scope mapping,INFERRED: AAP 0.6.1 and blueprint/analysis/method.md (Source size and mechanism totals: Benchmark scope proxy); report definition files are excluded because the benchmark scope is report views
+benchmark_modules,8,modules,MEASURED: blueprint/analysis/size-by-module.csv; count the selected owners listed in blueprint/analysis/method.md (Source size and mechanism totals: Benchmark scope proxy)
+benchmark_source_files,844,source files,MEASURED: blueprint/analysis/size-by-module.csv; sum source_files for the eight selected owners
+benchmark_lines,97421,nonblank lines,MEASURED: blueprint/analysis/size-by-module.csv; sum lines for the eight selected owners
+benchmark_acm_case_file_plugin_source_files,162,source files,MEASURED: blueprint/analysis/size-by-module.csv; acm-plugins/acm-default-plugins/acm-case-file-plugin
+benchmark_acm_case_file_plugin_lines,17140,nonblank lines,MEASURED: blueprint/analysis/size-by-module.csv; acm-plugins/acm-default-plugins/acm-case-file-plugin
+benchmark_acm_task_plugin_source_files,90,source files,MEASURED: blueprint/analysis/size-by-module.csv; acm-plugins/acm-default-plugins/acm-task-plugin
+benchmark_acm_task_plugin_lines,15738,nonblank lines,MEASURED: blueprint/analysis/size-by-module.csv; acm-plugins/acm-default-plugins/acm-task-plugin
+benchmark_acm_person_plugin_source_files,144,source files,MEASURED: blueprint/analysis/size-by-module.csv; acm-plugins/acm-default-plugins/acm-person-plugin
+benchmark_acm_person_plugin_lines,17227,nonblank lines,MEASURED: blueprint/analysis/size-by-module.csv; acm-plugins/acm-default-plugins/acm-person-plugin
+benchmark_acm_service_users_source_files,174,source files,MEASURED: blueprint/analysis/size-by-module.csv; acm-services/acm-service-users
+benchmark_acm_service_users_lines,20927,nonblank lines,MEASURED: blueprint/analysis/size-by-module.csv; acm-services/acm-service-users
+benchmark_acm_admin_plugin_source_files,119,source files,MEASURED: blueprint/analysis/size-by-module.csv; acm-plugins/acm-default-plugins/acm-admin-plugin
+benchmark_acm_admin_plugin_lines,11574,nonblank lines,MEASURED: blueprint/analysis/size-by-module.csv; acm-plugins/acm-default-plugins/acm-admin-plugin
+benchmark_acm_service_portal_gateway_source_files,46,source files,MEASURED: blueprint/analysis/size-by-module.csv; acm-services/acm-service-portal-gateway
+benchmark_acm_service_portal_gateway_lines,3854,nonblank lines,MEASURED: blueprint/analysis/size-by-module.csv; acm-services/acm-service-portal-gateway
+benchmark_acm_dashboard_plugin_source_files,76,source files,MEASURED: blueprint/analysis/size-by-module.csv; acm-plugins/acm-default-plugins/acm-dashboard-plugin
+benchmark_acm_dashboard_plugin_lines,6898,nonblank lines,MEASURED: blueprint/analysis/size-by-module.csv; acm-plugins/acm-default-plugins/acm-dashboard-plugin
+benchmark_acm_dashboard_plugin_coverage,dashboard aggregate proxy,scope mapping,INFERRED: authenticated dashboard configuration and role-based widget selection support proxy selection but do not establish full coverage; acm-plugins/acm-default-plugins/acm-dashboard-plugin/src/main/java/com/armedia/acm/plugins/dashboard/web/api/GetDashboardConfigAPIController.java:59-74; acm-plugins/acm-default-plugins/acm-dashboard-plugin/src/main/java/com/armedia/acm/plugins/dashboard/web/api/GetWidgetsByUserRolesAPIController.java:57-84
+benchmark_acm_report_plugin_source_files,33,source files,MEASURED: blueprint/analysis/size-by-module.csv; acm-plugins/acm-default-plugins/acm-report-plugin
+benchmark_acm_report_plugin_lines,4063,nonblank lines,MEASURED: blueprint/analysis/size-by-module.csv; acm-plugins/acm-default-plugins/acm-report-plugin
+benchmark_acm_report_plugin_coverage,report aggregate proxy,scope mapping,"INFERRED: Pentaho and Solr wiring plus report scheduling and output collection support proxy selection but do not establish full coverage; acm-plugins/acm-default-plugins/acm-report-plugin/src/main/resources/spring/spring-library-report.xml:10-16,49-64"
+benchmark_recorded_completed_hours,~783,person-hours,RECORDED: completed work; 89e76760599fb9a4320244d58303d93a86e54332:blitzy/documentation/Project Guide.md:18-30
+benchmark_recorded_open_hours,~50,person-hours,RECORDED: open work; 89e76760599fb9a4320244d58303d93a86e54332:blitzy/documentation/Project Guide.md:18-30
+benchmark_recorded_total_hours,~833,person-hours,RECORDED: total; 89e76760599fb9a4320244d58303d93a86e54332:blitzy/documentation/Project Guide.md:18-30
+benchmark_open_platform_engineer_hours,20,person-hours,RECORDED: benchmark open-work split only; sum of the 8 and 12 hour items; 89e76760599fb9a4320244d58303d93a86e54332:blitzy/documentation/Project Guide.md:43-54
+benchmark_open_security_administrator_hours,16,person-hours,RECORDED: benchmark open-work split only; one 16 hour item; 89e76760599fb9a4320244d58303d93a86e54332:blitzy/documentation/Project Guide.md:43-54
+benchmark_open_product_owner_hours,14,person-hours,RECORDED: benchmark open-work split only; sum of the 5 and 4 and 5 hour items; 89e76760599fb9a4320244d58303d93a86e54332:blitzy/documentation/Project Guide.md:43-54
+without_blitzy_hours_per_slice,833,person-hours per slice,INFERRED: AAP 0.6.1-0.6.2 treats benchmark_recorded_total_hours as the integrator translation rate
+with_blitzy_hours_per_slice,50,person-hours per slice,INFERRED: AAP 0.6.1-0.6.2 treats benchmark_recorded_open_hours as the autonomous translation rate
+benchmark_reverse_engineering_days,2,calendar days,ASSUMED: AAP 0.6.1 assigns the first stage to reverse engineering
+benchmark_target_code_completion_days,8,calendar days,ASSUMED: AAP 0.6.1 assigns the second stage to target code completion
+benchmark_platform_build_and_parity_days,5,calendar days,ASSUMED: AAP 0.6.1 assigns the last stage to platform build and parity closure
+benchmark_planning_days,15,calendar days per slice,ASSUMED: AAP 0.6.1; sum of the three assumed stages and not a measured duration
+parallel_pipelines,4,parallel pipelines,ASSUMED: AAP 0.6.1; model capacity and not an observed quantity
+sequence_step_days,21,calendar days per nominal step,ASSUMED: AAP 0.3.4 and 0.6.1; starts from changed-code work and is not a measured finish
+calendar_days_per_week,7,calendar days per week,ASSUMED: AAP 0.6.2 calendar conversion
+calendar_days_per_month,30.4,calendar days per month,ASSUMED: AAP 0.6.2 calendar conversion
+benchmark_elapsed_days,to be verified,calendar days,UNAVAILABLE: AAP 0.6.1 reports no recorded elapsed duration; the planning duration does not supply it
+phase_basis,to be verified,phase sizing basis,UNAVAILABLE: AAP 0.6.1 supplies no phase basis for fixed hours or Without Blitzy durations
+fixed_hours,to be verified,person-hours by phase and approach,UNAVAILABLE: AAP 0.6.1-0.6.2; no phase basis for either approach
+staffing,to be verified,staffing quantity,UNAVAILABLE: AAP 0.6.1; no staffing quantity supplied; benchmark role hours are not staffing
+complaints_gate_run_days,to be verified,calendar days per gate run,UNAVAILABLE: AAP 0.3.4; no timing for the three serial test gates or evidence that they fit in the final stage
+preslice_foundation_days,to be verified,calendar days,UNAVAILABLE: AAP 0.6.2; foundation duration is unsized and outside the changed-code clock
