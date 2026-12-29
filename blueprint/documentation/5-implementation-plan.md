@@ -623,7 +623,7 @@ After exclusions, benchmark extrapolation gives codebase speed; durations and fi
 
 **Data and content phase.** Each module enters separately after its code release passes ATF on test. Accept tooling and report reconciled test counts and checksums for records, fields and attachments. Attachment checks require repository content. Meet the data promotion exit in Implementation plan, Implementation sequencing. Live migration and cutover are outside the schedule.
 
-The P3 offset requires M-03 on test with passing ATF by Day 15. Each wave starts in order when a pipeline is free and a bridge or replacement is ready for each open link. Late entry or exit moves the nominal M-04 finish. M-05 and M-06 are not dated by the wave translation span.
+The P3 offset requires M-03 on test with passing ATF by Day 15. Wave entry follows Implementation plan, Implementation sequencing. Late entry or exit delays M-04. Wave translation leaves M-05 and M-06 undated.
 
 ### Program milestones by sequence step
 
@@ -663,7 +663,7 @@ M-01 is a prerequisite before step 1 with no computed step.
 
 ### Milestone catalog
 
-With Blitzy shows conditional changed-code offsets; every Without Blitzy finish is to be verified. Actual gate finishes remain to be verified. Sized savings accumulate to ~800 person-hours at M-03 and ~6,300 at M-04. No separate saving is sized for M-01 or M-02; additional savings at M-05 to M-08 are to be verified.
+With Blitzy shows conditional changed-code offsets; actual gate finishes and all Without Blitzy finishes are to be verified. Sized savings reach ~800 person-hours at M-03 and ~6,300 at M-04. No separate saving is sized for M-01 or M-02. Additional savings at M-05 to M-08 are to be verified.
 
 | ID | Step | Codebase workstream | With Blitzy | Without Blitzy | Technical codebase exit criterion |
 | --- | --- | --- | --- | --- | --- |
@@ -678,7 +678,7 @@ With Blitzy shows conditional changed-code offsets; every Without Blitzy finish 
 
 ### Milestone finish comparison
 
-**Pure codebase compression.** M-03 has a conditional Day 15 upper bound With Blitzy and a finish to be verified Without Blitzy. M-08 is to be verified under both. Comparable time savings are to be verified.
+**Pure codebase compression.** M-03 has a conditional Day 15 upper bound With Blitzy and a finish to be verified Without Blitzy. M-08 is to be verified under both.
 
 🟧 Without Blitzy · 🟦 With Blitzy · one square per month, rounded up.
 
@@ -724,7 +724,7 @@ With Blitzy shows conditional changed-code offsets; every Without Blitzy finish 
 
 ### Person-hours for sized codebase work
 
-The model saves ~6,300 person-hours on sized translation only. It does not size the full delivery effort.
+Sized translation saves ~6,300 person-hours.
 
 **Sized engineering labor (~94% reduction).** The sized totals are ~6,700 Without Blitzy and ~400 With Blitzy, with fixed work to be verified. Waves 2, 3 and 4 each compare ~1,650 against ~100 person-hours.
 
@@ -773,7 +773,7 @@ The model saves ~6,300 person-hours on sized translation only. It does not size 
 
 *Person-hours for sized codebase work*
 
-**Sized work note.** The chart covers codebase engineering only. The three Complaints passes have no independent sizing basis and stay in the single parent row. Interfaces wait for callers; recording and expert input wait for customer access. Technical governance, its review activities and automated parity review await a phase basis. Data tooling waits for content volumes. The rounding line reconciles displayed wave rows to P3; it is not labor.
+**Sized work note.** The chart covers codebase engineering only. The sized Complaints row covers the proof slice, first pass and remainder. Separate estimates await per-pass effort measurements; backlog item counts do not show the effort split. Interfaces await callers; recording and expert input await customer access. Technical governance, its architecture, security and release reviews, and automated parity review await a phase basis. Data tooling awaits content volumes. Rounding reconciles displayed wave rows to P3 without adding labor.
 
 | Workstream | Without Blitzy | With Blitzy | Saved on sized work only | Basis |
 | --- | ---: | ---: | ---: | --- |
@@ -798,7 +798,7 @@ The model saves ~6,300 person-hours on sized translation only. It does not size 
 
 ### Quantitative comparison summary
 
-The labor comparison uses displayed sized amounts. A comparable time saving is to be verified wherever one finish is unknown.
+Labor savings use displayed sized amounts.
 
 | Codebase metric | Without Blitzy (AI-accelerated integrator) | With Blitzy (pure codebase scope) | **Net compression** |
 | --- | --- | --- | --- |
@@ -848,12 +848,12 @@ Opening the Complaints application exposes ten building blocks. They replace its
 
 Typed Scripted REST and subflows replace shared-state access. Only documented `ComplaintService` and `ArkCaseRuntime` Script Include methods cross module boundaries.
 
-**Proposed REST boundary.** Paths start with `/api/x_arkcase/complaint`, without a version segment. Defaults and sorting follow ArkCase. See Evidence appendix, Assumptions and open questions, for access, flow behavior and unresolved bindings.
+**Proposed REST boundary.** Paths start with `/api/x_arkcase/complaint`, without a version segment. Defaults and sorting follow ArkCase. For BL-002, `ParityHarness` maps the recorded ArkCase complaint ID (a `Long`) to its ServiceNow ID before replay. See Evidence appendix, Assumptions and open questions, for “Complaint identifier and mapping,” access, flow behavior and unresolved bindings.
 
 | Interface | Contract | Provided by | Required by (consumers) |
 | --- | --- | --- | --- |
 | List (BL-001), `GET /complaints` | Optional query parameters: integers `start` (0), `n` (10; page sends 32); Boolean `activeOnly` (true); Strings `s`, `filters`, `searchQuery` (empty). Apply active-status exclusions only when `activeOnly` is true and `filters` is blank. Return 200 with `response.numFound`, `response.start`, `response.docs`, even if empty. | `ComplaintApi` | `ComplaintWorkspace`, `ParityHarness` |
-| Detail (BL-002), `GET /complaints/{complaint_id}` | Required path ID. Return 200 with the access-filtered complaint and relations; 404 if absent. | `ComplaintApi` | `ComplaintWorkspace`, `ParityHarness` |
+| Detail (BL-002), `GET /complaints/{complaint_id}` | Required ServiceNow complaint ID in the path. Return 200 with the access-filtered complaint and relations; 404 if absent. | `ComplaintApi` | `ComplaintWorkspace`, `ParityHarness` |
 | Lookup by number (BL-003), `GET /complaints/by-number/{number}` | Required path String `number`. Return 200 with one complaint; 404 if absent. | `ComplaintApi` | `ComplaintWorkspace`, `ParityHarness` |
 | By user (BL-004), `GET /complaints/by-user/{user}` | Required path String `user`. Return 200: assigned complaints except `CLOSED`, newest created first, unpaged. | `ComplaintApi` | `ComplaintWorkspace`, `ParityHarness` |
 | By assigned user (BL-004), `GET /complaints/assigned` | Required query String `user`; optional integers `start` (0), `n` (5). Return 200: one page, earliest due date first. | `ComplaintApi` | `ComplaintWorkspace`, `ParityHarness` |
@@ -866,7 +866,7 @@ Typed Scripted REST and subflows replace shared-state access. Only documented `C
 
 **Common errors, proposed.** 400: unreadable or out-of-range parameter, unknown filter or sort field, or invalid body. 401: unauthenticated. 403: unauthorized. 500: unhandled failure, with a reference and no internal detail. 503: bridge dependency unresponsive.
 
-**Subflow contracts, proposed.** BL-044 uses `apply_calendar_folder`. On save rollback with a configured calendar user, `ComplaintChannels` requests a hard delete by the folder ID returned from creation or an existing-folder update. It records cleanup success or logs failure without masking the original save failure. Only eligible closure uses `remove`, which moves the folder to Deleted Items. Close review resolves the exact PDF rendition from the saved request and stops if required context is missing. BL-049 uses the `ArkCaseBridge` subflows. Outbound calls are not Complaints REST resources.
+**Subflow contracts, proposed.** BL-044 uses `apply_calendar_folder`. On save rollback with a configured calendar user, `ComplaintChannels` requests a hard delete by the folder ID returned from creation or an existing-folder update. It records cleanup success or logs failure without masking the original save failure. Only eligible closure uses `remove`, which moves the folder to Deleted Items. Close review resolves the exact PDF rendition from the saved request and stops if required context is missing. BL-049 uses the `ArkCaseBridge` subflows. Outbound calls are not Complaints REST resources. Case-number lookup (IF-127, BL-007, FR-062) is separate from the ID-based `read_related_record`. Its callable contract is not stated in the plan and must be agreed before adoption. See the “Case-number lookup” row in Evidence appendix.
 
 | Interface | Contract | Provided by | Required by (consumers) |
 | --- | --- | --- | --- |
@@ -880,7 +880,7 @@ Typed Scripted REST and subflows replace shared-state access. Only documented `C
 
 ### First project verification pod sizing (Weeks 1 to 2.1)
 
-The verification group closes gates and reviews evidence alongside translation. The benchmark's open-work split does not measure Complaints responsibilities.
+The benchmark's open-work split does not measure Complaints responsibilities.
 
 | Engineering role (with Blitzy) | Person-hours | Codebase responsibility across weeks 1 to 2.1 |
 | --- | ---: | --- |
@@ -1037,8 +1037,8 @@ Check permitted and denied access and accessibility for complaints, case files a
 | IntegrationHub workload volume | Volume is not stated in the plan. Measure transaction counts and peaks for the bridge, calendar and external queues. Compare that evidence with the selected subscription and platform limits. |
 | Actual wave readiness and bridge reach | Confirm each open link and which in-process calls need a new interface. |
 | Legacy content actions | `ArkCaseBridge` provides `ComplaintFlows` with retained folder setup, automatic and manual records declaration, and close-time container and file updates. `ComplaintService` consumes the bridge for access-checked document editing. The legacy repository serves retained content; a callable ArkCase endpoint is not established. Before adoption, agree a typed request, result and authorization contract per action, or accept a native replacement. Verify permitted and denied operations, failures, and resulting folder, file and declaration state. |
-| Case-number lookup | BL-007 and FR-062 require an access-checked case lookup for the close form by case number (String), not by ArkCase record ID. `ArkCaseBridge` supplies the lookup to `ComplaintService` while ArkCase owns the case. The typed seam is not stated in the plan. Before coexistence, verify a match returns case number, title, creation date and priority. A lookup without a match leaves those fields empty; denial returns no case data. |
-| Complaint identifier and mapping | The public identifier namespace and wire type are not stated in the plan. ArkCase detail uses a `Long`. `ComplaintApi`, `ArkCaseBridge` and `ParityHarness` agree how that ID maps to the ServiceNow record, including records first created on ServiceNow. Before replay, define how `ParityHarness` translates path and body IDs and compares responses and state in a common namespace. Verify both directions before adoption. An absent or ambiguous mapping must not select a different record or be reported as a match. |
+| Case-number lookup | IF-127 (BL-007, FR-062) requires an access-checked lookup for the close form by case number (String), not by ArkCase record ID. `ArkCaseBridge` supplies the lookup to `ComplaintService` while ArkCase owns the case. The callable contract is not stated in the plan. Before adoption, agree on the contract and verify that a match returns case number, title, creation date and priority. A lookup without a match leaves those fields empty; denial returns no case data. |
+| Complaint identifier and mapping | The BL-002 path takes the ServiceNow complaint ID. `ParityHarness` maps the recorded ArkCase `Long` to that ID before detail replay. ID format, wire type, mappings for records first created on ServiceNow and handling of absent or ambiguous mappings are not stated in the plan. Before replay, `ComplaintApi`, `ArkCaseBridge` and `ParityHarness` agree on a shared mapping. `ParityHarness` translates path and body IDs for replay, then compares responses and state in a common namespace. Verify both mapping directions before adoption. An absent or ambiguous mapping must not select a different record or be reported as a match. |
 | ArkCase read of ServiceNow-owned complaints | Before adoption, `ComplaintApi` provides an authorized read for the ArkCase consumer of ServiceNow-owned complaints. This is not `read_related_record` or a change event. Authenticate the ArkCase caller, resolve the complaint using the agreed identifier mapping, and enforce operation, record and field access. Endpoint, wire fields and identity mechanism are not stated in the plan. Verify that ArkCase can read the correct owned record and receives no data for denied or unmapped requests. |
 | Gate fit and phase basis | Actual serial gate fit, fixed effort and comparable timing are not stated in the plan; see Implementation plan, Blitzy delivery roadmap. |
 | Deployed schema and content volumes | Confirm deployed declarations and measure attachment volumes before sizing tooling. |
