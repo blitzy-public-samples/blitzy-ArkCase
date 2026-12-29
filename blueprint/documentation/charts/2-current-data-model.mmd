@@ -4,12 +4,13 @@ config:
   theme: base
   themeCSS: >-
     .nodeLabel, .edgeLabel, .flowchartTitleText { font-family: Arial, sans-serif; }
-    .edgeLabel rect.background { fill: #FFFFFF; opacity: 1; stroke: #FFFFFF; stroke-width: 4px; }
+    .edgeLabel rect.background { fill: none; stroke: none; }
+    .edgeLabel text { stroke: #FFFFFF; stroke-width: 10px; stroke-linejoin: round; paint-order: stroke; }
   themeVariables:
     fontFamily: 'Arial, sans-serif'
     fontSize: '22px'
     lineColor: '#333333'
-    edgeLabelBackground: '#FFFFFF'
+    edgeLabelBackground: 'transparent'
   flowchart:
     htmlLabels: false
     nodeSpacing: 20

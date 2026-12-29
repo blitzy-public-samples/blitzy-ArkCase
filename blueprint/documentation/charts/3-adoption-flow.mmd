@@ -19,35 +19,35 @@ config:
 ---
 flowchart TB
     accTitle: Proposed adoption flow for one case type
-    accDescr: Adoption requires the full AC-17 record, including a rollback rehearsal on test. It also requires settled decisions on the authorized reverse read, identifier mapping and delivery. See Implementation plan, Migration strategy. Otherwise ArkCase keeps all records. After adoption, ServiceNow owns new records and ArkCase keeps earlier records. M-06 checks tooling on test data without moving live records or changing ownership. Live transfer starts only after M-08 and when every module the type runs is on ServiceNow. Live reconciliation, rollback verification and customer acceptance are required before ServiceNow takes ownership of earlier records. ArkCase retires for the type only after accepted transfer and AC-37, including the native evidence AC-37 specifies for Complaints. While AC-37 is outstanding, ServiceNow owns all records but ArkCase is not retired for this type. During coexistence, rollback requires proof, delta load and reconciliation, a completed ownership handoff and an end to ServiceNow writes. Only then does ArkCase own both cohorts. If any rollback condition fails, ownership stays unchanged.
+    accDescr: The case type stays on ArkCase until the AC-17 adoption gate is met. In coexistence, ServiceNow owns new records and ArkCase owns earlier records. M-06 marks test readiness only and does not move live records or change ownership. Transfer starts only when the live transfer gate after M-08 is met. If that gate or AC-36 is unmet, transfer stays on hold and coexistence continues. An accepted transfer gives ServiceNow all records. AC-37 allows retirement for the case type; otherwise retirement waits. During coexistence, successful rollback returns all records to ArkCase. If rollback is unavailable, ownership stays unchanged. See Implementation plan, Migration strategy, for the gates.
 
     arkcase(["ArkCase service"])
-    adoption["Full AC-17 record, including<br/>rollback rehearsal on test?<br/>Bridge decisions resolved?<br/>See Migration strategy"]
+    adoption["Adoption gate (AC-17)<br/>Implementation plan,<br/>Migration strategy"]
     coexistence["Coexistence<br/>Both systems active"]
     tooling["M-06: Data tooling on test<br/>Live ownership unchanged"]
-    readiness[/"M-08 met and every module<br/>the type runs on ServiceNow?"\]
-    acceptance["Live transfer reconciled,<br/>rollback verified and<br/>customer acceptance received?"]
-    retirementGate["Live transfer accepted<br/>AC-37 met?"]
+    readiness[/"Live transfer ready after M-08?<br/>Implementation plan,<br/>Migration strategy"\]
+    acceptance["Live transfer<br/>AC-36 acceptance gate<br/>Implementation plan,<br/>Migration strategy"]
+    retirementGate["Live transfer accepted<br/>AC-37 met?<br/>Implementation plan,<br/>Migration strategy"]
     retirement(["ArkCase retired for this case type"])
     holdRetirement["Hold retirement<br/>ServiceNow owns all records"]
-    recovery["Delta proof passed?<br/>Delta loaded and reconciled?<br/>Ownership handoff complete?<br/>ServiceNow writes stopped?"]
+    recovery["Rollback gate<br/>Implementation plan,<br/>Migration strategy"]
     rollback(["Roll back to ArkCase<br/>ArkCase owns both cohorts"])
     holdAdoption["Hold adoption<br/>Stay on ArkCase"]
     holdRollback["Stop: rollback unavailable<br/>Ownership unchanged"]
     hold["Hold transfer<br/>Keep ArkCase in service"]
 
     arkcase --> adoption
-    adoption -->|Both met| coexistence
-    adoption -.->|Either unmet| holdAdoption
+    adoption -->|Gate met| coexistence
+    adoption -.->|Gate unmet| holdAdoption
     coexistence -.->|Rollback requested| recovery
-    recovery -.->|All met: roll back| rollback
-    recovery -.->|Any unmet| holdRollback
+    recovery -.->|Gate met: roll back| rollback
+    recovery -.->|Gate unmet| holdRollback
     coexistence --> readiness
     tooling -.->|Prerequisite only| readiness
     readiness -->|Yes: start live transfer| acceptance
     readiness -.->|No| hold
-    acceptance -->|All met| retirementGate
-    acceptance -.->|Any unmet| hold
+    acceptance -->|Gate met| retirementGate
+    acceptance -.->|Gate unmet| hold
     retirementGate -->|Yes| retirement
     retirementGate -.->|No| holdRetirement
 

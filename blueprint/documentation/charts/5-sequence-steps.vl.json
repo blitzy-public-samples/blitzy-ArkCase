@@ -10,7 +10,6 @@
     ],
     "anchor": "start"
   },
-  "description": "Planned phase spans and milestones by sequence step. M-01 and S-01 are prerequisites outside the grid. M-05 to M-08 are placed by gate order only.",
   "background": "white",
   "width": 478,
   "height": {"step": 28},

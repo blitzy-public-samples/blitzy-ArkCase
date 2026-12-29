@@ -5,7 +5,7 @@ config:
   look: classic
   layout: grid
   grid:
-    rowGap: 22
+    rowGap: 12
     columnGap: 34
     curve: rounded
     placements:
@@ -32,19 +32,19 @@ config:
 ---
 flowchart TB
     accTitle: Complaint detail request and its planned proof check
-    accDescr: The detail page calls the registered ArkCase IF-150 handler, FindComplaintByIdAPIController, which reads through ComplaintDao. The baseline capture feeds ParityHarness, which maps the recorded ArkCase complaint ID to its ServiceNow ID before replay through ComplaintApi, ComplaintAccess and ComplaintService. The endpoint path is an intended difference. The planned comparison normalizes IDs from both captures through the same map. It compares request inputs, HTTP status, record count, every returned field and resulting case state field by field. Both reads must leave case state unchanged. ArkCase 500 and planned ServiceNow 404 for a missing complaint are a separate intended difference, not a replay result.
+    accDescr: The detail page calls the registered ArkCase IF-150 handler, FindComplaintByIdAPIController, which reads through ComplaintDao. PC-012 starts with a complaint ID independently verified absent in both systems. After the ArkCase baseline capture, ParityHarness maps the recorded ArkCase ID to its ServiceNow ID only for an existing complaint. A missing or ambiguous mapping blocks evidence. PC-012 reuses the verified absent ID without mapping. The proposed ServiceNow detail GET uses a different path. ComplaintApi calls ComplaintAccess before ComplaintService reads the complaint table and uses recorded fixtures for related data. The PS-01 check uses the ArkCase and ServiceNow captures. See Requirements and acceptance, Functional parity matrix. PC-012 is an intended difference between ArkCase 500 and planned ServiceNow 404, not a replay result.
 
-    caller["Complaint detail page (BL-002, T1)"]
+    caller["Complaint detail page (BL-002, T1)<br/>PC-012 starts with a complaint ID<br/>independently verified absent<br/>in both systems."]
     current["FindComplaintByIdAPIController<br/>ArkCase: registered IF-150 GET"]
     database["ComplaintDao"]
-    record["ArkCase baseline capture<br/>Request, response and before/after case state"]
-    harness["ParityHarness<br/>Maps the recorded ArkCase complaint ID<br/>to its ServiceNow ID before replay"]
-    target["ComplaintApi<br/>Proposed ServiceNow detail GET<br/>Intended difference: endpoint path"]
+    record["ArkCase baseline capture<br/>Request, response and case state<br/>before and after the read"]
+    harness["ParityHarness<br/>Maps the recorded ArkCase ID<br/>to its ServiceNow ID only for<br/>an existing complaint.<br/>A missing or ambiguous mapping<br/>blocks evidence.<br/>PC-012 reuses the verified<br/>absent ID without mapping."]
+    target["ComplaintApi<br/>Proposed ServiceNow detail GET<br/>Uses the replay input ID<br/>Intended difference: endpoint path"]
     access["ComplaintAccess<br/>Read role and record read rule"]
-    service["ComplaintService<br/>Reads the complaint table and recorded fixture"]
-    replay["ServiceNow replay capture<br/>Request, response and before/after case state"]
-    compare["Planned PS-01 comparison<br/>Compare IDs after normalizing them through the same map.<br/>Compare request inputs, HTTP status, record count and every returned field.<br/>Compare resulting case state; both reads must leave it unchanged."]
-    difference["Intended difference for a missing complaint<br/>ArkCase: 500; planned ServiceNow: 404<br/>Not a replay result"]
+    service["ComplaintService<br/>Reads the complaint table and uses<br/>recorded fixtures for related data."]
+    replay["ServiceNow replay capture<br/>Request, response and case state<br/>before and after the read"]
+    compare["Planned PS-01 comparison<br/>Checks both captures. See<br/>Requirements and acceptance,<br/>Functional parity matrix."]
+    difference["PC-012: Intended difference<br/>ArkCase: 500; planned ServiceNow: 404<br/>Not a replay result"]
 
     caller --> current --> database --> record --> harness
     harness --> target --> access --> service --> replay --> compare

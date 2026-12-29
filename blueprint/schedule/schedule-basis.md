@@ -37,10 +37,10 @@ For the Pentaho/Solr aggregates, the dashboard plugin exposes dashboard configur
 
 **Historic provenance.** The branch name `origin/blitzy-7871c364-a98a-4b0b-9eda-3e6a8571a6d2` identifies the historical benchmark. Git reads the cited files at the pinned commit `89e76760599fb9a4320244d58303d93a86e54332` with `git show <commit>:<path>`, without checking out or merging the branch or the commit.
 
-| Cited object and lines | Recorded content |
+| Cited object and lines | Evidence and interpretation |
 | --- | --- |
-| `blitzy/documentation/Project Guide.md:18–30` | 833 person-hours total: 783 completed plus 50 remaining. All completed hours are labeled autonomous; none are manual. |
-| `blitzy/documentation/Project Guide.md:43–54` | Open-work split by owner: platform engineer 8 + 12 = 20, security administrator 16 and product owner 5 + 4 + 5 = 14 person-hours. |
+| `blitzy/documentation/Project Guide.md:18–30` | Recorded total of 833 person-hours: 783 completed plus 50 remaining. All completed hours are labeled autonomous; none are manual. |
+| `blitzy/documentation/Project Guide.md:49–54` | The Guide gives an owner and an ETA for each open issue but states no role split. Summing ETA hours by owner gives 8 + 12 = 20 for the platform engineer, 16 for the security administrator and 5 + 4 + 5 = 14 for the product owner. |
 | `servicenow-case-management-poc/README.md:852–858` | Six named modules and a reference to Pentaho/Solr aggregates for dashboards and reports. |
 | `servicenow-case-management-poc/tables/x_casemgmt_case.xml:168`, `x_casemgmt_case_task.xml:218`, `x_casemgmt_case_party.xml:222` | The three benchmark tables extend no platform table: each `super_class` element is empty. |
 
@@ -195,14 +195,14 @@ These are savings on sized work only. A time saving or time-compression percenta
 | Platform build and parity closure | `benchmark_platform_build_and_parity_days` | 11 to 15 | 5 days | Close PS-01, remaining reads and then write/workflow/interface gates with ATF and harness replay; include the bridge in the final pass. |
 | **Total** | `benchmark_planning_days` | **1 to 15** | **15 days** | **First-slice planning span; gate-run fit is to be verified.** |
 
-| Verification pod role | Benchmark `name` key | Benchmark open work (recorded) | Complaints role hours |
+| Verification pod role | Benchmark `name` key | Benchmark open-work hours | Complaints role hours |
 | --- | --- | ---: | --- |
 | Platform engineer | `benchmark_open_platform_engineer_hours` | 20 | to be verified |
 | Security administrator | `benchmark_open_security_administrator_hours` | 16 | to be verified |
 | Product owner | `benchmark_open_product_owner_hours` | 14 | to be verified |
-| **Total** | `benchmark_recorded_open_hours` | **50** | **~50 sized plus fixed work to be verified** |
+| **Total** | `benchmark_recorded_open_hours` | **50 (recorded)** | **~50 sized plus fixed work to be verified** |
 
-The benchmark role split adds to `20 + 16 + 14 = 50`; it is not a basis for splitting Complaints work or for inferring staffing. Use the With Blitzy P1 and P2 rows of [phase-sizing.csv](data/phase-sizing.csv) for the Complaints pod total. P1 contributes no sized product and remains unsized; P2 contributes `1 × 50 = 50`. The same Without Blitzy scope has ~850 sized hours plus fixed work to be verified, and its duration is to be verified. The pod spans the plan through the conditional M-03 Week 2.1 offset; M-01 work is outside the changed-code clock and has no computed finish.
+The role hours calculated from issue ETAs sum to `20 + 16 + 14 = 50`, matching the remaining hours recorded on line 27 of the Guide. They do not size Complaints work by role or establish staffing. Use the With Blitzy P1 and P2 rows of [phase-sizing.csv](data/phase-sizing.csv) for the Complaints pod total. P1 contributes no sized product and remains unsized; P2 contributes `1 × 50 = 50`. The same Without Blitzy scope has ~850 sized hours plus fixed work to be verified, and its duration is to be verified. The pod spans the plan through the conditional M-03 Week 2.1 offset; M-01 work is outside the changed-code clock and has no computed finish.
 
 ## Questions for human judgment
 
@@ -218,7 +218,7 @@ The benchmark role split adds to `20 + 16 + 14 = 50`; it is not a basis for spli
 | Lengths and fit of three serial test ATF and harness runs | Individual gate finishes are to be verified. The record does not establish that S-02/M-02, S-03 and S-04/M-03 fit Days 11 to 15. Preserve order; unsupported conflicting finishes, including dependent wave offsets, are to be verified. |
 | Wave-entry bridge or replacement readiness for each open link, including in-process links that need a target interface | Readiness at each planned wave entry is to be verified. A late bridge or replacement can move the P3 wave span and M-04, M-07 and M-08 finishes even if M-03 fits Day 15. The actual wave span and those finishes are to be verified. |
 | Complaints pass and role effort splits | The three pass rows and all role hours are to be verified. Keep the measured scope and sized parent total separate from these unmeasured splits. |
-| Caller code-gate readiness, replacement of remaining ArkCase callers and cross-cutting timing basis | Per-interface effort and the M-05, full P3, M-07 and M-08 finishes are to be verified. Cross-cutting starts per interface after its first caller passes its code gate on test. M-05 requires recorded passing test evidence for the planned changes to roles, integrations, notifications and reporting. It also requires a caller list showing that no caller of a replaced interface remains on ArkCase. |
+| Caller code-gate readiness, replacement of remaining ArkCase callers and cross-cutting timing basis | Without a cross-cutting timing basis, per-interface effort and the M-05, full P3, M-07 and M-08 finishes are to be verified. See the M-05 row under Milestone finishes and cumulative savings for the requirements. |
 | Customer access | Recording/expert-input effort is to be verified; it depends on access to people and source behavior. |
 | Content volumes, deployed schema and customer configuration | Effort for data tooling and reconciliation is to be verified, as are the M-06, full P3, M-07 and M-08 finishes. M-06 requires accepted tooling and reconciliation of record, field and attachment counts and checksums on test data. The declaration union cannot establish deployment or attachment volumes. |
 | P4 basis and readiness work | P4 span, M-07 and M-08 finishes and finish from notice to proceed are to be verified. Test readiness does not date live transfer or retirement. |
@@ -226,6 +226,6 @@ The benchmark role split adds to `20 + 16 + 14 = 50`; it is not a basis for spli
 
 M-04 marks completion of all four waves, not full P3, which also waits for M-05 and M-06. M-07 waits for all three milestones, and M-08 waits for M-07.
 
-**Sequencing decision.** The derived spans fit the canonical steps only under the stated assumptions. Verify that the three first-slice exits fit the final stage and that each wave can enter and exit on schedule. Do not move any canonical ID, step or gate to make a finish fit. Mark an incompatible finish **to be verified** and report the dependency in the PR even if the arithmetic passes.
+**Sequencing decision.** Implementation sequencing governs milestone IDs, steps, gate requirements, and gate order. Day 15 is a changed-code upper bound for M-02 and M-03 only if all three gate runs fit the final stage. If they overrun, their finishes and dependent finishes move without changing gate order. The nominal wave span and M-04 offset depend on M-03 closing by Day 15 and on timely wave entry and exit gates. Unsupported finishes remain **to be verified**.
 
-**Forward handoff.** This record and the four linked CSVs supply Document 5's schedule sections and charts. Use the milestone ledger for the finish comparison. Use the milestone-to-effort crosswalk in Document 5's effort outputs to distinguish sized scope from partial and unsized work and to avoid double counting. Take the paired effort chart's rows and figures from the workstream ledger. Carry the entry gates into the planned P3 phase table span and the M-04 finish in the milestone catalog and finish comparison. The Day 15 boundary and Day 16 work entry require the M-03 release on test with passing ATF by Day 15, a free pipeline in wave order, and a bridge or replacement ready for each open link. Show 30 days (1.0 months) for nominal wave translation only and Day 45 as the nominal M-04 changed-code offset. Both depend on timely wave entries and exits. Keep the actual wave span, full P3 finish and actual M-04, M-07 and M-08 finishes **to be verified**. Reconcile the two step charts, the catalog and the comparison against canonical sequencing before finalizing Document 5. Do not name or link the calculation record or its four CSVs in the customer Markdown, charts, appendix or PDF. The schedule files belong in the separate `Add schedule basis` package commit after Document 5.
+**Forward handoff.** The [benchmark ledger](data/benchmark.csv) supplies sizing inputs. The [phase ledger](data/phase-sizing.csv) supplies phase sizing and nominal changed-code offsets only. The [milestone ledger](data/milestone-finishes.csv) supplies the finish comparison, where modeled offsets remain conditional. The [workstream ledger](data/workstream-hours.csv) supplies the paired-hours chart. The milestone-to-effort crosswalk identifies partial coverage and unsized work and prevents double counting between component and rollup rows.

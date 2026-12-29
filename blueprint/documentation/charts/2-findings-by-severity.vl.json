@@ -1,7 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "title": "Findings by severity",
-  "description": "Code-level findings are not stated in the plan.",
   "background": "white",
   "padding": 16,
   "width": 320,

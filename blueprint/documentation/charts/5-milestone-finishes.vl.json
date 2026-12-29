@@ -5,7 +5,6 @@
     "subtitle": "Dashed bars show planning offsets, not measured finishes.",
     "anchor": "start"
   },
-  "description": "Paired finishes for M-01 to M-08, with Without Blitzy first. Only three changed-code offsets have bars; all other finishes are to be verified.",
   "background": "white",
   "padding": 12,
   "width": 250,
@@ -15,9 +14,9 @@
       {"milestone_id": "M-01", "step": "Before step 1; no computed step", "approach": "Without Blitzy", "offset_days": null, "finish": "to be verified"},
       {"milestone_id": "M-01", "step": "Before step 1; no computed step", "approach": "With Blitzy", "offset_days": null, "finish": "to be verified"},
       {"milestone_id": "M-02", "step": "1", "approach": "Without Blitzy", "offset_days": null, "finish": "to be verified"},
-      {"milestone_id": "M-02", "step": "1", "approach": "With Blitzy", "offset_days": 15, "finish": "Day 15 (Week 2.1), from the start of changed-code work; first-slice upper bound only if all three serial gates, each with test ATF and harness replay, fit Days 11 to 15"},
+      {"milestone_id": "M-02", "step": "1", "approach": "With Blitzy", "offset_days": 15, "finish": "Day 15 (Week 2.1), from the start of changed-code work; first-slice upper bound only if all three serial gates fit Days 11 to 15"},
       {"milestone_id": "M-03", "step": "1", "approach": "Without Blitzy", "offset_days": null, "finish": "to be verified"},
-      {"milestone_id": "M-03", "step": "1", "approach": "With Blitzy", "offset_days": 15, "finish": "Day 15 (Week 2.1), from the start of changed-code work; first-slice upper bound only if all three serial gates, each with test ATF and harness replay, fit Days 11 to 15"},
+      {"milestone_id": "M-03", "step": "1", "approach": "With Blitzy", "offset_days": 15, "finish": "Day 15 (Week 2.1), from the start of changed-code work; first-slice upper bound only if all three serial gates fit Days 11 to 15"},
       {"milestone_id": "M-04", "step": "3", "approach": "Without Blitzy", "offset_days": null, "finish": "to be verified"},
       {"milestone_id": "M-04", "step": "3", "approach": "With Blitzy", "offset_days": 45, "finish": "Day 45 (Week 6.4, Month 1.5 cumulative), from the start of changed-code work; planning offset subject to M-03 and the wave gates"},
       {"milestone_id": "M-05", "step": "3", "approach": "Without Blitzy", "offset_days": null, "finish": "to be verified"},
@@ -87,7 +86,7 @@
       },
       "layer": [
         {
-          "mark": {"type": "bar", "size": 12, "fill": "white", "strokeWidth": 2, "strokeDash": [4, 2]},
+          "mark": {"type": "bar", "size": 12, "fill": "transparent", "strokeWidth": 2, "strokeDash": [4, 2]},
           "encoding": {
             "x2": {"datum": 0},
             "stroke": {
@@ -104,7 +103,17 @@
             ]
           }
         },
-        {"mark": {"type": "point", "shape": "diamond", "filled": true, "size": 38, "color": "#222222", "aria": false}},
+        {
+          "mark": {"type": "point", "shape": "diamond", "filled": true, "size": 38, "opacity": 1, "aria": false},
+          "encoding": {
+            "fill": {
+              "field": "approach",
+              "type": "nominal",
+              "scale": {"domain": ["Without Blitzy", "With Blitzy"], "range": ["#E69F00", "#0072B2"]},
+              "legend": null
+            }
+          }
+        },
         {
           "mark": {"type": "text", "align": "left", "baseline": "middle", "dx": 8, "fontSize": 12, "fontWeight": "bold"},
           "encoding": {"text": {"field": "bar_label"}}

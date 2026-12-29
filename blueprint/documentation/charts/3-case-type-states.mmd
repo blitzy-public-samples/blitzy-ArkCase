@@ -19,35 +19,35 @@ config:
 ---
 flowchart TB
     accTitle: Case-type states with rollback
-    accDescr: The case type stays on ArkCase until its full AC-17 record, including a test rollback rehearsal, is complete. Adoption also waits for the authorized reverse read, identifier mapping and delivery decisions in Implementation plan, Migration strategy. In coexistence, ServiceNow owns new records and ArkCase owns earlier records. M-06 verifies tooling on test data. No live records move or change ownership. Live transfer waits for M-08 and for every module the type runs to be on ServiceNow. Failed reconciliation, rollback verification or customer acceptance leaves ownership in coexistence unchanged. Accepted transfer gives ServiceNow both cohorts. ArkCase retirement waits for AC-37, which includes native evidence for Complaints. If AC-37 is unmet, retirement stays on hold and ServiceNow still owns all records. During coexistence, rollback succeeds only after the delta loads and reconciles, the ownership handoff is complete and ServiceNow writes stop. ArkCase then owns both earlier and new records. If proof, restore, handoff or write cessation fails, rollback is unavailable and ownership stays unchanged.
+    accDescr: The case type stays on ArkCase until the AC-17 adoption gate is met. In coexistence, ServiceNow owns new records and ArkCase owns earlier records. M-06 marks test readiness only and does not move live records or change ownership. Transfer starts only when the live transfer gate after M-08 is met. If that gate or AC-36 is unmet, the case type stays in coexistence. ServiceNow owns all records after accepted transfer. ArkCase retires for the case type if AC-37 is met; otherwise retirement stays on hold. During coexistence, successful rollback returns all records to ArkCase. If rollback is unavailable, ownership stays unchanged. See Implementation plan, Migration strategy, for the gates.
 
     legacy(["ArkCase service"])
-    rehearsal["Full AC-17 record, including<br/>rollback rehearsal on test?<br/>Bridge decisions resolved?<br/>See Migration strategy"]
+    rehearsal["Adoption gate (AC-17)<br/>Implementation plan,<br/>Migration strategy"]
     coexist["Coexistence<br/>Both systems active"]
     holdAdoption["Hold adoption<br/>Stay on ArkCase"]
     tooling["M-06: Data tooling on test<br/>Live ownership unchanged"]
-    rollbackGate["Delta proof passed?<br/>Delta loaded and reconciled?<br/>Ownership handoff complete?<br/>ServiceNow writes stopped?"]
+    rollbackGate["Rollback gate<br/>Implementation plan,<br/>Migration strategy"]
     rollback(["Roll back to ArkCase<br/>ArkCase owns both cohorts"])
     holdRollback["Stop: rollback unavailable<br/>Ownership unchanged"]
-    readiness[/"M-08 met and every module<br/>the type runs on ServiceNow?"\]
-    transfer["Live transfer and checks<br/>Reconcile live data and content<br/>Verify rollback delta<br/>Obtain customer acceptance"]
-    accepted["Live transfer accepted"]
+    readiness[/"Live transfer ready after M-08?<br/>Implementation plan,<br/>Migration strategy"\]
+    transfer["Live transfer<br/>AC-36 acceptance gate<br/>Implementation plan,<br/>Migration strategy"]
+    accepted["Live transfer accepted<br/>AC-37 met?<br/>Implementation plan,<br/>Migration strategy"]
     holdTransfer["Hold transfer<br/>Stay in coexistence"]
     holdRetirement["Hold retirement<br/>ServiceNow owns all records"]
     retired(["ArkCase retired for this case type"])
 
     legacy --> rehearsal
-    rehearsal -->|Both met| coexist
-    rehearsal -.->|Either unmet| holdAdoption
+    rehearsal -->|Gate met| coexist
+    rehearsal -.->|Gate unmet| holdAdoption
     coexist -.->|Rollback requested| rollbackGate
-    rollbackGate -.->|All met| rollback
-    rollbackGate -.->|Any unmet| holdRollback
+    rollbackGate -.->|Gate met| rollback
+    rollbackGate -.->|Gate unmet| holdRollback
     coexist --> readiness
     tooling -.->|Prerequisite only| readiness
-    readiness -->|Both met| transfer
-    readiness -.->|Either unmet| holdTransfer
-    transfer -->|All checks pass| accepted
-    transfer -.->|Any check unmet| holdTransfer
+    readiness -->|Yes: start live transfer| transfer
+    readiness -.->|No| holdTransfer
+    transfer -->|Gate met| accepted
+    transfer -.->|Gate unmet| holdTransfer
     accepted -->|AC-37 met| retired
     accepted -.->|AC-37 unmet| holdRetirement
 

@@ -8,7 +8,6 @@
     ],
     "anchor": "start"
   },
-  "description": "Unique modules by domain and planned phase. Complaints starts the stack; domain-wave modules follow. Shared platform is a roll-up.",
   "background": "white",
   "width": 395,
   "height": {"step": 27},

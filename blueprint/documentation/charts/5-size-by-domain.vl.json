@@ -8,7 +8,6 @@
     ],
     "anchor": "start"
   },
-  "description": "Source-file counts by ordered domain and roll-up, with separate segments for the two Complaints modules, up to two named other modules, and remaining modules.",
   "background": "white",
   "width": 280,
   "height": {"step": 58},

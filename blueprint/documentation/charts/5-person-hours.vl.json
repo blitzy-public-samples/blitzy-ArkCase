@@ -1,7 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "title": "Person-hours for sized codebase work",
-  "description": "Paired Without Blitzy and With Blitzy translation hours. Detail panels repeat selected workstreams without adding effort. Unknown work has no bar.",
   "background": "white",
   "padding": 12,
   "spacing": 20,
@@ -58,7 +57,7 @@
       "layer": [
         {
           "transform": [{"filter": "datum.hours > 0 && datum.approach === 'Without Blitzy'"}],
-          "mark": {"type": "bar", "orient": "horizontal", "fill": "white", "stroke": "#E69F00", "strokeDash": [4, 2], "strokeWidth": 1.7},
+          "mark": {"type": "bar", "orient": "horizontal", "fill": "transparent", "stroke": "#E69F00", "strokeDash": [4, 2], "strokeWidth": 1.7},
           "encoding": {"yOffset": {"field": "approach", "type": "nominal", "sort": ["Without Blitzy", "With Blitzy"]}}
         },
         {
@@ -101,7 +100,7 @@
           "layer": [
             {
               "transform": [{"filter": "datum.hours > 0 && datum.approach === 'Without Blitzy'"}],
-              "mark": {"type": "bar", "orient": "horizontal", "fill": "white", "stroke": "#E69F00", "strokeDash": [4, 2], "strokeWidth": 1.7},
+              "mark": {"type": "bar", "orient": "horizontal", "fill": "transparent", "stroke": "#E69F00", "strokeDash": [4, 2], "strokeWidth": 1.7},
               "encoding": {"yOffset": {"field": "approach", "type": "nominal", "sort": ["Without Blitzy", "With Blitzy"]}}
             },
             {

@@ -5,12 +5,12 @@ config:
   look: classic
   layout: dagre
   htmlLabels: false
-  themeCSS: 'text { font-family: Arial, sans-serif; } .edgeLabel rect.background { fill: #FFFFFF; opacity: 1; }'
+  themeCSS: 'text { font-family: Arial, sans-serif; } .edgeLabel rect.background { fill: none; } .edgeLabel text { paint-order: stroke; stroke: #FFFFFF; stroke-width: 10px; stroke-linejoin: round; }'
   themeVariables:
     fontFamily: 'Arial, sans-serif'
     fontSize: '16px'
     lineColor: '#333333'
-    edgeLabelBackground: '#FFFFFF'
+    edgeLabelBackground: 'transparent'
   flowchart:
     nodeSpacing: 20
     rankSpacing: 32

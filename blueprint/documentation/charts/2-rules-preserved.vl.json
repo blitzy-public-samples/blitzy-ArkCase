@@ -5,7 +5,6 @@
     "subtitle": "Preserved on the left; not preserved on the right",
     "anchor": "start"
   },
-  "description": "Counts of Complaints business rules and workflow branches with a preservation decision, grouped by rule area. Inventory rows are excluded.",
   "background": "white",
   "width": 460,
   "height": {"step": 34},

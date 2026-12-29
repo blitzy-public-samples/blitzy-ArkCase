@@ -10,7 +10,6 @@
     ],
     "anchor": "start"
   },
-  "description": "Phase spans and milestone gates on the changed-code sequence. Each step is about 3 weeks of changed-code work; nominal grid scale: steps 1 to 4 ≈ 2.8 months. The platform approach and catalog are prerequisites before the grid. Step 4 gives no computed finish for whole-system parity or cutover readiness. The grid does not date live retirement.",
   "background": "white",
   "width": 478,
   "height": {"step": 28},

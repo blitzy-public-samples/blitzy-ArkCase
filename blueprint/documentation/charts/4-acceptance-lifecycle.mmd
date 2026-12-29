@@ -5,12 +5,12 @@ config:
   layout: dagre
   look: classic
   htmlLabels: false
-  themeCSS: 'text { font-family: Arial, sans-serif; } .edgeLabel rect.background { fill: #FFFFFF; opacity: 1; }'
+  themeCSS: 'text { font-family: Arial, sans-serif; } .edgeLabel rect.background { fill: none; } .edgeLabel text { paint-order: stroke; stroke: #FFFFFF; stroke-width: 10px; stroke-linejoin: round; }'
   themeVariables:
     fontFamily: Arial, sans-serif
     fontSize: '18px'
     lineColor: '#333333'
-    edgeLabelBackground: '#FFFFFF'
+    edgeLabelBackground: 'transparent'
   flowchart:
     wrappingWidth: 270
     nodeSpacing: 18
@@ -20,9 +20,9 @@ config:
 ---
 flowchart TB
     accTitle: Planned acceptance lifecycle
-    accDescr: Agree the criterion and check release eligibility. Hold entry if prerequisites are unmet and recheck them before collecting phase evidence. Run ATF only on test. For adoption, add accessibility and role checks for the confirmed case type and a rollback rehearsal on test. If evidence falls short, correct the gaps and repeat the checks. Record customer sign-off and production approval independently where required. At cutover, check readiness before reconciling live data and verifying rollback. Hold transfer and reassess if readiness, live checks or customer acceptance is missing. Retire the case type only when AC-37 is met. Shut down ArkCase only after every confirmed type retires.
+    accDescr: Agree on the criterion and check release eligibility. Hold entry if prerequisites are unmet and recheck them before collecting phase evidence. Run ATF only on test. For adoption, add accessibility and role checks for the confirmed case type and a rollback rehearsal on test. If evidence falls short, correct the gaps and repeat the checks. Record customer sign-off and production approval independently where required. At cutover, check readiness before reconciling live data and verifying rollback. Hold transfer and reassess if readiness, live checks or customer acceptance is missing. Retire the case type only when AC-37 is met. Shut down ArkCase only after every confirmed type retires.
 
-    criterion(["Agree the criterion"])
+    criterion(["Agree on the criterion"])
     eligible["Check release eligibility"]
     entryHold["Hold entry"]
     phase["Phase evidence"]

@@ -5,7 +5,6 @@
     "subtitle": "Classes describe planned behavior, not results.",
     "anchor": "start"
   },
-  "description": "Counts of distinct planned PS-01 cases by complaint view and intended class, not parity results.",
   "background": "white",
   "width": 440,
   "height": {"step": 42},
