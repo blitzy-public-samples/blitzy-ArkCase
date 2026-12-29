@@ -855,26 +855,26 @@ Fit is not parity. Prefer customer-accepted platform behavior. The [65-row Compl
 
 | Topic | Open decision or input |
 | --- | --- |
-| Platform release and entitlements | Confirm the release, customer service case entitlement and IntegrationHub availability. |
-| Transaction duration and results | Transaction and query result limits are not stated in the plan. Confirm both against the selected release and representative requests. |
-| Flow execution | Flow execution limits are not stated in the plan. Confirm them for approval and intake processing. |
+| Platform release and entitlements | The release, customer service case entitlement and IntegrationHub availability still need confirmation. |
+| Transaction duration and results | Transaction and query result limits are not stated in the plan. Both limits need confirmation against the selected release and representative requests. |
+| Flow execution | Flow execution limits are not stated in the plan. Those limits need confirmation for approval and intake processing. |
 | Attachment size and storage | Limits and legacy content volumes are not stated in the plan. Both need confirmation before agreement on attachment and version behavior. |
-| Integration volumes | Volumes and external queue bindings are not stated in the plan. Confirm directory, mail, calendar and portal expectations. |
+| Integration volumes | Volumes and external queue bindings are not stated in the plan. Directory, mail, calendar and portal expectations need confirmation. |
 | Cross-scope access | The permitted case and task operations and required application permissions are not stated in the plan. |
-| Staff identities and effective access | Confirm the deployed sign-in profile, scoped role mappings, default assignee and group, and document-control policy. |
-| External caller and mail trust | Decide caller verification, operation authorization and trusted mail admission before enabling these connections. |
+| Staff identities and effective access | The deployed sign-in profile, scoped role mappings, default assignee and group, and document-control policy still need confirmation. |
+| External caller and mail trust | Enabling these connections depends on decisions about caller verification, operation authorization and trusted mail admission. |
 | Scanned-batch intake (BL-043) | Adapter transport, batch format and partial-failure handling are not stated in the plan. Implementation plan, Phase 1 project scope, describes the proposed intake contract. |
 | Callable bridge contracts | Endpoints, identity and errors for in-process calls require confirmation. Every confirm pair needs resolution before use. Implementation plan, Phase 1 project scope, sets out the proposed bridge contracts. In Implementation plan, Evidence appendix, the rows “Complaint identifier and mapping” and “ArkCase read of ServiceNow-owned complaints” cover open decisions. Implementation plan, Migration strategy, covers interim record ownership. |
-| Two-way change delivery | Agree on acknowledgment, duplicate handling and failure recovery before adoption. See Implementation plan, Phase 1 project scope. For the separate rollback delta, see Implementation plan, Migration strategy. |
-| Retained content operations | Decide callable contracts or accepted native replacements for legacy folders, declaration and WebDAV editing before adoption. Native declaration after coexistence is not stated in the plan. Confirm declaration policy and retention settings. See Implementation plan, Phase 1 project scope. |
-| External address handoff | Retention by the map service is not stated in the plan. Confirm whether to retain the link and obtain customer privacy approval first. |
-| Lookup and paging behavior | Confirm whether the two assignee reads stay separate and resolve the status difference, paging limits and error response. |
+| Two-way change delivery | Adoption requires agreement on acknowledgment, duplicate handling and failure recovery. Implementation plan, Phase 1 project scope, describes the change interface. Implementation plan, Migration strategy, covers the separate rollback delta. |
+| Retained content operations | Adoption requires a decision on callable contracts or accepted native replacements for legacy folders, declaration and WebDAV editing. Native declaration after coexistence is not stated in the plan. Declaration policy and retention settings need confirmation. The related design is in Implementation plan, Phase 1 project scope. |
+| External address handoff | Retention by the map service is not stated in the plan. Whether the link stays remains open. Keeping it requires prior customer privacy approval. |
+| Lookup and paging behavior | Whether the two assignee reads stay separate remains open. The status difference, paging limits and error response also need resolution. |
 | Case-number lookup contract (IF-127) | The callable contract for lookup by case number is not stated in the plan. The lookup is distinct from `read_related_record`, which takes a record type and ArkCase ID. Adoption requires a decision on the lookup contract. |
-| List freshness and close review | Confirm direct table reads and the native close guard. Failure handling for a retained index needs agreement, and close-review task settings need confirmation. |
+| List freshness and close review | Direct table reads and the native close guard need confirmation. Failure handling for a retained index needs agreement, and close-review task settings need confirmation. |
 | Complaint review dispatch (BL-036) | Deployed dispatch is not stated in the plan. The open question is “Complaint review dispatch” in Business rules, security and data, Evidence appendix. |
 | Unresolved complaint on native close | The HTTP status and response body are not stated in the plan. The open question appears in Business rules, security and data, Evidence appendix, in the row “Missing complaint on close”. |
 | Case types and cutover | AC-16 in Requirements and acceptance, Acceptance criteria you sign off on, covers deployed case-type confirmation. Implementation plan, Migration strategy, gives rollback prerequisites. |
-| External referral contact (BL-040) | Contact beyond the saved person and organization link is not stated in the plan. Confirm whether any external contact is required. |
+| External referral contact (BL-040) | Contact beyond the saved person and organization link is not stated in the plan. Whether any external contact is required remains open. |
 | Billing invoice rules (BL-064) | The configured invoice rule's conditions and outcomes are not stated in the plan. BL-064 implementation requires customer confirmation of both. |
 
 ### Data files
