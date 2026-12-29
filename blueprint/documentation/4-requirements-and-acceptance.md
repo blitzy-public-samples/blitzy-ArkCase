@@ -255,7 +255,7 @@ The [acceptance register](data/4-acceptance-criteria.csv) has 38 criteria, order
 | Complaints, first pass | AC-05 to AC-06 | Prior proof-slice release and ATF result, then a parity report for each remaining read item. |
 | Complaints, remainder | AC-07 to AC-09 | Prior read release and ATF result, plus an agreed comparison method. Record write, workflow and interface parity and access evidence on test. |
 | Domain waves | AC-10 to AC-11 | Complaints remainder release and ATF result, then a pipeline free in wave order and open links addressed. Record parity evidence for every module in the wave. |
-| Cross-cutting | AC-12 to AC-13 | First caller's code gate on test per interface. Close the caller list for replaced interfaces and collect roles, notifications and reporting evidence. |
+| Cross-cutting | AC-12 to AC-13 | First caller's code gate on test per interface. Close the caller list for replaced interfaces and collect passing test evidence for roles, integrations, notifications and reporting. |
 | Data readiness | AC-14 to AC-15 | Enter after each module's code gate. Accept tooling only with reconciled counts and checksums for test records, fields and attachments. No live ownership changes. |
 | Case-type confirmation and adoption | AC-16 to AC-29 | Confirm deployed types. AC-17 requires the type's code gate, accessibility, role evidence, rollback rehearsal, production approval and customer sign-off. |
 | Whole-system parity | AC-30 to AC-31 | Domain waves, cross-cutting work and module test reconciliation must pass first. Compare all whole-system cases against reconciled test data. |

@@ -54,15 +54,16 @@ Use the [benchmark ledger](data/benchmark.csv) `name` keys `estate_lines` for E,
 
 Use the `Gate | Domains | Modules | Files | Lines` table under [Domain order, waves and coexistence](../analysis/method.md#domain-order-waves-and-coexistence) for frozen membership and totals. Join the `Module` owner paths in the [Module order within domains](../analysis/method.md#module-order-within-domains) table to [size-by-module.csv](../analysis/size-by-module.csv) on `module` and sum `source_files` and `lines` by `Gate`. Join both `from_module` and `to_module` in [module-dependencies.csv](../analysis/module-dependencies.csv) to the same owner keys, and sum `references` for domain order and the reference-count reconciliation below.
 
-For each wave's joined lines `L`, calculate the exact share `7 × L / 631,467`. Allocate each whole part first; award the two remaining equivalents to the largest fractions, Wave 4 then Wave 3. The fraction columns use exact ratios, not rounded display shares.
+For each wave's joined lines `L`, calculate the exact share `7 × L / 631,467`. Allocate each whole part first; award the two remaining equivalents to the largest fractions, Wave 4 then Wave 3. Round shares to two decimals for display only. The Complaints sample has no residual share and is excluded from the total.
 
-| Wave | Domains in order | Modules | Files | Lines | Exact share | Whole part | Exact fraction | Allocated |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | Case management (other modules), External request integration, Discovery, Oversight, Operational visibility, Case support, Reference data | 34 | 953 | 99,596 | 697,172 / 631,467 | 1 | 65,705 / 631,467 | 1 |
-| 2 | Shared platform (roll-up) | 55 | 2,298 | 212,803 | 1,489,621 / 631,467 | 2 | 226,687 / 631,467 | 2 |
-| 3 | Access administration, Content management | 35 | 1,313 | 151,213 | 1,058,491 / 631,467 | 1 | 427,024 / 631,467 | 2 |
-| 4 | Work management, Privacy/SAR extension, Financial support, U.S. Government FOIA extension | 17 | 1,285 | 167,855 | 1,174,985 / 631,467 | 1 | 543,518 / 631,467 | 2 |
-| **Total** | **Residual estate** | **141** | **5,849** | **631,467** | **7** | **5** | **2** | **7** |
+| Wave | Domains in order | Modules | Files | Lines | Exact share | Share, rounded | Whole part | Exact fraction | Allocated |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Sample | Complaints | 2 | 128 | 15,104 | n/a | n/a | n/a | n/a | 1 (separate) |
+| 1 | Case management (other modules), External request integration, Discovery, Oversight, Operational visibility, Case support, Reference data | 34 | 953 | 99,596 | 697,172 / 631,467 | 1.10 | 1 | 65,705 / 631,467 | 1 |
+| 2 | Shared platform (roll-up) | 55 | 2,298 | 212,803 | 1,489,621 / 631,467 | 2.36 | 2 | 226,687 / 631,467 | 2 |
+| 3 | Access administration, Content management | 35 | 1,313 | 151,213 | 1,058,491 / 631,467 | 1.68 | 1 | 427,024 / 631,467 | 2 |
+| 4 | Work management, Privacy/SAR extension, Financial support, U.S. Government FOIA extension | 17 | 1,285 | 167,855 | 1,174,985 / 631,467 | 1.86 | 1 | 543,518 / 631,467 | 2 |
+| **Total** | **Residual estate** | **141** | **5,849** | **631,467** | **7** | **7.00** | **5** | **2** | **7** |
 
 **Planning-read reconciliation.** The frozen estate, back end and Wave 3 each have two fewer files and 2,232 fewer nonblank lines than the planning reads after excluding two third-party Java files. Wave membership and slice allocations are unchanged. The frozen graph counts 340 cross-domain references inside Wave 1 after the sample is set aside. The planning read of 425 also included 85 between the sample and Wave 1. See the `Complaints backlog` record under “Source size and mechanism totals” in the analysis method; BL-001 and BL-002 remain the two selected T1 items. Reference and backlog counts do not enter the slice calculations.
 
@@ -127,7 +128,7 @@ The [milestone ledger](data/milestone-finishes.csv) supplies the step, paired fi
 | M-02 | 1 | Day 15 (Week 2.1), first-slice upper bound only if all three serial gates fit Days 11 to 15 | to be verified | Foundation application on test; PS-01 cases reach expected classes. | to be verified |
 | M-03 | 1 | Day 15 (Week 2.1), first-slice upper bound only if all three serial gates fit Days 11 to 15 | to be verified | First project complete: all three passes close in order and role checks pass. | ~800 |
 | M-04 | 3 | Day 45 (Week 6.4, Month 1.5), nominal if M-03 and the wave entry and exit gates fit the plan; actual finish to be verified | to be verified | Each wave module passes its recorded cases; a bridge or replacement is ready for each open link at entry. | ~6,300 |
-| M-05 | 3 | to be verified | to be verified | No caller of a replaced interface remains on ArkCase; work enters per interface after its first caller's code gate. | ~6,300 on sized work, plus work to be verified |
+| M-05 | 3 | to be verified | to be verified | Start per interface after its first caller passes its code gate on test with a passing ATF result. Require recorded passing test evidence for the planned changes to roles, integrations, notifications and reporting. Require a caller list showing that no caller of a replaced interface remains on ArkCase. Exit after promotion from development to test, passing ATF on test and readiness to promote to production. | ~6,300 on sized work, plus work to be verified |
 | M-06 | 3 | to be verified | to be verified | Each module's code gate precedes accepted tooling and reconciliation of record, field and attachment counts and checksums on test data. No live transfer or change of system of record. | ~6,300 on sized work, plus work to be verified |
 | M-07 | 4 | to be verified | to be verified | Whole-system parity passes after M-04, M-05 and M-06. | ~6,300 on sized work, plus work to be verified |
 | M-08 | 4 | to be verified | to be verified | Codebase ready for cutover after M-07. Live transfer and retirement by case type follow outside the schedule. | ~6,300 on sized work, plus work to be verified |
@@ -217,7 +218,7 @@ The benchmark role split adds to `20 + 16 + 14 = 50`; it is not a basis for spli
 | Lengths and fit of three serial test ATF and harness runs | Individual gate finishes are to be verified. The record does not establish that S-02/M-02, S-03 and S-04/M-03 fit Days 11 to 15. Preserve order; unsupported conflicting finishes, including dependent wave offsets, are to be verified. |
 | Wave-entry bridge or replacement readiness for each open link, including in-process links that need a target interface | Readiness at each planned wave entry is to be verified. A late bridge or replacement can move the P3 wave span and M-04, M-07 and M-08 finishes even if M-03 fits Day 15. The actual wave span and those finishes are to be verified. |
 | Complaints pass and role effort splits | The three pass rows and all role hours are to be verified. Keep the measured scope and sized parent total separate from these unmeasured splits. |
-| Caller code-gate readiness, replacement of remaining ArkCase callers and cross-cutting timing basis | Per-interface effort and the M-05, full P3, M-07 and M-08 finishes are to be verified. Cross-cutting starts per interface after its first caller passes its code gate on test. M-05 requires that no caller of a replaced interface remain on ArkCase. |
+| Caller code-gate readiness, replacement of remaining ArkCase callers and cross-cutting timing basis | Per-interface effort and the M-05, full P3, M-07 and M-08 finishes are to be verified. Cross-cutting starts per interface after its first caller passes its code gate on test. M-05 requires recorded passing test evidence for the planned changes to roles, integrations, notifications and reporting. It also requires a caller list showing that no caller of a replaced interface remains on ArkCase. |
 | Customer access | Recording/expert-input effort is to be verified; it depends on access to people and source behavior. |
 | Content volumes, deployed schema and customer configuration | Effort for data tooling and reconciliation is to be verified, as are the M-06, full P3, M-07 and M-08 finishes. M-06 requires accepted tooling and reconciliation of record, field and attachment counts and checksums on test data. The declaration union cannot establish deployment or attachment volumes. |
 | P4 basis and readiness work | P4 span, M-07 and M-08 finishes and finish from notice to proceed are to be verified. Test readiness does not date live transfer or retirement. |

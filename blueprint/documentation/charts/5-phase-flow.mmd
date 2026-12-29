@@ -20,7 +20,7 @@ config:
 ---
 flowchart TB
     accTitle: Planned phases from proof slice to ArkCase retirement
-    accDescr: Enter the proof slice after M-01, S-01 and the instance prerequisites. Run Automated Test Framework (ATF) checks on test only. Gate the proof slice, remaining reads and Complaints writes, workflows and interfaces in that order. Agree the write and workflow parity method before the last Complaints pass. Start waves in order when a pipeline and the required bridges or replacements are ready. Begin cross-cutting work per interface after its first caller passes its code gate. Begin data tooling and test reconciliation per module after its code gate. M-06 moves no live records. Whole-system parity requires M-04, M-05 and M-06. Cutover readiness follows parity. Live retirement follows reconciliation, rollback verification and customer acceptance for each case type, outside the schedule.
+    accDescr: Enter the proof slice after M-01, S-01 and the instance prerequisites. Run Automated Test Framework (ATF) checks on test only. Gate the proof slice, remaining reads and Complaints writes, workflows and interfaces in that order. Agree the write and workflow parity method before the last Complaints pass. Start waves in order when a pipeline and the required bridges or replacements are ready. Begin cross-cutting work per interface after its first caller passes its code gate. Close M-05 when no caller of a replaced interface remains on ArkCase and tests pass for roles, integrations, notifications and reporting. Begin data tooling and test reconciliation per module after its code gate. M-06 moves no live records. Whole-system parity requires M-04, M-05 and M-06. Cutover readiness follows parity. Live retirement follows reconciliation, rollback verification and customer acceptance for each case type, outside the schedule.
 
     subgraph complaints["Complaints gates · ATF on test"]
         direction LR
@@ -33,7 +33,7 @@ flowchart TB
     end
 
     waves["Domain waves 1 to 4<br/>M-04 after the last wave"]
-    cross["Cross-cutting<br/>All callers moved<br/>M-05"]
+    cross["Cross-cutting<br/>All callers moved<br/>Roles, integrations, notifications<br/>and reporting pass on test<br/>M-05"]
     data["Data<br/>Tooling and test reconciliation<br/>M-06 · No live transfer"]
     parity{{"Whole-system parity<br/>Requires M-04, M-05 and M-06<br/>M-07"}}
     readiness["Ready for cutover<br/>M-08"]
