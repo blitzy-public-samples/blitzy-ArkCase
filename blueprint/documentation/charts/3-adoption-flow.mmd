@@ -21,19 +21,19 @@ flowchart TB
     accTitle: Proposed adoption flow for one case type
     accDescr: Adoption requires the full AC-17 record, including a rollback rehearsal on test. It also requires settled decisions on the authorized reverse read, identifier mapping and delivery. See Implementation plan, Migration strategy. Otherwise ArkCase keeps all records. After adoption, ServiceNow owns new records and ArkCase keeps earlier records. M-06 checks tooling on test data without moving live records or changing ownership. Live transfer starts only after M-08 and when every module the type runs is on ServiceNow. Live reconciliation, rollback verification and customer acceptance are required before ServiceNow takes ownership of earlier records. ArkCase retires for the type only after accepted transfer and AC-37, including the native evidence AC-37 specifies for Complaints. While AC-37 is outstanding, ServiceNow owns all records but ArkCase is not retired for this type. During coexistence, rollback requires proof, delta load and reconciliation, a completed ownership handoff and an end to ServiceNow writes. Only then does ArkCase own both cohorts. If any rollback condition fails, ownership stays unchanged.
 
-    arkcase(["Case type on ArkCase"])
+    arkcase(["ArkCase service"])
     adoption["Full AC-17 record, including<br/>rollback rehearsal on test?<br/>Bridge decisions resolved?<br/>See Migration strategy"]
-    coexistence["Adopted on ServiceNow<br/>Coexists with ArkCase"]
+    coexistence["Coexistence<br/>Both systems active"]
     tooling["M-06: Data tooling on test<br/>Live ownership unchanged"]
     readiness[/"M-08 met and every module<br/>the type runs on ServiceNow?"\]
     acceptance["Live transfer reconciled,<br/>rollback verified and<br/>customer acceptance received?"]
     retirementGate["Live transfer accepted<br/>AC-37 met?"]
-    retirement(["Retire ArkCase for this case type"])
+    retirement(["ArkCase retired for this case type"])
     holdRetirement["Hold retirement<br/>ServiceNow owns all records"]
     recovery["Delta proof passed?<br/>Delta loaded and reconciled?<br/>Ownership handoff complete?<br/>ServiceNow writes stopped?"]
-    rollback(["ArkCase owns both cohorts"])
+    rollback(["Roll back to ArkCase<br/>ArkCase owns both cohorts"])
     holdAdoption["Hold adoption<br/>Stay on ArkCase"]
-    holdRollback["Hold rollback<br/>Ownership unchanged"]
+    holdRollback["Stop: rollback unavailable<br/>Ownership unchanged"]
     hold["Hold transfer<br/>Keep ArkCase in service"]
 
     arkcase --> adoption
@@ -57,7 +57,7 @@ flowchart TB
     classDef shared fill:#F0E442,stroke:#333333,stroke-width:3px,color:#111111;
     classDef paused fill:#BFBFBF,stroke:#333333,color:#111111;
     class arkcase,rollback legacy;
-    class coexistence,retirement target;
+    class retirement target;
     class adoption,acceptance,retirementGate,recovery gate;
     class readiness shared;
-    class tooling,hold,holdAdoption,holdRollback,holdRetirement paused;
+    class coexistence,tooling,hold,holdAdoption,holdRollback,holdRetirement paused;

@@ -3,7 +3,7 @@ title: Case-type states with rollback
 config:
   layout: dagre
   theme: base
-  themeCSS: 'text { font-family: Arial, sans-serif; } .edgeLabel rect { opacity: 1 !important; }'
+  themeCSS: 'text { font-family: Arial, sans-serif; } .edgeLabel rect { opacity: 1 !important; } .node.shared .label { translate: 0 -4px; }'
   htmlLabels: false
   themeVariables:
     fontFamily: 'Arial, sans-serif'
@@ -21,20 +21,20 @@ flowchart TB
     accTitle: Case-type states with rollback
     accDescr: The case type stays on ArkCase until its full AC-17 record, including a test rollback rehearsal, is complete. Adoption also waits for the authorized reverse read, identifier mapping and delivery decisions in Implementation plan, Migration strategy. In coexistence, ServiceNow owns new records and ArkCase owns earlier records. M-06 verifies tooling on test data. No live records move or change ownership. Live transfer waits for M-08 and for every module the type runs to be on ServiceNow. Failed reconciliation, rollback verification or customer acceptance leaves ownership in coexistence unchanged. Accepted transfer gives ServiceNow both cohorts. ArkCase retirement waits for AC-37, which includes native evidence for Complaints. If AC-37 is unmet, retirement stays on hold and ServiceNow still owns all records. During coexistence, rollback succeeds only after the delta loads and reconciles, the ownership handoff is complete and ServiceNow writes stop. ArkCase then owns both earlier and new records. If proof, restore, handoff or write cessation fails, rollback is unavailable and ownership stays unchanged.
 
-    legacy["ArkCase service"]
+    legacy(["ArkCase service"])
     rehearsal["Full AC-17 record, including<br/>rollback rehearsal on test?<br/>Bridge decisions resolved?<br/>See Migration strategy"]
-    coexist["Adopted: coexistence"]
+    coexist["Coexistence<br/>Both systems active"]
     holdAdoption["Hold adoption<br/>Stay on ArkCase"]
     tooling["M-06: Data tooling on test<br/>Live ownership unchanged"]
     rollbackGate["Delta proof passed?<br/>Delta loaded and reconciled?<br/>Ownership handoff complete?<br/>ServiceNow writes stopped?"]
-    rollback["Rollback to ArkCase service<br/>ArkCase owns both cohorts"]
+    rollback(["Roll back to ArkCase<br/>ArkCase owns both cohorts"])
     holdRollback["Stop: rollback unavailable<br/>Ownership unchanged"]
     readiness[/"M-08 met and every module<br/>the type runs on ServiceNow?"\]
     transfer["Live transfer and checks<br/>Reconcile live data and content<br/>Verify rollback delta<br/>Obtain customer acceptance"]
     accepted["Live transfer accepted"]
     holdTransfer["Hold transfer<br/>Stay in coexistence"]
     holdRetirement["Hold retirement<br/>ServiceNow owns all records"]
-    retired(["ArkCase retired for the case type"])
+    retired(["ArkCase retired for this case type"])
 
     legacy --> rehearsal
     rehearsal -->|Both met| coexist
@@ -55,9 +55,9 @@ flowchart TB
     classDef gate fill:#F0E442,stroke:#333333,color:#111111
     classDef shared fill:#F0E442,stroke:#333333,stroke-width:3px,color:#111111
     classDef interim fill:#BFBFBF,stroke:#333333,color:#111111
-    classDef target fill:#0072B2,stroke:#0072B2,color:#FFFFFF
-    class legacy,holdAdoption,rollback legacy
+    classDef target fill:#0072B2,stroke:#005984,color:#FFFFFF
+    class legacy,rollback legacy
     class rehearsal,transfer,rollbackGate gate
     class readiness shared
-    class coexist,tooling,holdTransfer,holdRetirement,holdRollback interim
+    class coexist,tooling,holdAdoption,holdTransfer,holdRetirement,holdRollback interim
     class accepted,retired target

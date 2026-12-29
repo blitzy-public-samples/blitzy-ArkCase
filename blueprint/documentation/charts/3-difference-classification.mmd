@@ -5,7 +5,7 @@ config:
   look: classic
   layout: dagre
   htmlLabels: false
-  themeCSS: 'text { font-family: Arial, sans-serif; }'
+  themeCSS: 'text { font-family: Arial, sans-serif; } .edgeLabel rect.background { fill: #FFFFFF; opacity: 1; }'
   themeVariables:
     fontFamily: 'Arial, sans-serif'
     fontSize: '20px'
@@ -37,7 +37,7 @@ flowchart TB
     classDef decision fill:#BFBFBF,stroke:#333333,color:#111111
     classDef match fill:#0072B2,stroke:#333333,color:#FFFFFF
     classDef confirmation fill:#F0E442,stroke:#333333,color:#111111
-    classDef deviation fill:#E69F00,stroke:#333333,color:#111111
+    classDef deviation fill:#BFBFBF,stroke:#333333,color:#111111
     class sameBehavior,standardBehavior decision
     class matches match
     class replaced confirmation

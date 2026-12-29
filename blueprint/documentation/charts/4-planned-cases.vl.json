@@ -27,7 +27,8 @@
       "sort": [{"field": "class_order", "order": "ascending"}],
       "as": ["stack_start", "stack_end"]
     },
-    {"calculate": "(datum.stack_start + datum.stack_end) / 2", "as": "stack_center"}
+    {"calculate": "(datum.stack_start + datum.stack_end) / 2", "as": "stack_center"},
+    {"calculate": "upper(slice(datum.intended_class, 0, 1)) + ' ' + datum.case_count", "as": "segment_label"}
   ],
   "encoding": {
     "y": {
@@ -54,7 +55,12 @@
             "domain": ["matches", "replaced", "intended difference"],
             "range": ["#0072B2", "#F0E442", "#BFBFBF"]
           },
-          "legend": {"title": "Intended class", "orient": "top", "direction": "horizontal"}
+          "legend": {
+            "title": "Intended class",
+            "orient": "top",
+            "direction": "horizontal",
+            "labelExpr": "upper(slice(datum.label, 0, 1)) + ': ' + datum.label"
+          }
         },
         "tooltip": [
           {"field": "view", "type": "nominal", "title": "View"},
@@ -68,7 +74,7 @@
       "mark": {"type": "text", "fontSize": 13, "fontWeight": "bold", "aria": false},
       "encoding": {
         "x": {"field": "stack_center", "type": "quantitative"},
-        "text": {"field": "case_count", "type": "quantitative", "format": "d"},
+        "text": {"field": "segment_label", "type": "nominal"},
         "color": {"condition": {"test": "datum.class_key === 'matches'", "value": "white"}, "value": "#222222"}
       }
     }

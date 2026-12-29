@@ -3,12 +3,32 @@ title: Logical containers of the proposed ServiceNow target
 config:
   look: classic
   theme: base
+  layout: grid
+  grid:
+    rowGap: 42
+    columnGap: 120
+    containerPadding: 20
+    titleGap: 12
+    placements:
+      staff: { row: 0, column: 0 }
+      portal: { row: 0, column: 1 }
+      capture: { row: 0, column: 2 }
+      sso: { row: 1, column: 0 }
+      app: { row: 1, column: 1 }
+      integrations: { row: 1, column: 2 }
+      search: { row: 2, column: 1 }
+      network: { row: 2, column: 2 }
+      workspace: { row: 0, column: 0 }
+      rest: { row: 0, column: 1 }
+      logic: { row: 1, column: 1 }
+      records: { row: 2, column: 0 }
+      workflow: { row: 2, column: 1 }
+      mid: { row: 0, column: 0 }
+      services: { row: 1, column: 0 }
+      arkcase: { row: 1, column: 1 }
   themeCSS: >-
     .nodeLabel, .edgeLabel, .cluster-label, .flowchartTitleText { font-family: Arial, sans-serif; }
     .cluster-label .nodeLabel { font-size: 16px; }
-    .cluster-label foreignObject { overflow: visible; }
-    .cluster[id$="-app"] .cluster-label p { width: 104px; white-space: normal; transform: translateX(-32%); }
-    .cluster[id$="-network"] .cluster-label p { transform: translateX(80%); }
   themeVariables:
     fontFamily: 'Arial, sans-serif'
     fontSize: '18px'
@@ -58,7 +78,7 @@ flowchart TB
     logic -->|Starts flows| workflow
     logic -->|Reads and saves| records
     logic -->|Queries and publishes| search
-    integrations ---|Flow connectors| workflow
+    workflow -->|Flow connectors| integrations
     integrations -->|Private connections| mid
     mid -->|Connects| services
     mid <-.->|Typed bridge when ready| arkcase

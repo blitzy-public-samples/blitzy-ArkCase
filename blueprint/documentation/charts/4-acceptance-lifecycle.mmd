@@ -2,6 +2,8 @@
 title: Planned acceptance lifecycle
 config:
   theme: base
+  layout: dagre
+  look: classic
   htmlLabels: false
   themeCSS: 'text { font-family: Arial, sans-serif; } .edgeLabel rect.background { fill: #FFFFFF; opacity: 1; }'
   themeVariables:
@@ -11,54 +13,48 @@ config:
     edgeLabelBackground: '#FFFFFF'
   flowchart:
     wrappingWidth: 270
-    nodeSpacing: 10
-    rankSpacing: 11
-    padding: 6
+    nodeSpacing: 18
+    rankSpacing: 22
+    padding: 3
     curve: linear
 ---
-flowchart LR
+flowchart TB
     accTitle: Planned acceptance lifecycle
-    accDescr: Agree the criterion and check release eligibility before gathering evidence. Collect phase ATF evidence only on test. For each confirmed case type, add accessibility and role-based access checks and a rollback rehearsal on test. An unmet criterion returns for correction and new evidence. Obtain customer sign-off and production approval where required. Live transfer requires cutover readiness. If reconciliation, rollback verification or customer acceptance is missing, keep ArkCase in service. Retire a case type only once all its modules run on ServiceNow and its accepted live data has moved. Complaints retirement also requires passing AC-37 evidence of automatic and manual records declaration and native document editing with the bridge unavailable. Hold Complaints retirement until that evidence passes. Shut down ArkCase only after every confirmed case type retires.
+    accDescr: Agree the criterion and check release eligibility. Hold entry if prerequisites are unmet and recheck them before collecting phase evidence. Run ATF only on test. For adoption, add accessibility and role checks for the confirmed case type and a rollback rehearsal on test. If evidence falls short, correct the gaps and repeat the checks. Record customer sign-off and production approval independently where required. At cutover, check readiness before reconciling live data and verifying rollback. Hold transfer and reassess if readiness, live checks or customer acceptance is missing. Retire the case type only when AC-37 is met. Shut down ArkCase only after every confirmed type retires.
 
-    subgraph assessment["Acceptance item"]
-        direction TB
-        criterion(["Agree the criterion"])
-        eligible["Check release eligibility"]
-        phase["Phase evidence<br/>Scoped release on test<br/>ATF report (test only)<br/>Production readiness record"]
-        adoption["Evidence for each<br/>confirmed case type<br/>Accessibility test report<br/>Role-based access results<br/>Rollback rehearsal on test"]
-        review{{"Evidence meets<br/>the criterion?"}}
-        correction["Correct gaps"]
-        approval(["Customer sign-off and<br/>production approval<br/>where required"])
+    criterion(["Agree the criterion"])
+    eligible["Check release eligibility"]
+    entryHold["Hold entry"]
+    phase["Phase evidence"]
+    adoption["Evidence for each<br/>confirmed case type"]
+    review{{"Evidence meets<br/>the criterion?"}}
+    correction["Correct gaps"]
+    approval(["Customer sign-off and<br/>production approval<br/>where required"])
+    readiness{{"Cutover ready?"}}
+    live["Reconcile live counts and<br/>checksums for records,<br/>fields and attachments"]
+    acceptance{{"Live checks met<br/>and customer accepts?"}}
+    hold["Hold transfer"]
+    retirement["Retire ArkCase<br/>for this case type"]
+    shutdown(["Shut down ArkCase"])
 
-        criterion -->|Agreed| eligible
-        eligible -->|Entry gate met| phase
-        phase -->|Adoption| adoption
-        phase -->|Other gates| review
-        adoption -->|Submit evidence| review
-        review -.->|Unmet| correction
-        correction -.->|Repeat checks| eligible
-        review -->|Met| approval
-    end
-
-    subgraph cutover["Live transfer and retirement"]
-        direction TB
-        readiness{{"Cutover ready?<br/>Whole-system parity required"}}
-        live["Reconcile live counts<br/>and checksums for records,<br/>fields and attachments<br/>Verify rollback delta"]
-        acceptance{{"Live checks met<br/>and customer accepts?"}}
-        hold["Hold transfer<br/>Keep ArkCase in service"]
-        retirement["Retire ArkCase<br/>for this case type"]
-        shutdown(["Shut down ArkCase"])
-
-        readiness -->|Ready| live
-        readiness -.->|Not ready| hold
-        live -->|Submit live evidence| acceptance
-        acceptance -.->|Any unmet| hold
-        hold -.->|Reassess| readiness
-        acceptance -->|All type modules on<br/>ServiceNow and<br/>live data moved.<br/>Complaints only:<br/>AC-37 must pass with<br/>the bridge unavailable:<br/>automatic and manual<br/>records declaration and<br/>native document editing.<br/>Hold retirement if unmet.| retirement
-        retirement -->|Every confirmed type retired| shutdown
-    end
-
-    assessment -->|At cutover| cutover
+    criterion -->|Agreed| eligible
+    eligible -..->|Entry gate unmet| entryHold
+    entryHold -.->|Recheck entry| eligible
+    eligible -->|Entry gate met| phase
+    phase -->|Adoption| adoption
+    phase -->|Other gates| review
+    adoption -->|Submit evidence| review
+    review -.->|Unmet| correction
+    correction -.->|Repeat checks| eligible
+    review -->|Met| approval
+    approval -->|At cutover| readiness
+    hold -.->|Reassess| readiness
+    acceptance -.->|Any unmet| hold
+    readiness -...->|Not ready| hold
+    readiness -->|Ready| live
+    live -->|Submit live evidence| acceptance
+    acceptance -->|AC-37 met| retirement
+    retirement -->|Every confirmed type retired| shutdown
 
     classDef action fill:#0072B2,stroke:#333333,color:#FFFFFF
     classDef evidence fill:#BFBFBF,stroke:#333333,color:#111111
@@ -67,6 +63,4 @@ flowchart LR
     class criterion,approval,retirement,shutdown action
     class phase,adoption,live evidence
     class eligible,review,readiness,acceptance gate
-    class correction,hold rework
-    style assessment fill:#FFFFFF,stroke:#333333,color:#111111
-    style cutover fill:#FFFFFF,stroke:#333333,color:#111111
+    class entryHold,correction,hold rework

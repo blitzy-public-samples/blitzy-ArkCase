@@ -3,6 +3,10 @@ title: Complaints work packages by size class
 config:
   theme: base
   fontFamily: Arial, sans-serif
+  block:
+    padding: 0
+  themeCSS: |
+    .bar rect { clip-path: inset(3px 0); }
   themeVariables:
     fontSize: 18px
 ---
@@ -16,7 +20,7 @@ block-beta
 
   classDef titleStyle fill:none,stroke:none,color:#1A1A1A,font-weight:bold
   classDef label fill:none,stroke:none,color:#1A1A1A
-  classDef bar fill:#0072B2,stroke:#0072B2,color:#FFFFFF
+  classDef bar fill:#E69F00,stroke:none,color:#1A1A1A
   class heading titleStyle
   class small,medium,large,extraLarge,mediumCount label
   class smallCount,largeCount,extraLargeCount bar

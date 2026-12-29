@@ -2,48 +2,55 @@
 title: Cutover and rollback gates for one case type
 config:
   theme: base
-  themeCSS: 'text { font-family: Arial, sans-serif; } .edgeLabel rect.background { fill: #FFFFFF; opacity: 1; }'
+  themeCSS: >-
+    text { font-family: Arial, sans-serif; }
+    .edgeLabels text { font-size: 28px; }
+    .edge-thickness-normal { stroke-width: 2px; }
+    .edge-pattern-dotted { stroke-dasharray: 4 3; }
+    .edgeLabel rect.background { fill: #FFFFFF; opacity: 1; }
   htmlLabels: false
   themeVariables:
     fontFamily: 'Arial, sans-serif'
-    fontSize: '17px'
+    fontSize: '23px'
     lineColor: '#333333'
     edgeLabelBackground: '#FFFFFF'
+  elk:
+    nodePlacementStrategy: NETWORK_SIMPLEX
   flowchart:
     nodeSpacing: 16
     rankSpacing: 24
     padding: 7
-    wrappingWidth: 285
+    wrappingWidth: 360
     curve: linear
 ---
 flowchart TB
     accTitle: Cutover and rollback gates for one case type
     accDescr: AC-17 applies to each confirmed case type. Adoption requires a passed code gate, passed accessibility and role checks, production approval and customer sign-off. A test rehearsal must load the recoverable delta back into ArkCase and reconcile it. Adoption also requires resolving the authorized reverse read, identifier mapping and delivery decisions described in Migration strategy. An unmet condition blocks adoption, and ArkCase still owns all records. After adoption, ServiceNow owns new records and ArkCase owns earlier records. Both systems stay active, and the bridge allows reads in both directions. The recoverable delta holds every ServiceNow change since adoption. The capture and load method is not stated in the plan. Rollback requires loading and reconciling the delta in ArkCase, then completing the handoff. On successful rollback, ArkCase owns all records and ServiceNow stops writes for the case type. If any rollback condition fails, the ownership split stays unchanged: ArkCase owns earlier records and ServiceNow owns new records. A retry requires fresh proof that the delta loads back into ArkCase and reconciles. M-06 verifies tooling on test data without moving live records or changing their ownership. Live transfer starts after M-08. Live record, field and attachment counts and checksums must reconcile. The recoverable delta must still load back into ArkCase and reconcile. The customer must accept the transfer before ServiceNow takes ownership of earlier records. An unmet live acceptance condition leaves both systems active and ownership unchanged. ArkCase retires for the case type only after its live transfer is accepted and AC-37 is met. AC-37 requires every module the type runs to be on ServiceNow and, for Complaints, native records declaration and editing evidence. While AC-37 is unmet, ServiceNow owns all records and retirement waits.
 
-    adoption{{"Adoption gate<br/>For the confirmed case type:<br/>Code gate passed<br/>Accessibility and role checks passed<br/>Production approval and<br/>customer sign-off recorded<br/>Test rehearsal: delta loads back<br/>into ArkCase and reconciles<br/>Bridge decisions resolved<br/>(see Migration strategy)"}}
+    adoption{{"Adoption gate<br/>For the confirmed case type:<br/>Code gate passed<br/>Accessibility and role<br/>checks passed<br/>Production approval and<br/>customer sign-off recorded<br/>Test rehearsal: delta loads back<br/>into ArkCase and reconciles<br/>Bridge decisions resolved<br/>(see Migration strategy)"}}
     holdAdoption["Hold adoption<br/>ArkCase still owns all records"]
-    coexistence["Coexistence<br/>Both systems active<br/>Two-way read bridge<br/>Keep all ServiceNow changes<br/>as a recoverable delta<br/>Capture and load method:<br/>not stated in the plan"]
+    coexistence["Coexistence<br/>Both systems active<br/>Two-way read bridge<br/>Keep all ServiceNow<br/>changes as a recoverable delta<br/>Capture and load method:<br/>not stated in the plan"]
     earlier["Earlier records<br/>ArkCase owns"]
     newRecords["New records<br/>ServiceNow owns"]
-    readiness["M-06: Test readiness<br/>Tooling accepted<br/>Test counts and checksums reconcile<br/>Live ownership unchanged"]
-    transfer["Live transfer after M-08<br/>All modules for the type have moved"]
-    accept{{"Live acceptance gate<br/>Reconcile record, field and<br/>attachment counts and checksums<br/>Recheck that the live delta<br/>loads back to ArkCase and reconciles<br/>Then obtain customer acceptance"}}
+    readiness["M-06: Test readiness<br/>Tooling accepted<br/>Test counts and checksums<br/>reconcile<br/>Live ownership unchanged"]
+    transfer["Live transfer after M-08<br/>All modules for the type<br/>have moved"]
+    accept{{"Live acceptance gate<br/>Reconcile record, field and<br/>attachment counts and checksums<br/>Recheck that the live delta<br/>loads back to ArkCase and reconciles<br/>Then obtain customer<br/>acceptance"}}
     holdTransfer["Hold transfer<br/>Both systems stay active<br/>Live ownership unchanged"]
-    retired(["ServiceNow owns all records<br/>ArkCase retires for this type<br/>once AC-37 is met"])
+    retired(["ServiceNow owns all records<br/>ArkCase retires<br/>for this type<br/>once AC-37 is met"])
     recovery{{"Rollback check<br/>Delta loaded back into<br/>ArkCase and reconciled,<br/>then handoff completed?"}}
     rollback(["Roll back to ArkCase<br/>ArkCase owns all records<br/>ServiceNow stops writes<br/>for this case type"])
     holdRollback["Stop: rollback unavailable<br/>Ownership unchanged<br/>ArkCase owns earlier records<br/>ServiceNow owns new records"]
 
-    adoption -->|"AC-17 met and<br/>bridge decisions resolved"| coexistence
-    adoption -.->|Any condition unmet| holdAdoption
-    coexistence --> earlier
+    adoption -.->|"Any condition<br/>unmet"| holdAdoption
+    adoption -->|"AC-17 met<br/>and bridge<br/>decisions<br/>resolved"| coexistence
     coexistence --> newRecords
+    coexistence --> earlier
     earlier --> transfer
-    readiness -->|Test prerequisite only| transfer
+    readiness -->|"Test<br/>prerequisite<br/>only"| transfer
     transfer --> accept
-    accept -->|All conditions met| retired
-    accept -.->|Any condition unmet| holdTransfer
-    coexistence -.->|Rollback requested| recovery
+    accept -->|"All conditions<br/>met"| retired
+    accept -.->|"Any condition<br/>unmet"| holdTransfer
+    coexistence -.->|"Rollback<br/>requested"| recovery
     recovery -->|Yes| rollback
     recovery -.->|No| holdRollback
 

@@ -2,6 +2,9 @@
 config:
   theme: base
   fontFamily: Arial, sans-serif
+  themeCSS: |
+    .top-axis .label text { font-size: 15px; }
+    .top-axis .label text:last-child { text-anchor: end; }
   themeVariables:
     xyChart:
       backgroundColor: "#FFFFFF"
@@ -20,7 +23,8 @@ config:
     xAxis:
       labelFontSize: 17
     yAxis:
-      labelFontSize: 15
+      labelFontSize: 0
+      labelPadding: 18
       titleFontSize: 17
 ---
 xychart horizontal

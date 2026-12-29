@@ -67,7 +67,14 @@
       }
     },
     {
-      "mark": {"type": "text", "fontSize": 12, "fontWeight": "bold", "aria": false},
+      "mark": {
+        "type": "text",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "aria": false,
+        "align": {"expr": "datum.status === 'not_preserved' && scale('x', datum.end) - scale('x', datum.start) < 8 * length(format(datum.count, ',d')) + 4 ? 'left' : 'center'"},
+        "dx": {"expr": "datum.status === 'not_preserved' && scale('x', datum.end) - scale('x', datum.start) < 8 * length(format(datum.count, ',d')) + 4 ? scale('x', datum.end) - scale('x', datum.midpoint) + 4 : 0"}
+      },
       "encoding": {
         "x": {"field": "midpoint", "type": "quantitative"},
         "text": {"field": "count", "type": "quantitative", "format": ",d"},

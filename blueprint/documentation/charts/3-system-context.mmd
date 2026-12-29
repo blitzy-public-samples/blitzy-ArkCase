@@ -3,7 +3,11 @@ title: Proposed ServiceNow context for ArkCase domains, users and external servi
 config:
   theme: base
   look: classic
-  themeCSS: '.nodeLabel, .edgeLabel, .cluster-label, .flowchartTitleText { font-family: Arial, sans-serif; }'
+  themeCSS: >-
+    .nodeLabel, .edgeLabel, .cluster-label, .flowchartTitleText { font-family: Arial, sans-serif; }
+    .edgeLabel rect.background { fill: #FFFFFF; opacity: 1; }
+    .cluster[id$="-target"] .cluster-label text,
+    .cluster[id$="-network"] .cluster-label text { transform-box: fill-box; transform: translateX(-75%); }
   themeVariables:
     fontFamily: 'Arial, sans-serif'
     fontSize: '18px'
@@ -51,10 +55,12 @@ flowchart TB
             financialSupport["Financial support"]
             rollup["Shared platform<br/>(roll-up, not a domain)"]
 
-            caseManagement ~~~ discovery ~~~ externalRequest ~~~ financialSupport
-            workManagement ~~~ accessAdministration ~~~ foia ~~~ rollup
-            referenceData ~~~ oversight ~~~ privacy
-            contentManagement ~~~ operationalVisibility ~~~ caseSupport
+            caseManagement ~~~ oversight
+            workManagement ~~~ operationalVisibility
+            referenceData ~~~ externalRequest ~~~ financialSupport
+            contentManagement ~~~ foia ~~~ rollup
+            discovery ~~~ privacy
+            accessAdministration ~~~ caseSupport
         end
     end
 
@@ -72,7 +78,7 @@ flowchart TB
     portal -->|Separate REST boundary| scope
     capture -->|Scanned batches| adapter
     adapter -->|Integration account| scope
-    mid ---|On-premises integration| scope
+    scope -->|On-premises integration| mid
     mid --> directory
     mid -.->|Coexistence only| repository
     mid --> calendar

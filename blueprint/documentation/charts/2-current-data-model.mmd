@@ -2,7 +2,9 @@
 title: Complaints entity relationships today
 config:
   theme: base
-  themeCSS: '.nodeLabel, .edgeLabel, .flowchartTitleText { font-family: Arial, sans-serif; }'
+  themeCSS: >-
+    .nodeLabel, .edgeLabel, .flowchartTitleText { font-family: Arial, sans-serif; }
+    .edgeLabel rect.background { fill: #FFFFFF; opacity: 1; stroke: #FFFFFF; stroke-width: 4px; }
   themeVariables:
     fontFamily: 'Arial, sans-serif'
     fontSize: '22px'
@@ -61,11 +63,9 @@ flowchart TB
     container ~~~ organizationAssociation
 
     classDef default fill:#BFBFBF,stroke:#333333,color:#111111
-    classDef sample fill:#0072B2,stroke:#0072B2,color:#FFFFFF
-    classDef closure fill:#E69F00,stroke:#333333,color:#111111
+    classDef sample fill:#E69F00,stroke:#333333,color:#111111
     classDef inheritance fill:#F0E442,stroke:#333333,color:#111111
-    class complaint sample
-    class closeRequest,disposition closure
+    class complaint,closeRequest,disposition sample
     class hierarchy inheritance
     linkStyle 0 stroke:#333333,stroke-width:2px,stroke-dasharray:8 5
     linkStyle 4 stroke:#333333,stroke-width:2px,stroke-dasharray:2 4

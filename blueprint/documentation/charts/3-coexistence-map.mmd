@@ -12,25 +12,25 @@ config:
 block-beta
     columns 4
 
-    heading["<b>Coexistence links by phase and wave</b><br/>Planned coexistence: earlier ServiceNow modules to later ArkCase modules"]:4
+    heading["<b>Coexistence links by phase and wave</b><br/>Planned coexistence: earlier ServiceNow modules to later ArkCase modules<br/>Pair breakdown order: bridge / replace / confirm"]:4
 
     complaints["Complaints"]
     complaintsToLater<["53 pairs"]>(right)
-    fromComplaints["Wave 1: 9 bridge, 0 replace, 0 confirm<br/>Wave 2: 19 bridge, 1 replace, 1 confirm<br/>Wave 3: 11 bridge, 0 replace, 2 confirm<br/>Wave 4: 10 bridge, 0 replace, 0 confirm"]:2
+    fromComplaints["<b>Wave 1:</b> 9 pairs (9/0/0) · 103 static references<br/><b>Wave 2:</b> 21 pairs (19/1/1) · 162 static references<br/><b>Wave 3:</b> 13 pairs (11/0/2) · 86 static references<br/><b>Wave 4:</b> 10 pairs (10/0/0) · 29 static references"]:2
 
     wave1["Wave 1"]
     wave1ToLater<["197 pairs"]>(right)
-    fromWave1["Wave 2: 105 bridge, 19 replace, 1 confirm<br/>Wave 3: 46 bridge, 1 replace, 0 confirm<br/>Wave 4: 24 bridge, 1 replace, 0 confirm"]:2
+    fromWave1["<b>Wave 2:</b> 125 pairs (105/19/1) · 746 static references<br/><b>Wave 3:</b> 47 pairs (46/1/0) · 292 static references<br/><b>Wave 4:</b> 25 pairs (24/1/0) · 73 static references"]:2
 
     wave2["Wave 2"]
     wave2ToLater<["51 pairs"]>(right)
-    fromWave2["Wave 3: 39 bridge, 2 replace, 0 confirm<br/>Wave 4: 10 bridge, 0 replace, 0 confirm"]:2
+    fromWave2["<b>Wave 3:</b> 41 pairs (39/2/0) · 222 static references<br/><b>Wave 4:</b> 10 pairs (10/0/0) · 20 static references"]:2
 
     wave3["Wave 3"]
     wave3ToLater<["6 pairs"]>(right)
-    fromWave3["Wave 4: 4 bridge, 0 replace, 2 confirm"]:2
+    fromWave3["<b>Wave 4:</b> 6 pairs (4/0/2) · 21 static references"]:2
 
-    key["307 pairs: 277 bridge, 24 replace, 6 confirm. Wave 4 has no later pairs.<br/>Bridge: source invokes behavior. Replace: no invocation; rewrite the reference.<br/>Confirm: plan a bridge until settled.<br/>Static references are not observed calls and do not prove API reachability."]:4
+    key["307 pairs (277 bridge, 24 replace, 6 confirm) · 1,754 static references<br/>Wave 4: no later pairs, 0 static references.<br/>Bridge: source invokes behavior. Replace: no invocation; rewrite the reference.<br/>Confirm: plan a bridge until settled.<br/>Static references are not observed calls and do not prove API reachability."]:4
     caseSave["Case save (included in Complaints to Wave 1)<br/>Complaint close calls case-file saveCase in-process.<br/>A live bridge needs a new interface."]:4
 
     classDef sample fill:#E69F00,stroke:#333333,color:#111111
