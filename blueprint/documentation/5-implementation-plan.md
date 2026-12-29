@@ -572,7 +572,7 @@ S-01 records current behavior before step 1. Within step 1, S-02 closes PS-01, S
 
 ## Codebase boundary and benchmark
 
-Schedule, person-hour sizing and architectural decomposition cover all ArkCase: Java/Spring back end and JavaScript front end moving to a scoped ServiceNow application. Both cover static code/configuration extraction, target table/access-control normalization, script/flow/UI replacement, full-module translation, automated dual-execution parity on the target application branch. Without Blitzy and With Blitzy exclude ServiceNow instance provisioning and licensing, security authorization and penetration testing, user acceptance gates, live cutovers and hosting.
+Schedule, person-hour sizing and architecture cover ArkCase's Java/Spring back end and JavaScript front end as they move to a ServiceNow scoped application. Both approaches cover static code/configuration extraction, target table/access-control normalization, script/flow/UI replacement, full-module translation and automated dual-execution parity on the target branch. Without Blitzy and With Blitzy exclude ServiceNow provisioning and licensing, security authorization, penetration testing, user acceptance gates, live cutovers and hosting.
 
 | Constraint or benchmark | Specification and extrapolation implication |
 | --- | --- |
@@ -584,13 +584,13 @@ Schedule, person-hour sizing and architectural decomposition cover all ArkCase: 
 
 ## Traditional delivery roadmap
 
-A competent AI-accelerated integrator delivers the same scope to the same standard with custom static-analysis scripts, general-purpose large language models and developer copilots. Duration: **to be verified**. Sized work: **~6,700 person-hours** plus fixed work to be verified.
+A competent AI-accelerated integrator matches scope and standard with custom static-analysis scripts, general-purpose large language models and developer copilots. Duration: **to be verified**; **~6,700 sized person-hours** plus fixed work to be verified.
 
-Three bottlenecks shape the engineering work:
+Three bottlenecks dominate:
 
-- **Assisted schema and workflow extraction (span: to be verified; effort: to be verified):** The integrator traces Spring wiring and process definitions without a closed whole-repository dependency graph.
-- **Complaints fidelity correction (span: to be verified; ~850 sized person-hours):** Engineers correct first-pass ServiceNow scripts and flows by hand where the generated behavior does not match recorded cases.
-- **Remaining module translation (P3 and P4 span: to be verified; ~5,850 sized P3 person-hours):** Parallel pods translate batches and triage defects by comparing replay results. P4 effort is to be verified.
+- **Assisted schema and workflow extraction (span: to be verified; effort: to be verified):** Extraction traces Spring wiring and process definitions without whole-repository dependency graph closure.
+- **Complaints fidelity correction (span: to be verified; ~850 sized person-hours):** Engineers hand-correct first-pass ServiceNow scripts and flows that fail recorded cases.
+- **Remaining module translation (P3 and P4 span: to be verified; ~5,850 sized P3 person-hours):** Parallel pods translate batches and triage replay mismatches. P4 effort: to be verified.
 
 ### Phased codebase schedule and sizing, Without Blitzy
 
@@ -602,15 +602,15 @@ Three bottlenecks shape the engineering work:
 | P4 Automated parity and data tooling | to be verified (*elapsed months: to be verified*) | to be verified | Verify data tooling, pass whole-system parity (M-07) and confirm codebase cutover readiness (M-08) |
 | **Total** | **to be verified** (*elapsed months: to be verified*) | **~6,700 plus fixed work to be verified** | **First project M-03: to be verified; cutover readiness M-08: to be verified** |
 
-**Data and content phase.** Enter separately per module after its code release passes ATF on test. Accept tooling and report reconciled test counts and checksums for records, fields and attachments. Attachment checks require repository content. Meet the data promotion exit in Implementation plan, Implementation sequencing. Live transfer and cutover are outside the schedule.
+**Data and content phase.** Each module enters separately after test ATF passes for its code release. Exit requires accepted tooling, a test reconciliation report on record, field and attachment counts and checksums, and the promotion gate. Attachment checks need repository content. Live transfer and cutover are outside the schedule.
 
 ## Blitzy delivery roadmap
 
-After exclusions, benchmark extrapolation gives codebase speed; durations and finishes count from changed-code start (notice-to-proceed finish: to be verified). P1 and pre-slice foundation (environment setup, case/task tables, access roles, recorded behavior) move all later finishes, including M-02; excluded durations: to be verified.
+Benchmark extrapolation projects codebase speed without non-code gates; changed-code offsets omit P1 and pre-slice foundation (environment setup, case/task tables, access roles, recorded behavior). Both move every later finish, including M-02; their durations and the notice-to-proceed finish are to be verified.
 
-- **Direct extrapolation of the benchmark (15 planning days; ~783 person-hours saved on sized work):** One slice represents 97,421 lines and 844 files. Stages are **2 days of reverse engineering**, **8 days of target code completion** and **5 days of platform build and parity closure**. The inputs compare ~50 with ~833 person-hours, a **94%** sized reduction.
-- **Full Complaints (Week 2.1; Month 0.5 cumulative on the changed-code clock):** Its 15,104 lines take one slice, with a verification pod alongside autonomous translation. **Day 15 is the upper bound only if the three serial test ATF and harness gates fit.** The packages save ~800 person-hours on sized work only.
-- **Full estate (Months 0.5 to 1.5 for the later waves; finish past M-04: to be verified):** The remaining 631,467 lines take seven equivalents over four pipelines and two 15-day cycles. Allocate one equivalent to Wave 1 and two each to Waves 2, 3 and 4 by lines and largest fractional shares. Cycle 1 runs Wave 1, both Wave 2 equivalents and one Wave 3 equivalent. Cycle 2 runs the other Wave 3 equivalent and both Wave 4 equivalents, with one pipeline free. **Nominal M-04: Day 45, subject to the gates. M-08: to be verified. Sized work: ~400 against ~6,700 person-hours, saving ~6,300 (94%); fixed work to be verified.**
+- **Direct extrapolation of the benchmark (15 planning days; ~783 person-hours saved on sized work):** Slice: 97,421 lines, 844 files. Stages: **2 days of reverse engineering**, **8 days of target code completion**, **5 days of platform build and parity closure**. Sized reduction: **94%**, from ~833 to ~50 person-hours.
+- **Full Complaints (Week 2.1; Month 0.5 cumulative on the changed-code clock):** A verification pod accompanies autonomous translation of 15,104 lines (one slice). **Day 15 is the upper bound only if the three serial test ATF and harness gates fit.** Package savings: ~800 sized person-hours.
+- **Full estate (Months 0.5 to 1.5 for the later waves; finish past M-04: to be verified):** Four pipelines translate the remaining 631,467 lines as seven equivalents over two 15-day cycles. Allocate by line share and largest fractions. Cycle 1 runs equivalents from Waves 1, 2 and 3 (one, two and one, respectively). Cycle 2 runs the other Wave 3 equivalent and two from Wave 4, leaving one pipeline free. **Nominal M-04: Day 45, subject to the gates. M-08: to be verified. Sized work: ~400 against ~6,700 person-hours, saving ~6,300 (94%); fixed work to be verified.**
 
 ### Phased codebase schedule and sizing, With Blitzy
 
@@ -622,13 +622,13 @@ After exclusions, benchmark extrapolation gives codebase speed; durations and fi
 | P4 Automated parity and data tooling | to be verified (*elapsed months: to be verified*) | to be verified | Verify data tooling, pass whole-system parity (M-07) and confirm codebase cutover readiness (M-08) |
 | **Total** | **to be verified** (*elapsed months: to be verified*) | **~400 plus fixed work to be verified** | **M-03: conditional Day 15 upper bound; M-08: to be verified; ~6,300 person-hours saved (94%) on sized work only** |
 
-**Data and content phase.** Each module enters separately after its code release passes ATF on test. Accept tooling and report reconciled test counts and checksums for records, fields and attachments. Attachment checks require repository content. Meet the data promotion exit in Implementation plan, Implementation sequencing. Live migration and cutover are outside the schedule.
+**Data and content phase.** Separate entry follows each module's code release and test ATF pass. Exit requires accepted tooling, the promotion gate and a report reconciling record, field and attachment counts and checksums on test data. Attachments need repository content; live migration and cutover are excluded.
 
-The P3 offset requires M-03 on test with passing ATF by Day 15. Wave entry follows Implementation plan, Implementation sequencing. Late entry or exit delays M-04. Wave translation leaves M-05 and M-06 undated.
+P3's offset requires M-03 on test with passing ATF by Day 15. Late wave gates delay M-04; M-05 and M-06 remain undated. See Implementation plan, Implementation sequencing.
 
 ### Program milestones by sequence step
 
-**Milestones.** M-07 waits on M-05 and M-06 because whole-system parity needs every caller moved and test data reconciled. M-04 also precedes M-07. The horizon shows gate order, not a finish for P4 or a date for live retirement.
+**Milestones.** M-07 follows M-04 and requires M-05 and M-06: whole-system parity needs all callers moved and test data reconciled. Steps do not date P4 completion or live retirement.
 
 M-01 is a prerequisite before step 1 with no computed step.
 
@@ -664,7 +664,7 @@ M-01 is a prerequisite before step 1 with no computed step.
 
 ### Milestone catalog
 
-With Blitzy shows conditional changed-code offsets; actual gate finishes and all Without Blitzy finishes are to be verified. Sized savings reach ~800 person-hours at M-03 and ~6,300 at M-04. No separate saving is sized for M-01 or M-02. Additional savings at M-05 to M-08 are to be verified.
+Only With Blitzy shows conditional offsets; actual finishes are to be verified. Cumulative sized savings (person-hours): M-03 ~800, M-04 ~6,300. M-01 and M-02 savings are unsized; M-05 to M-08 increments: to be verified.
 
 | ID | Step | Codebase workstream | With Blitzy | Without Blitzy | Technical codebase exit criterion |
 | --- | --- | --- | --- | --- | --- |
@@ -727,7 +727,7 @@ With Blitzy shows conditional changed-code offsets; actual gate finishes and all
 
 Sized translation saves ~6,300 person-hours.
 
-**Sized engineering labor (~94% reduction).** The sized totals are ~6,700 Without Blitzy and ~400 With Blitzy, with fixed work to be verified. Waves 2, 3 and 4 each compare ~1,650 against ~100 person-hours.
+**Sized engineering labor (~94% reduction).** ~6,700 Without Blitzy versus ~400 With Blitzy; fixed work: to be verified. Waves 2 to 4 each compare ~1,650 against ~100 person-hours.
 
 🟧 Without Blitzy · 🟦 With Blitzy · each square represents about 500 person-hours; nonzero values round up.
 
@@ -774,7 +774,7 @@ Sized translation saves ~6,300 person-hours.
 
 *Person-hours for sized codebase work*
 
-**Sized work note.** The chart covers codebase engineering only. The sized Complaints row covers the proof slice, first pass and remainder. Separate estimates await per-pass effort measurements; backlog item counts do not show the effort split. Interfaces await callers; recording and expert input await customer access. Technical governance, its architecture, security and release reviews, and automated parity review await a phase basis. Data tooling awaits content volumes. Rounding reconciles displayed wave rows to P3 without adding labor.
+**Sized work note.** Codebase engineering only. Complaints' proof slice, first pass and remainder share one estimate; item counts cannot measure per-pass effort. Interface sizing requires identifying callers for each interface; recording and expert input await customer access. Technical governance (architecture, security and release reviews) and automated parity review await a phase basis. Data tooling awaits content volumes. Rounding reconciles wave rows to P3 without adding labor.
 
 | Workstream | Without Blitzy | With Blitzy | Saved on sized work only | Basis |
 | --- | ---: | ---: | ---: | --- |
@@ -799,7 +799,7 @@ Sized translation saves ~6,300 person-hours.
 
 ### Quantitative comparison summary
 
-Labor savings use displayed sized amounts.
+Savings use displayed sized hours.
 
 | Codebase metric | Without Blitzy (AI-accelerated integrator) | With Blitzy (pure codebase scope) | **Net compression** |
 | --- | --- | --- | --- |
@@ -810,17 +810,17 @@ Labor savings use displayed sized amounts.
 
 ## Phase 1 project scope
 
-Complaints covers `com.armedia.acm.plugins.complaint`, `com.armedia.acm.form.closecomplaint` and the `complaints` screen module. The two source owners contain 128 files and 15,104 lines. M-03 delivers the three gated passes, live coexistence bridge and reusable runtime. With Blitzy, Day 15 (Week 2.1) is a changed-code upper bound if the test gates fit, with ~50 sized person-hours. Without Blitzy, the finish is to be verified, with ~850 sized person-hours. Fixed work is to be verified for both.
+Complaints (`com.armedia.acm.plugins.complaint`, `com.armedia.acm.form.closecomplaint`, `complaints` screen module) spans 128 files and 15,104 lines across two source owners. M-03 delivers three gated passes, a live coexistence bridge and reusable runtime. With Blitzy: conditional Day 15 (Week 2.1) changed-code upper bound, ~50 sized person-hours. Without Blitzy: finish to be verified, ~850 sized person-hours. Fixed work: to be verified for both.
 
 **Benchmark 15-day slice execution (~783 person-hours saved per slice on sized work · 1 slice = full Complaints):**
 
-- **Days 1 to 2 (autonomous reverse engineering, 2 days):** Hand off the frozen rule, workflow and interface inventory and definitions of the recorded cases.
-- **Days 3 to 10 (target code completion, 8 days):** Write the tables, rules, flows, access rules, resources and pages for all three passes. Writing code does not enter a pass; its entry gate must permit promotion to test.
-- **Days 11 to 15 (platform build and parity closure, 5 days):** Deliver the ATF suite and bridge. On test, run ATF and harness replay with corrections in sequence: proof slice, remaining reads, then writes, workflows and interfaces. Gate lengths: to be verified; overruns move dependent finishes, not gate order.
+- **Days 1 to 2 (autonomous reverse engineering, 2 days):** Outputs: frozen rule, workflow and interface inventory and recorded-case definitions.
+- **Days 3 to 10 (target code completion, 8 days):** Code covers tables, rules, flows, access rules, REST resources and pages for all three passes. Writing code does not enter a pass; its entry gate must permit promotion to test.
+- **Days 11 to 15 (platform build and parity closure, 5 days):** Deliverables: bridge and ATF suite. Test ATF and harness replay run with corrections in gate order: proof slice; remaining reads; writes, workflows and interfaces. Gate lengths: to be verified; overruns shift dependent finishes.
 
 ### Whitebox building block view
 
-Opening the Complaints application exposes ten building blocks. They replace its Java, Spring and JavaScript code while preserving access to modules ArkCase still serves. See Target design, High-level design for the whole target. See Engineering backlog for flow ownership.
+Ten blocks replace Complaints' Java, Spring and JavaScript while interoperating with ArkCase modules. See Target design, High-level design (whole target) and Implementation plan, Engineering backlog (flow ownership).
 
 | Building block (ServiceNow component) | Responsibility in target codebase | Dependencies |
 | --- | --- | --- |
@@ -837,9 +837,9 @@ Opening the Complaints application exposes ten building blocks. They replace its
 
 ### Provided and required interface contracts
 
-Typed Scripted REST and subflows replace shared-state access. Only documented `ComplaintService` and `ArkCaseRuntime` Script Include methods cross module boundaries.
+Cross-module calls use typed Scripted REST and subflows, not shared state. Only documented `ComplaintService` and `ArkCaseRuntime` Script Include methods cross that boundary.
 
-**Proposed REST boundary.** Paths start with `/api/x_arkcase/complaint`, without a version segment. Defaults and sorting follow ArkCase. For BL-002, `ParityHarness` maps the recorded ArkCase complaint ID (a `Long`) to its ServiceNow ID before replay. See Evidence appendix, Assumptions and open questions, for “Complaint identifier and mapping,” access, flow behavior and unresolved bindings.
+**Proposed REST boundary.** Unversioned `/api/x_arkcase/complaint` paths use ArkCase defaults and sorting. Before BL-002 replay, `ParityHarness` maps the recorded ArkCase `Long` complaint ID to its ServiceNow ID. See Evidence appendix, Assumptions and open questions for mapping, access, flows and bindings.
 
 | Interface | Contract | Provided by | Required by (consumers) |
 | --- | --- | --- | --- |
@@ -853,11 +853,11 @@ Typed Scripted REST and subflows replace shared-state access. Only documented `C
 | Close (BL-038), `POST /complaints/{complaint_id}/close-requests` | Require path ID and body; String mode binding is open. The path complaint governs authorization and mutation. Before side effects, return 400 for a missing, invalid or ID-mismatched body. Refuse an unresolved path complaint in any mode (response not stated in the plan). Only a non-edit close on a complaint already `IN APPROVAL` or `CLOSED` returns 409. Return 200 with the result. | `ComplaintApi` | `ComplaintWorkspace`, `ParityHarness` |
 | Scanned batch (BL-043), `POST /intake-batches` | Required batch body (format and partial failure open). Return 200 with created complaints. | `ComplaintApi` | `ComplaintChannels` capture adapter |
 
-**Access, proposed.** Staff use platform sessions; the harness and intake adapter use OAuth. The dedicated intake principal can only create through `POST /intake-batches`. `ComplaintAccess` checks scoped roles and explicit create permission for inserts or record write permission for updates. On detail reads, it omits denied related records and restricted fields before serialization. Before enabling capture, portal, MID Server or mail, verify the caller or trusted ingress and authorize each operation.
+**Access, proposed.** Staff use platform sessions; the harness and intake adapter use OAuth. The dedicated intake principal has create-only access, limited to `POST /intake-batches`. `ComplaintAccess` checks scoped roles and permissions: explicit create for inserts, record write for updates. Detail serialization omits denied related records and restricted fields. Preconditions for capture, portal, MID Server or mail: verified callers or trusted ingress and authorization for each operation.
 
-**Common errors, proposed.** 400: unreadable or out-of-range parameter, unknown filter or sort field, or invalid body. 401: unauthenticated. 403: unauthorized. 500: unhandled failure, with a reference and no internal detail. 503: bridge dependency unresponsive.
+**Common errors, proposed.** 400: malformed or out-of-range parameters, unknown filter or sort fields, invalid body. 401: unauthenticated. 403: unauthorized. 500: unhandled failure, reference only. 503: unresponsive bridge dependency.
 
-**Subflow contracts, proposed.** BL-044 uses `apply_calendar_folder`. On save rollback with a configured calendar user, `ComplaintChannels` requests a hard delete by the folder ID returned from creation or an existing-folder update. It records cleanup success or logs failure without masking the original save failure. Only eligible closure uses `remove`, which moves the folder to Deleted Items. Close review resolves the exact PDF rendition from the saved request and stops if required context is missing. BL-049 uses the `ArkCaseBridge` subflows. Outbound calls are not Complaints REST resources. Case-number lookup (IF-127, BL-007, FR-062) is separate from the ID-based `read_related_record`. Its callable contract is not stated in the plan and must be agreed before adoption. See the “Case-number lookup” row in Evidence appendix.
+**Subflow contracts, proposed.** BL-044 (`apply_calendar_folder`) and BL-049 (`ArkCaseBridge`) use outbound subflows, not REST resources. On save rollback with a configured calendar user, `ComplaintChannels` requests hard deletion by the folder ID returned on create or update. It records success or logs failure without masking the save error. `remove` moves the folder to Deleted Items only on eligible closure. Close review resolves the exact PDF rendition from the saved request and stops if required context is missing. Case-number lookup (IF-127, BL-007, FR-062) differs from ID-based `read_related_record`. Its contract is not stated in the plan; agree on it before adoption (Evidence appendix, “Case-number lookup”).
 
 | Interface | Contract | Provided by | Required by (consumers) |
 | --- | --- | --- | --- |
@@ -871,7 +871,7 @@ Typed Scripted REST and subflows replace shared-state access. Only documented `C
 
 ### First project verification pod sizing (Weeks 1 to 2.1)
 
-The benchmark's open-work split does not measure Complaints responsibilities.
+Benchmark role shares do not size Complaints.
 
 | Engineering role (with Blitzy) | Person-hours | Codebase responsibility across weeks 1 to 2.1 |
 | --- | ---: | --- |
