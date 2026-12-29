@@ -1,0 +1,32 @@
+---
+config:
+  theme: base
+  fontFamily: Arial, sans-serif
+  themeVariables:
+    xyChart:
+      backgroundColor: "#FFFFFF"
+      plotColorPalette: "#E69F00"
+      titleColor: "#1A1A1A"
+      dataLabelColor: "#1A1A1A"
+      xAxisLabelColor: "#1A1A1A"
+      yAxisLabelColor: "#1A1A1A"
+      yAxisTitleColor: "#1A1A1A"
+  xyChart:
+    width: 740
+    height: 320
+    titleFontSize: 22
+    showDataLabel: true
+    showDataLabelOutsideBar: true
+    xAxis:
+      labelFontSize: 17
+    yAxis:
+      labelFontSize: 15
+      titleFontSize: 17
+---
+xychart horizontal
+    title "Complaints backlog items by group"
+    accTitle: Complaints backlog items by group
+    accDescr: Each bar counts distinct Complaints backlog items in one group.
+    x-axis ["access controls", "flows", "REST APIs", "server scripts", "tables", "user interface pages"]
+    y-axis "Backlog items" 0 --> 20
+    bar [1, 17, 5, 14, 12, 16]

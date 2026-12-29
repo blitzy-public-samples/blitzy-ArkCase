@@ -1,0 +1,22 @@
+---
+title: Complaints work packages by size class
+config:
+  theme: base
+  fontFamily: Arial, sans-serif
+  themeVariables:
+    fontSize: 18px
+---
+block-beta
+  columns 6
+  heading["Complaints work packages by size class"]:6
+  small["S"] smallCount["2"]:2 space:3
+  medium["M"] mediumCount["0"] space:4
+  large["L"] largeCount["2"]:2 space:3
+  extraLarge["XL"] extraLargeCount["5"]:5
+
+  classDef titleStyle fill:none,stroke:none,color:#1A1A1A,font-weight:bold
+  classDef label fill:none,stroke:none,color:#1A1A1A
+  classDef bar fill:#0072B2,stroke:#0072B2,color:#FFFFFF
+  class heading titleStyle
+  class small,medium,large,extraLarge,mediumCount label
+  class smallCount,largeCount,extraLargeCount bar

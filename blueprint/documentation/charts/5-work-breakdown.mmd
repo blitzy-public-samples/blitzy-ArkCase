@@ -1,0 +1,53 @@
+---
+title: ArkCase work breakdown by sample, wave and package
+config:
+  theme: base
+  fontFamily: Arial, sans-serif
+  look: classic
+  themeVariables:
+    fontFamily: 'Arial, sans-serif'
+    fontSize: '15px'
+  themeCSS: '.nodeLabel p { line-height: 1.25; }'
+  flowchart:
+    curve: linear
+    nodeSpacing: 12
+    rankSpacing: 28
+    padding: 8
+    wrappingWidth: 290
+---
+flowchart LR
+    accTitle: ArkCase work breakdown by sample, wave and package
+    accDescr: The modernization program groups work into the Complaints sample and four waves. Each wave lists its domains and largest module by source size. Only the sample groups work packages by tier.
+
+    program["<b>ArkCase</b><br/>Modernization program"]
+    sample["<b>Complaints sample</b><br/>acm-complaint-plugin<br/>acm-form-close-complaint"]
+    wave1["<b>Wave 1</b><br/>Case management (other modules)<br/>External request integration<br/>Discovery<br/>Oversight<br/>Operational visibility<br/>Case support<br/>Reference data"]
+    wave2["<b>Wave 2</b><br/>Shared platform (roll-up)"]
+    wave3["<b>Wave 3</b><br/>Access administration<br/>Content management"]
+    wave4["<b>Wave 4</b><br/>Work management<br/>Privacy/SAR extension<br/>Financial support<br/>U.S. Government FOIA extension"]
+
+    t1["<b>T1: Read-only packages</b><br/>WP-01 Proof slice<br/>WP-02 Remaining read-only functions"]
+    t2["<b>T2: Record change packages</b><br/>WP-03 Intake and maintenance<br/>WP-04 Related records"]
+    t3["<b>T3: Rules, workflows and interfaces</b><br/>WP-05 Record rules and event effects<br/>WP-06 Review and approval routing<br/>WP-07 Closure<br/>WP-08 Interfaces<br/>WP-09 Live bridge"]
+    largest1["<b>Largest module</b><br/>acm-person-plugin<br/>17,227 lines · 144 files"]
+    largest2["<b>Largest module</b><br/>arkcase<br/>127,620 lines · 1,428 files"]
+    largest3["<b>Largest module</b><br/>acm-service-ecm<br/>41,719 lines · 288 files"]
+    largest4["<b>Largest module</b><br/>acm-foia<br/>66,143 lines · 460 files"]
+
+    program --- sample & wave1 & wave2 & wave3 & wave4
+    sample --- t1 & t2 & t3
+    wave1 --- largest1
+    wave2 --- largest2
+    wave3 --- largest3
+    wave4 --- largest4
+
+    classDef root fill:#FFFFFF,stroke:#333333,color:#111111,stroke-width:2px
+    classDef representative fill:#E69F00,stroke:#333333,color:#111111
+    classDef wave fill:#0072B2,stroke:#0072B2,color:#FFFFFF
+    classDef package fill:#FFFFFF,stroke:#E69F00,color:#111111,stroke-width:2px
+    classDef module fill:#BFBFBF,stroke:#333333,color:#111111
+    class program root
+    class sample representative
+    class wave1,wave2,wave3,wave4 wave
+    class t1,t2,t3 package
+    class largest1,largest2,largest3,largest4 module

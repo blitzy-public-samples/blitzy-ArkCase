@@ -1,0 +1,65 @@
+---
+title: Strongest static links among the 15 modules with the most inbound references
+config:
+  theme: base
+  fontFamily: Arial, sans-serif
+  htmlLabels: false
+  themeVariables:
+    fontFamily: 'Arial, sans-serif'
+    fontSize: '18px'
+    lineColor: '#333333'
+    edgeLabelBackground: '#FFFFFF'
+  themeCSS: '.edgeLabel rect.background { fill: #FFFFFF; opacity: 1; }'
+  flowchart:
+    nodeSpacing: 14
+    rankSpacing: 24
+    padding: 6
+    wrappingWidth: 285
+    curve: basis
+---
+flowchart TB
+    accTitle: Strongest static links among the 15 modules with the most inbound references
+    accDescr: Ranks use inbound totals from the full module graph. Arrows point from the referring module to the referenced module. Labels on arrows count static references for the ten strongest links among these modules. Other links are not shown.
+
+    subgraph strongest["Ten strongest links · arrow labels count static references, not calls"]
+        direction LR
+        core["acm-core-api<br/>Rank 1 · 1,110 inbound"]
+        ecm["acm-service-ecm<br/>Rank 2 · 702 inbound"]
+        search["acm-service-search<br/>Rank 3 · 653 inbound"]
+        users["acm-service-users<br/>Rank 4 · 429 inbound"]
+        pipeline["acm-service-pipeline<br/>Rank 5 · 317 inbound"]
+        person["acm-person-plugin<br/>Rank 8 · 157 inbound"]
+        caseFile["acm-case-file-plugin<br/>Rank 10 · 148 inbound"]
+        login["acm-service-login<br/>Rank 15 · 115 inbound"]
+
+        ecm -->|155| core
+        person -->|109| search
+        caseFile -->|76| core
+        ecm -->|69| search
+        caseFile -->|59| pipeline
+        person -->|57| core
+        caseFile -->|41| search
+        login -->|40| users
+        users -->|40| search
+        users -->|39| core
+    end
+
+    subgraph other["Other ranked modules · links not shown"]
+        direction TB
+        springData["acm-spring-data-source<br/>Rank 6 · 231 inbound"]
+        participants["acm-service-participants<br/>Rank 7 · 193 inbound"]
+        media["acm-service-media-engine<br/>Rank 9 · 150 inbound"]
+        data["acm-service-data<br/>Rank 11 · 144 inbound"]
+        forms["acm-service-form-configuration<br/>Rank 12 · 140 inbound"]
+        converter["acm-object-converter<br/>Rank 13 · 126 inbound"]
+        notification["acm-service-notification<br/>Rank 14 · 120 inbound"]
+    end
+
+    strongest ~~~ other
+
+    classDef linked fill:#0072B2,stroke:#333333,color:#FFFFFF
+    classDef ranked fill:#BFBFBF,stroke:#333333,color:#111111
+    class core,ecm,search,users,pipeline,person,caseFile,login linked
+    class springData,participants,media,data,forms,converter,notification ranked
+    style strongest fill:#FFFFFF,stroke:#0072B2,color:#111111
+    style other fill:#FFFFFF,stroke:#BFBFBF,color:#111111

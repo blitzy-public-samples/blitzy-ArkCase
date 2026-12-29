@@ -1,0 +1,66 @@
+id,backlog_item,work_package,tier,group,realization_tag,depends_on
+BL-001,"Complaint list: table, minimum read role, record read rule, list resource, page",WP-01,T1,REST APIs,build,none
+BL-002,"Complaint detail: resource and page, with related records from the fixture",WP-01,T1,REST APIs,build,BL-001
+BL-003,Lookup by number,WP-02,T1,REST APIs,build,BL-002
+BL-004,Complaints by user and by assigned user,WP-02,T1,REST APIs,build,BL-001
+BL-005,Priority and type lookups,WP-02,T1,tables,configure,BL-001
+BL-006,"List filters, sorting and paging",WP-02,T1,user interface pages,configure,BL-001
+BL-007,Reference search grid,WP-02,T1,user interface pages,configure,BL-001
+BL-008,"People, organization and address views",WP-02,T1,user interface pages,configure,BL-002
+BL-009,Participant view,WP-02,T1,user interface pages,configure,BL-002
+BL-010,Document view and download,WP-02,T1,user interface pages,configure,BL-002
+BL-011,Note and tag views,WP-02,T1,user interface pages,adopt out of the box,BL-002
+BL-012,Task and history views,WP-02,T1,user interface pages,adopt out of the box,BL-002
+BL-013,Reference view,WP-02,T1,user interface pages,configure,BL-002
+BL-014,Timesheet and costsheet views,WP-02,T1,user interface pages,configure,BL-002
+BL-015,Billing item and invoice views,WP-02,T1,user interface pages,configure,BL-002
+BL-016,"Dashboard widgets, time-interval search and reports",WP-02,T1,user interface pages,configure,BL-001
+BL-017,"Approval status views: current, future and past tasks, approver lookup",WP-02,T1,user interface pages,configure,BL-002
+BL-050,"View the complaint calendar, events and event attachments",WP-02,T1,user interface pages,configure,BL-002
+BL-051,Read the user's complaint subscription status,WP-02,T1,user interface pages,configure,BL-002
+BL-052,"Read complaint status, frequency, disposition and geographic lookups",WP-02,T1,tables,configure,BL-005
+BL-018,Save a new complaint,WP-03,T2,tables,build,BL-002;BL-005
+BL-019,"Save changes to a complaint, with its record lock",WP-03,T2,user interface pages,configure,BL-018
+BL-020,Claim and unclaim,WP-03,T2,server scripts,build,BL-019
+BL-021,Restrict a complaint,WP-03,T2,server scripts,build,BL-019
+BL-022,Subscribe and unsubscribe,WP-03,T2,server scripts,adopt out of the box,BL-018
+BL-060,Save the close-request record,WP-03,T2,tables,configure,BL-018
+BL-023,"Maintain people, organizations and addresses",WP-04,T2,tables,configure,BL-018
+BL-024,Maintain participants,WP-04,T2,tables,configure,BL-018
+BL-025,Maintain documents and versions,WP-04,T2,tables,configure,BL-018
+BL-026,"Maintain notes, tags and references",WP-04,T2,tables,configure,BL-018
+BL-027,Maintain timesheet and costsheet links,WP-04,T2,tables,configure,BL-018
+BL-028,Add billing items,WP-04,T2,tables,configure,BL-018
+BL-029,Create a letter from a template,WP-04,T2,server scripts,build,BL-025
+BL-053,Create a complaint invoice record,WP-04,T2,tables,configure,BL-028
+BL-054,Add and remove ad hoc complaint task records,WP-04,T2,tables,configure,BL-018;BL-025
+BL-030,Number and default values,WP-05,T3,server scripts,build,BL-018
+BL-031,Document location for each complaint,WP-05,T3,server scripts,build,BL-025;BL-030
+BL-032,Full role and participant access rules,WP-05,T3,access controls,configure,BL-024
+BL-033,Generated complaint document,WP-05,T3,server scripts,build,BL-031
+BL-034,Change history and audit trail,WP-05,T3,server scripts,adopt out of the box,BL-019
+BL-035,"Assignment record, and the events that record writes publish",WP-05,T3,server scripts,build,BL-019;BL-022;BL-023;BL-024;BL-025;BL-026;BL-028;BL-029;BL-053;BL-054;BL-064
+BL-058,"Queue notifications on complaint status, priority or participant changes",WP-05,T3,flows,configure,BL-034;BL-035
+BL-064,Run the billing rule on invoice creation,WP-05,T3,server scripts,build,BL-053
+BL-036,Complaint review flow,WP-06,T3,flows,build,BL-032
+BL-037,"Approval routing: start, withdraw, reorder",WP-06,T3,flows,build,BL-017;BL-036
+BL-055,Complete a complaint approval task with a selected outcome,WP-06,T3,flows,configure,BL-037
+BL-061,Start review for selected or newly uploaded complaint documents,WP-06,T3,flows,build,BL-025;BL-032
+BL-038,Close-request checks and pre-save status flag,WP-07,T3,server scripts,build,BL-032
+BL-039,Close-request review,WP-07,T3,flows,build,BL-038;BL-065
+BL-040,"Disposition: close, open a case, add to a case, refer",WP-07,T3,flows,build,BL-023;BL-039;BL-049
+BL-059,Generate the native close-request document,WP-07,T3,server scripts,build,BL-031;BL-038;BL-060
+BL-065,Apply the close-request status after save,WP-07,T3,server scripts,build,BL-035;BL-059
+BL-041,Mail filed to an existing complaint,WP-08,T3,flows,configure,BL-031
+BL-042,New complaint from mail,WP-08,T3,flows,configure,BL-030
+BL-043,Complaints from a scanned batch,WP-08,T3,REST APIs,build,BL-030;BL-031
+BL-044,"Calendar folder: create, update, remove",WP-08,T3,flows,build,BL-024;BL-035
+BL-045,Generate and mail an invoice,WP-08,T3,flows,build,BL-028;BL-033;BL-035
+BL-046,Other mail sent from a complaint,WP-08,T3,flows,configure,BL-019
+BL-047,Records filing on folder creation and closure,WP-08,T3,flows,build,BL-040;BL-049
+BL-048,Native replacement for the Frevvo create and close forms,WP-08,T3,user interface pages,configure,BL-018;BL-038
+BL-056,"Create, update and delete complaint calendar events",WP-08,T3,flows,build,BL-044;BL-050
+BL-057,Project complaint records and access changes into search,WP-08,T3,server scripts,configure,BL-032;BL-035
+BL-062,Declare complaint files and folders as records,WP-08,T3,flows,build,BL-025;BL-032
+BL-063,Edit complaint documents through WebDAV,WP-08,T3,flows,build,BL-025;BL-032
+BL-049,Live bridge to modules ArkCase still serves,WP-09,T3,flows,build,BL-002

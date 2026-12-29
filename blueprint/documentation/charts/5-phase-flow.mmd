@@ -1,0 +1,62 @@
+---
+title: Planned phases from proof slice to ArkCase retirement
+config:
+  theme: base
+  fontFamily: Arial, sans-serif
+  htmlLabels: false
+  look: classic
+  themeCSS: '.edgeLabel rect.background { fill: #FFFFFF; opacity: 1; }'
+  themeVariables:
+    fontFamily: Arial, sans-serif
+    fontSize: '17px'
+    lineColor: '#333333'
+    edgeLabelBackground: '#FFFFFF'
+  flowchart:
+    wrappingWidth: 255
+    nodeSpacing: 18
+    rankSpacing: 17
+    padding: 7
+    curve: linear
+---
+flowchart TB
+    accTitle: Planned phases from proof slice to ArkCase retirement
+    accDescr: Enter the proof slice after M-01, S-01 and the instance prerequisites. Run Automated Test Framework (ATF) checks on test only. Gate the proof slice, remaining reads and Complaints writes, workflows and interfaces in that order. Agree the write and workflow parity method before the last Complaints pass. Start waves in order when a pipeline and the required bridges or replacements are ready. Begin cross-cutting work per interface after its first caller passes its code gate. Begin data tooling and test reconciliation per module after its code gate. M-06 moves no live records. Whole-system parity requires M-04, M-05 and M-06. Cutover readiness follows parity. Live retirement follows reconciliation, rollback verification and customer acceptance for each case type, outside the schedule.
+
+    subgraph complaints["Complaints gates · ATF on test"]
+        direction LR
+        prerequisites["Proof-slice prerequisites<br/>M-01 and S-01<br/>Three instances available<br/>Test ATF enabled<br/>Empty app promoted"]
+        proof["Proof slice (PS-01)<br/>S-02 and M-02"]
+        reads["Complaints, first pass<br/>Remaining reads<br/>S-03"]
+        remainder["Complaints, remainder<br/>Writes, workflows, interfaces<br/>Entry: parity method agreed<br/>S-04 and M-03"]
+
+        prerequisites --> proof --> reads --> remainder
+    end
+
+    waves["Domain waves 1 to 4<br/>M-04 after the last wave"]
+    cross["Cross-cutting<br/>All callers moved<br/>M-05"]
+    data["Data<br/>Tooling and test reconciliation<br/>M-06 · No live transfer"]
+    parity{{"Whole-system parity<br/>Requires M-04, M-05 and M-06<br/>M-07"}}
+    readiness["Ready for cutover<br/>M-08"]
+    retirement(["Live retirement per case type<br/>Outside the schedule"])
+
+    complaints -->|"M-03 and test ATF;<br/>pipeline and open links ready"| waves
+    complaints -.->|First caller code gate per interface| cross
+    complaints -.->|Complaints code gate| data
+    waves -.->|Later caller code gates| cross
+    waves -.->|Each module's code gate| data
+    waves --> parity
+    cross --> parity
+    data --> parity
+    parity --> readiness
+    readiness -->|Live reconciliation and acceptance| retirement
+
+    style complaints fill:#FFFFFF,stroke:#BFBFBF,color:#111111
+
+    classDef sample fill:#E69F00,stroke:#333333,color:#111111
+    classDef wave fill:#0072B2,stroke:#333333,color:#FFFFFF
+    classDef conditional fill:#F0E442,stroke:#333333,color:#111111
+    classDef gate fill:#BFBFBF,stroke:#333333,color:#111111
+    class proof,reads,remainder sample
+    class waves wave
+    class cross,data conditional
+    class prerequisites,parity,readiness,retirement gate

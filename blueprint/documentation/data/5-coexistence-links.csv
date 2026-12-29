@@ -1,0 +1,308 @@
+from_module,to_module,references,from_wave,to_wave,link_kind
+acm-forms/acm-form-close-complaint,acm-plugins/acm-default-plugins/acm-addressable-plugin,3,Sample,Wave 1,bridge
+acm-forms/acm-form-close-complaint,acm-plugins/acm-default-plugins/acm-case-file-plugin,3,Sample,Wave 1,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-plugins/acm-default-plugins/acm-addressable-plugin,21,Sample,Wave 1,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-plugins/acm-default-plugins/acm-case-file-plugin,12,Sample,Wave 1,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-plugins/acm-default-plugins/acm-object-association-plugin,3,Sample,Wave 1,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-plugins/acm-default-plugins/acm-person-plugin,33,Sample,Wave 1,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-services/acm-service-object-history,7,Sample,Wave 1,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-services/acm-service-search,15,Sample,Wave 1,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-services/acm-service-tag,6,Sample,Wave 1,bridge
+acm-forms/acm-form-close-complaint,acm-core-api,3,Sample,Wave 2,bridge
+acm-forms/acm-form-close-complaint,acm-services/acm-service-form-configuration,10,Sample,Wave 2,bridge
+acm-forms/acm-form-close-complaint,acm-tool-integrations/acm-object-converter,2,Sample,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-core-api,39,Sample,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-services/acm-service-config,4,Sample,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-services/acm-service-data,7,Sample,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-services/acm-service-email,5,Sample,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-services/acm-service-form-configuration,19,Sample,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-services/acm-service-labels,1,Sample,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-services/acm-service-notification,7,Sample,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-services/acm-service-pipeline,40,Sample,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-services/acm-service-plugin-manager,3,Sample,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-services/acm-service-sequence-manager,1,Sample,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-tool-integrations/acm-configuration,2,Sample,Wave 2,confirm
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-tool-integrations/acm-drools-rule-monitor,1,Sample,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-tool-integrations/acm-email,1,Sample,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-tool-integrations/acm-files-folder-watcher,4,Sample,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-tool-integrations/acm-object-converter,4,Sample,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-tool-integrations/acm-object-diff,2,Sample,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-tool-integrations/acm-spring-data-source,6,Sample,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-web,1,Sample,Wave 2,replace
+acm-forms/acm-form-close-complaint,acm-services/acm-service-ecm,3,Sample,Wave 3,bridge
+acm-forms/acm-form-close-complaint,acm-services/acm-service-login,1,Sample,Wave 3,bridge
+acm-forms/acm-form-close-complaint,acm-services/acm-service-participants,2,Sample,Wave 3,bridge
+acm-forms/acm-form-close-complaint,acm-services/acm-service-users,1,Sample,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-services/acm-service-authentication-token,1,Sample,Wave 3,confirm
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-services/acm-service-data-access-control,3,Sample,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-services/acm-service-ecm,33,Sample,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-services/acm-service-login,9,Sample,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-services/acm-service-participants,17,Sample,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-services/acm-service-template-configuration,4,Sample,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-services/acm-service-users,9,Sample,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-tool-integrations/acm-ephesoft,1,Sample,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-tool-integrations/acm-pdf-utilities,2,Sample,Wave 3,confirm
+acm-forms/acm-form-close-complaint,acm-plugins/acm-default-plugins/acm-task-plugin,1,Sample,Wave 4,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-plugins/acm-default-plugins/acm-billing-plugin,2,Sample,Wave 4,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-plugins/acm-default-plugins/acm-business-process-plugin,1,Sample,Wave 4,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-plugins/acm-default-plugins/acm-task-plugin,2,Sample,Wave 4,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-plugins/acm-extra-plugins/acm-ms-outlook-plugin,2,Sample,Wave 4,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-services/acm-service-billing,11,Sample,Wave 4,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-services/acm-service-calendar,2,Sample,Wave 4,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-services/acm-service-calendar-integration-exchange,1,Sample,Wave 4,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-services/acm-service-ms-outlook-integration,5,Sample,Wave 4,bridge
+acm-plugins/acm-default-plugins/acm-complaint-plugin,acm-tool-integrations/acm-activiti-configuration,2,Sample,Wave 4,bridge
+acm-forms/acm-form-case-file,acm-core-api,3,Wave 1,Wave 2,bridge
+acm-forms/acm-form-case-file,acm-services/acm-service-form-configuration,17,Wave 1,Wave 2,bridge
+acm-forms/acm-form-case-file,acm-services/acm-service-pipeline,1,Wave 1,Wave 2,replace
+acm-forms/acm-form-change-case-status,acm-core-api,3,Wave 1,Wave 2,bridge
+acm-forms/acm-form-change-case-status,acm-services/acm-service-form-configuration,10,Wave 1,Wave 2,bridge
+acm-forms/acm-form-electronic-communication,acm-services/acm-service-form-configuration,2,Wave 1,Wave 2,bridge
+acm-forms/acm-form-electronic-communication,acm-tool-integrations/acm-object-converter,1,Wave 1,Wave 2,bridge
+acm-forms/acm-form-plain,acm-services/acm-service-form-configuration,2,Wave 1,Wave 2,bridge
+acm-forms/acm-form-plain-configuration,acm-services/acm-service-form-configuration,9,Wave 1,Wave 2,bridge
+acm-forms/acm-form-plain-configuration,acm-tool-integrations/acm-files-property-file-manager,1,Wave 1,Wave 2,bridge
+acm-forms/acm-form-plain-configuration,acm-tool-integrations/acm-object-converter,2,Wave 1,Wave 2,bridge
+acm-forms/acm-form-project,acm-core-api,1,Wave 1,Wave 2,bridge
+acm-forms/acm-form-project,acm-services/acm-service-form-configuration,13,Wave 1,Wave 2,bridge
+acm-forms/acm-form-project,acm-services/acm-service-pipeline,1,Wave 1,Wave 2,replace
+acm-forms/acm-form-project,acm-tool-integrations/acm-object-converter,2,Wave 1,Wave 2,bridge
+acm-forms/acm-form-report-of-investigation,acm-core-api,3,Wave 1,Wave 2,bridge
+acm-forms/acm-form-report-of-investigation,acm-services/acm-service-form-configuration,7,Wave 1,Wave 2,bridge
+acm-forms/acm-form-report-of-investigation,acm-tool-integrations/acm-object-converter,1,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-addressable-plugin,acm-core-api,2,Wave 1,Wave 2,replace
+acm-plugins/acm-default-plugins/acm-addressable-plugin,acm-services/acm-service-data,2,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-addressable-plugin,acm-tool-integrations/acm-object-converter,6,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-addressable-plugin,acm-tool-integrations/acm-spring-data-source,2,Wave 1,Wave 2,replace
+acm-plugins/acm-default-plugins/acm-audit-plugin,acm-core-api,3,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-audit-plugin,acm-services/acm-service-plugin-manager,1,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-case-file-plugin,acm-core-api,76,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-case-file-plugin,acm-services/acm-service-config,4,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-case-file-plugin,acm-services/acm-service-data,9,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-case-file-plugin,acm-services/acm-service-email,5,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-case-file-plugin,acm-services/acm-service-form-configuration,6,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-case-file-plugin,acm-services/acm-service-notification,3,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-case-file-plugin,acm-services/acm-service-object-lock,2,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-case-file-plugin,acm-services/acm-service-pipeline,59,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-case-file-plugin,acm-services/acm-service-plugin-manager,3,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-case-file-plugin,acm-services/acm-service-sequence-manager,1,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-case-file-plugin,acm-tool-integrations/acm-drools-rule-monitor,8,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-case-file-plugin,acm-tool-integrations/acm-email,1,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-case-file-plugin,acm-tool-integrations/acm-files-folder-watcher,3,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-case-file-plugin,acm-tool-integrations/acm-object-converter,2,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-case-file-plugin,acm-tool-integrations/acm-spring-data-source,11,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-case-file-plugin,acm-web,2,Wave 1,Wave 2,replace
+acm-plugins/acm-default-plugins/acm-category-plugin,acm-core-api,11,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-category-plugin,acm-services/acm-service-data,1,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-category-plugin,acm-tool-integrations/acm-object-converter,1,Wave 1,Wave 2,replace
+acm-plugins/acm-default-plugins/acm-category-plugin,acm-tool-integrations/acm-spring-data-source,1,Wave 1,Wave 2,replace
+acm-plugins/acm-default-plugins/acm-consultation-plugin,acm-core-api,42,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-consultation-plugin,acm-services/acm-service-config,2,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-consultation-plugin,acm-services/acm-service-data,6,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-consultation-plugin,acm-services/acm-service-form-configuration,2,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-consultation-plugin,acm-services/acm-service-notification,3,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-consultation-plugin,acm-services/acm-service-object-lock,1,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-consultation-plugin,acm-services/acm-service-pipeline,41,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-consultation-plugin,acm-services/acm-service-plugin-manager,2,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-consultation-plugin,acm-services/acm-service-sequence-manager,1,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-consultation-plugin,acm-tool-integrations/acm-drools-rule-monitor,1,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-consultation-plugin,acm-tool-integrations/acm-object-converter,2,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-consultation-plugin,acm-tool-integrations/acm-spring-data-source,7,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-dashboard-plugin,acm-core-api,27,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-dashboard-plugin,acm-services/acm-service-data,5,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-dashboard-plugin,acm-services/acm-service-plugin-manager,2,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-dashboard-plugin,acm-tool-integrations/acm-spring-data-source,1,Wave 1,Wave 2,replace
+acm-plugins/acm-default-plugins/acm-object-association-plugin,acm-core-api,9,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-object-association-plugin,acm-services/acm-service-data,3,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-object-association-plugin,acm-tool-integrations/acm-spring-context-holder,1,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-object-association-plugin,acm-tool-integrations/acm-spring-data-source,1,Wave 1,Wave 2,replace
+acm-plugins/acm-default-plugins/acm-person-plugin,acm-core-api,57,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-person-plugin,acm-services/acm-service-config,3,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-person-plugin,acm-services/acm-service-data,7,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-person-plugin,acm-services/acm-service-labels,2,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-person-plugin,acm-services/acm-service-pipeline,21,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-person-plugin,acm-services/acm-service-plugin-manager,3,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-person-plugin,acm-tool-integrations/acm-object-converter,13,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-person-plugin,acm-tool-integrations/acm-object-diff,4,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-person-plugin,acm-tool-integrations/acm-spring-data-source,15,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-phone-home-plugin,acm-core-api,2,Wave 1,Wave 2,replace
+acm-plugins/acm-default-plugins/acm-phone-home-plugin,acm-tool-integrations/acm-quartz-scheduler,1,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-report-plugin,acm-core-api,5,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-report-plugin,acm-services/acm-service-plugin-manager,1,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-report-plugin,acm-tool-integrations/acm-configuration,4,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-report-plugin,acm-tool-integrations/acm-encryption,1,Wave 1,Wave 2,replace
+acm-plugins/acm-default-plugins/acm-report-plugin,acm-tool-integrations/acm-object-converter,2,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-report-plugin,acm-tool-integrations/acm-quartz-scheduler,1,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-report-plugin,acm-tool-integrations/acm-spring-data-source,1,Wave 1,Wave 2,bridge
+acm-plugins/acm-default-plugins/acm-report-plugin,acm-web,1,Wave 1,Wave 2,replace
+acm-plugins/acm-default-plugins/acm-state-of-arkcase-plugin,acm-core-api,3,Wave 1,Wave 2,bridge
+acm-plugins/acm-extra-plugins/acm-personnel-security-plugin,acm-core-api,3,Wave 1,Wave 2,bridge
+acm-services/acm-service-audit,acm-core-api,3,Wave 1,Wave 2,bridge
+acm-services/acm-service-audit,acm-services/acm-service-data,1,Wave 1,Wave 2,bridge
+acm-services/acm-service-audit,acm-tool-integrations/acm-object-converter,5,Wave 1,Wave 2,bridge
+acm-services/acm-service-audit,acm-tool-integrations/acm-quartz-scheduler,2,Wave 1,Wave 2,bridge
+acm-services/acm-service-audit,acm-tool-integrations/acm-spring-data-source,4,Wave 1,Wave 2,bridge
+acm-services/acm-service-audit,acm-web,8,Wave 1,Wave 2,bridge
+acm-services/acm-service-history,acm-services/acm-service-data,1,Wave 1,Wave 2,bridge
+acm-services/acm-service-history,acm-tool-integrations/acm-spring-data-source,1,Wave 1,Wave 2,replace
+acm-services/acm-service-message-broker,acm-tool-integrations/acm-object-converter,4,Wave 1,Wave 2,bridge
+acm-services/acm-service-milestone,acm-core-api,1,Wave 1,Wave 2,replace
+acm-services/acm-service-milestone,acm-services/acm-service-data,1,Wave 1,Wave 2,bridge
+acm-services/acm-service-milestone,acm-services/acm-service-plugin-manager,1,Wave 1,Wave 2,bridge
+acm-services/acm-service-milestone,acm-tool-integrations/acm-spring-data-source,2,Wave 1,Wave 2,bridge
+acm-services/acm-service-note,acm-core-api,10,Wave 1,Wave 2,bridge
+acm-services/acm-service-note,acm-services/acm-service-data,1,Wave 1,Wave 2,bridge
+acm-services/acm-service-note,acm-services/acm-service-notification,3,Wave 1,Wave 2,bridge
+acm-services/acm-service-note,acm-services/acm-service-plugin-manager,3,Wave 1,Wave 2,bridge
+acm-services/acm-service-note,acm-tool-integrations/acm-spring-data-source,1,Wave 1,Wave 2,replace
+acm-services/acm-service-object-change-status,acm-core-api,2,Wave 1,Wave 2,replace
+acm-services/acm-service-object-change-status,acm-services/acm-service-data,2,Wave 1,Wave 2,bridge
+acm-services/acm-service-object-history,acm-core-api,5,Wave 1,Wave 2,bridge
+acm-services/acm-service-object-history,acm-services/acm-service-data,2,Wave 1,Wave 2,bridge
+acm-services/acm-service-object-history,acm-tool-integrations/acm-object-converter,2,Wave 1,Wave 2,bridge
+acm-services/acm-service-object-history,acm-tool-integrations/acm-spring-data-source,2,Wave 1,Wave 2,replace
+acm-services/acm-service-portal-gateway,acm-core-api,5,Wave 1,Wave 2,bridge
+acm-services/acm-service-portal-gateway,acm-tool-integrations/acm-configuration,2,Wave 1,Wave 2,bridge
+acm-services/acm-service-portal-gateway,acm-tool-integrations/acm-spring-context-holder,4,Wave 1,Wave 2,bridge
+acm-services/acm-service-search,acm-core-api,6,Wave 1,Wave 2,bridge
+acm-services/acm-service-search,acm-services/acm-service-plugin-manager,5,Wave 1,Wave 2,bridge
+acm-services/acm-service-search,acm-tool-integrations/acm-configuration,2,Wave 1,Wave 2,bridge
+acm-services/acm-service-search,acm-tool-integrations/acm-object-converter,4,Wave 1,Wave 2,bridge
+acm-services/acm-service-search,acm-tool-integrations/acm-quartz-scheduler,1,Wave 1,Wave 2,bridge
+acm-services/acm-service-search,acm-tool-integrations/acm-spring-context-holder,5,Wave 1,Wave 2,bridge
+acm-services/acm-service-search,acm-tool-integrations/acm-spring-data-source,4,Wave 1,Wave 2,bridge
+acm-services/acm-service-search,acm-web,1,Wave 1,Wave 2,replace
+acm-services/acm-service-tag,acm-core-api,19,Wave 1,Wave 2,bridge
+acm-services/acm-service-tag,acm-services/acm-service-data,2,Wave 1,Wave 2,bridge
+acm-services/acm-service-tag,acm-services/acm-service-plugin-manager,1,Wave 1,Wave 2,bridge
+acm-services/acm-service-tag,acm-tool-integrations/acm-spring-data-source,2,Wave 1,Wave 2,replace
+acm-tool-integrations/acm-report-configuration,acm-tool-integrations/acm-configuration,3,Wave 1,Wave 2,confirm
+acm-forms/acm-form-case-file,acm-services/acm-service-ecm,11,Wave 1,Wave 3,bridge
+acm-forms/acm-form-case-file,acm-services/acm-service-participants,1,Wave 1,Wave 3,bridge
+acm-forms/acm-form-case-file,acm-services/acm-service-users,1,Wave 1,Wave 3,bridge
+acm-forms/acm-form-change-case-status,acm-services/acm-service-ecm,3,Wave 1,Wave 3,bridge
+acm-forms/acm-form-change-case-status,acm-services/acm-service-participants,2,Wave 1,Wave 3,bridge
+acm-forms/acm-form-change-case-status,acm-services/acm-service-users,1,Wave 1,Wave 3,bridge
+acm-forms/acm-form-electronic-communication,acm-services/acm-service-users,1,Wave 1,Wave 3,bridge
+acm-forms/acm-form-project,acm-services/acm-service-ecm,1,Wave 1,Wave 3,bridge
+acm-forms/acm-form-report-of-investigation,acm-services/acm-service-ecm,5,Wave 1,Wave 3,bridge
+acm-forms/acm-form-report-of-investigation,acm-services/acm-service-users,1,Wave 1,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-addressable-plugin,acm-services/acm-service-users,4,Wave 1,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-audit-plugin,acm-services/acm-service-ecm,2,Wave 1,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-case-file-plugin,acm-services/acm-service-data-access-control,3,Wave 1,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-case-file-plugin,acm-services/acm-service-ecm,35,Wave 1,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-case-file-plugin,acm-services/acm-service-login,9,Wave 1,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-case-file-plugin,acm-services/acm-service-participants,22,Wave 1,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-case-file-plugin,acm-services/acm-service-template-configuration,2,Wave 1,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-case-file-plugin,acm-services/acm-service-users,10,Wave 1,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-category-plugin,acm-services/acm-service-users,2,Wave 1,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-consultation-plugin,acm-services/acm-service-data-access-control,3,Wave 1,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-consultation-plugin,acm-services/acm-service-ecm,23,Wave 1,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-consultation-plugin,acm-services/acm-service-login,6,Wave 1,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-consultation-plugin,acm-services/acm-service-participants,15,Wave 1,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-consultation-plugin,acm-services/acm-service-template-configuration,2,Wave 1,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-consultation-plugin,acm-services/acm-service-users,6,Wave 1,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-dashboard-plugin,acm-services/acm-service-login,3,Wave 1,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-dashboard-plugin,acm-services/acm-service-users,21,Wave 1,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-object-association-plugin,acm-services/acm-service-login,2,Wave 1,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-person-plugin,acm-services/acm-service-data-access-control,2,Wave 1,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-person-plugin,acm-services/acm-service-ecm,19,Wave 1,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-person-plugin,acm-services/acm-service-login,5,Wave 1,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-person-plugin,acm-services/acm-service-participants,9,Wave 1,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-person-plugin,acm-services/acm-service-users,17,Wave 1,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-report-plugin,acm-plugins/acm-default-plugins/acm-document-repository-plugin,2,Wave 1,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-report-plugin,acm-services/acm-service-ecm,7,Wave 1,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-report-plugin,acm-services/acm-service-users,2,Wave 1,Wave 3,bridge
+acm-plugins/acm-default-plugins/acm-report-plugin,acm-tool-integrations/acm-pdf-utilities,3,Wave 1,Wave 3,bridge
+acm-plugins/acm-extra-plugins/acm-personnel-security-plugin,acm-services/acm-service-ecm,1,Wave 1,Wave 3,bridge
+acm-plugins/acm-extra-plugins/acm-personnel-security-plugin,acm-services/acm-service-login,1,Wave 1,Wave 3,bridge
+acm-plugins/acm-extra-plugins/acm-personnel-security-plugin,acm-services/acm-service-template-configuration,4,Wave 1,Wave 3,bridge
+acm-services/acm-service-note,acm-services/acm-service-template-configuration,2,Wave 1,Wave 3,bridge
+acm-services/acm-service-note,acm-services/acm-service-users,2,Wave 1,Wave 3,bridge
+acm-services/acm-service-object-change-status,acm-services/acm-service-users,1,Wave 1,Wave 3,replace
+acm-services/acm-service-portal-gateway,acm-services/acm-service-users,8,Wave 1,Wave 3,bridge
+acm-services/acm-service-search,acm-tool-integrations/acm-pdf-utilities,2,Wave 1,Wave 3,bridge
+acm-services/acm-service-tag,acm-services/acm-service-login,4,Wave 1,Wave 3,bridge
+acm-services/acm-service-tag,acm-services/acm-service-users,4,Wave 1,Wave 3,bridge
+acm-forms/acm-form-case-file,acm-tool-integrations/acm-activiti-configuration,1,Wave 1,Wave 4,replace
+acm-forms/acm-form-change-case-status,acm-plugins/acm-default-plugins/acm-task-plugin,1,Wave 1,Wave 4,bridge
+acm-forms/acm-form-report-of-investigation,acm-plugins/acm-default-plugins/acm-task-plugin,2,Wave 1,Wave 4,bridge
+acm-plugins/acm-default-plugins/acm-case-file-plugin,acm-plugins/acm-default-plugins/acm-billing-plugin,2,Wave 1,Wave 4,bridge
+acm-plugins/acm-default-plugins/acm-case-file-plugin,acm-plugins/acm-default-plugins/acm-business-process-plugin,17,Wave 1,Wave 4,bridge
+acm-plugins/acm-default-plugins/acm-case-file-plugin,acm-plugins/acm-default-plugins/acm-task-plugin,6,Wave 1,Wave 4,bridge
+acm-plugins/acm-default-plugins/acm-case-file-plugin,acm-plugins/acm-extra-plugins/acm-ms-outlook-plugin,2,Wave 1,Wave 4,bridge
+acm-plugins/acm-default-plugins/acm-case-file-plugin,acm-services/acm-service-billing,2,Wave 1,Wave 4,bridge
+acm-plugins/acm-default-plugins/acm-case-file-plugin,acm-services/acm-service-calendar,2,Wave 1,Wave 4,bridge
+acm-plugins/acm-default-plugins/acm-case-file-plugin,acm-services/acm-service-calendar-integration-exchange,1,Wave 1,Wave 4,bridge
+acm-plugins/acm-default-plugins/acm-case-file-plugin,acm-services/acm-service-holiday,3,Wave 1,Wave 4,bridge
+acm-plugins/acm-default-plugins/acm-case-file-plugin,acm-services/acm-service-ms-outlook-integration,5,Wave 1,Wave 4,bridge
+acm-plugins/acm-default-plugins/acm-case-file-plugin,acm-services/acm-service-timesheet,1,Wave 1,Wave 4,bridge
+acm-plugins/acm-default-plugins/acm-case-file-plugin,acm-tool-integrations/acm-activiti-configuration,3,Wave 1,Wave 4,bridge
+acm-plugins/acm-default-plugins/acm-consultation-plugin,acm-plugins/acm-default-plugins/acm-billing-plugin,2,Wave 1,Wave 4,bridge
+acm-plugins/acm-default-plugins/acm-consultation-plugin,acm-plugins/acm-default-plugins/acm-business-process-plugin,2,Wave 1,Wave 4,bridge
+acm-plugins/acm-default-plugins/acm-consultation-plugin,acm-plugins/acm-default-plugins/acm-task-plugin,2,Wave 1,Wave 4,bridge
+acm-plugins/acm-default-plugins/acm-consultation-plugin,acm-plugins/acm-extra-plugins/acm-ms-outlook-plugin,2,Wave 1,Wave 4,bridge
+acm-plugins/acm-default-plugins/acm-consultation-plugin,acm-services/acm-service-billing,2,Wave 1,Wave 4,bridge
+acm-plugins/acm-default-plugins/acm-consultation-plugin,acm-services/acm-service-calendar,2,Wave 1,Wave 4,bridge
+acm-plugins/acm-default-plugins/acm-consultation-plugin,acm-services/acm-service-calendar-integration-exchange,1,Wave 1,Wave 4,bridge
+acm-plugins/acm-default-plugins/acm-consultation-plugin,acm-services/acm-service-ms-outlook-integration,5,Wave 1,Wave 4,bridge
+acm-plugins/acm-default-plugins/acm-consultation-plugin,acm-tool-integrations/acm-activiti-configuration,1,Wave 1,Wave 4,bridge
+acm-plugins/acm-default-plugins/acm-person-plugin,acm-plugins/acm-default-plugins/acm-task-plugin,4,Wave 1,Wave 4,bridge
+acm-services/acm-service-audit,acm-tool-integrations/acm-activiti-configuration,2,Wave 1,Wave 4,bridge
+acm-services/acm-service-data-update,acm-plugins/acm-default-plugins/acm-document-repository-plugin,3,Wave 2,Wave 3,bridge
+acm-services/acm-service-data-update,acm-plugins/acm-default-plugins/acm-profile-plugin,1,Wave 2,Wave 3,replace
+acm-services/acm-service-data-update,acm-plugins/acm-extra-plugins/acm-alfresco-rma-integration,2,Wave 2,Wave 3,bridge
+acm-services/acm-service-data-update,acm-services/acm-service-data-access-control,2,Wave 2,Wave 3,bridge
+acm-services/acm-service-data-update,acm-services/acm-service-ecm,15,Wave 2,Wave 3,bridge
+acm-services/acm-service-data-update,acm-services/acm-service-participants,5,Wave 2,Wave 3,bridge
+acm-services/acm-service-data-update,acm-services/acm-service-users,33,Wave 2,Wave 3,bridge
+acm-services/acm-service-email,acm-services/acm-service-authentication-token,2,Wave 2,Wave 3,bridge
+acm-services/acm-service-email,acm-services/acm-service-convert-file,3,Wave 2,Wave 3,bridge
+acm-services/acm-service-email,acm-services/acm-service-ecm,11,Wave 2,Wave 3,bridge
+acm-services/acm-service-email,acm-services/acm-service-login,1,Wave 2,Wave 3,bridge
+acm-services/acm-service-email,acm-services/acm-service-template-configuration,2,Wave 2,Wave 3,bridge
+acm-services/acm-service-email,acm-services/acm-service-users,3,Wave 2,Wave 3,bridge
+acm-services/acm-service-email-smtp,acm-services/acm-service-convert-file,1,Wave 2,Wave 3,bridge
+acm-services/acm-service-email-smtp,acm-services/acm-service-convert-folder,2,Wave 2,Wave 3,bridge
+acm-services/acm-service-email-smtp,acm-services/acm-service-ecm,7,Wave 2,Wave 3,bridge
+acm-services/acm-service-email-smtp,acm-services/acm-service-login,1,Wave 2,Wave 3,bridge
+acm-services/acm-service-email-smtp,acm-services/acm-service-users,1,Wave 2,Wave 3,bridge
+acm-services/acm-service-form-configuration,acm-services/acm-service-authentication-token,3,Wave 2,Wave 3,bridge
+acm-services/acm-service-form-configuration,acm-services/acm-service-ecm,16,Wave 2,Wave 3,bridge
+acm-services/acm-service-form-configuration,acm-services/acm-service-functional-access-control,1,Wave 2,Wave 3,bridge
+acm-services/acm-service-form-configuration,acm-services/acm-service-participants,3,Wave 2,Wave 3,bridge
+acm-services/acm-service-form-configuration,acm-services/acm-service-users,9,Wave 2,Wave 3,bridge
+acm-services/acm-service-frevvo-forms,acm-services/acm-service-authentication-token,1,Wave 2,Wave 3,replace
+acm-services/acm-service-frevvo-forms,acm-services/acm-service-ecm,6,Wave 2,Wave 3,bridge
+acm-services/acm-service-frevvo-forms,acm-services/acm-service-functional-access-control,1,Wave 2,Wave 3,bridge
+acm-services/acm-service-frevvo-forms,acm-services/acm-service-users,3,Wave 2,Wave 3,bridge
+acm-services/acm-service-labels,acm-services/acm-service-users,2,Wave 2,Wave 3,bridge
+acm-services/acm-service-notification,acm-services/acm-service-authentication-token,4,Wave 2,Wave 3,bridge
+acm-services/acm-service-notification,acm-services/acm-service-ecm,8,Wave 2,Wave 3,bridge
+acm-services/acm-service-notification,acm-services/acm-service-login,3,Wave 2,Wave 3,bridge
+acm-services/acm-service-notification,acm-services/acm-service-participants,4,Wave 2,Wave 3,bridge
+acm-services/acm-service-notification,acm-services/acm-service-template-configuration,15,Wave 2,Wave 3,bridge
+acm-services/acm-service-notification,acm-services/acm-service-users,38,Wave 2,Wave 3,bridge
+acm-services/acm-service-object-lock,acm-services/acm-service-login,1,Wave 2,Wave 3,bridge
+acm-services/acm-service-object-lock,acm-services/acm-service-users,2,Wave 2,Wave 3,bridge
+acm-services/acm-service-plugin-manager,acm-services/acm-service-authentication-token,1,Wave 2,Wave 3,bridge
+acm-services/acm-service-sequence-manager,acm-services/acm-service-login,1,Wave 2,Wave 3,bridge
+acm-services/acm-service-subscription,acm-services/acm-service-login,2,Wave 2,Wave 3,bridge
+acm-services/acm-service-subscription,acm-services/acm-service-users,2,Wave 2,Wave 3,bridge
+acm-standard-applications/arkcase,acm-services/acm-service-convert-folder,1,Wave 2,Wave 3,bridge
+acm-services/acm-service-data-update,acm-plugins/acm-default-plugins/acm-business-process-plugin,1,Wave 2,Wave 4,bridge
+acm-services/acm-service-data-update,acm-plugins/acm-default-plugins/acm-task-plugin,6,Wave 2,Wave 4,bridge
+acm-services/acm-service-data-update,acm-services/acm-service-costsheet,1,Wave 2,Wave 4,bridge
+acm-services/acm-service-data-update,acm-services/acm-service-ms-outlook-integration,1,Wave 2,Wave 4,bridge
+acm-services/acm-service-data-update,acm-services/acm-service-timesheet,1,Wave 2,Wave 4,bridge
+acm-services/acm-service-frevvo-forms,acm-forms/acm-form-cost,1,Wave 2,Wave 4,bridge
+acm-services/acm-service-frevvo-forms,acm-forms/acm-form-time,1,Wave 2,Wave 4,bridge
+acm-services/acm-service-frevvo-forms,acm-services/acm-service-costsheet,3,Wave 2,Wave 4,bridge
+acm-services/acm-service-frevvo-forms,acm-services/acm-service-timesheet,3,Wave 2,Wave 4,bridge
+acm-services/acm-service-notification,acm-services/acm-service-calendar,2,Wave 2,Wave 4,bridge
+acm-plugins/acm-default-plugins/acm-admin-plugin,acm-services/acm-service-ms-outlook-integration,2,Wave 3,Wave 4,bridge
+acm-plugins/acm-default-plugins/acm-admin-plugin,acm-tool-integrations/acm-activiti-configuration,9,Wave 3,Wave 4,bridge
+acm-plugins/acm-default-plugins/acm-profile-plugin,acm-services/acm-service-ms-outlook-integration,7,Wave 3,Wave 4,bridge
+acm-services/acm-service-correspondence,acm-services/acm-service-holiday,1,Wave 3,Wave 4,confirm
+acm-services/acm-service-media-engine,acm-tool-integrations/acm-activiti-configuration,1,Wave 3,Wave 4,bridge
+acm-services/acm-service-template-configuration,acm-services/acm-service-holiday,1,Wave 3,Wave 4,confirm

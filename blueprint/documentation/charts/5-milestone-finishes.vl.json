@@ -1,0 +1,136 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Milestone finish comparison",
+    "subtitle": "Dashed bars show planning offsets, not measured finishes.",
+    "anchor": "start"
+  },
+  "description": "Paired finishes for M-01 to M-08, with Without Blitzy first. Only three changed-code offsets have bars; all other finishes are to be verified.",
+  "background": "white",
+  "padding": 12,
+  "width": 250,
+  "height": {"step": 31},
+  "data": {
+    "values": [
+      {"milestone_id": "M-01", "step": "Before step 1; no computed step", "approach": "Without Blitzy", "offset_days": null, "finish": "to be verified"},
+      {"milestone_id": "M-01", "step": "Before step 1; no computed step", "approach": "With Blitzy", "offset_days": null, "finish": "to be verified"},
+      {"milestone_id": "M-02", "step": "1", "approach": "Without Blitzy", "offset_days": null, "finish": "to be verified"},
+      {"milestone_id": "M-02", "step": "1", "approach": "With Blitzy", "offset_days": 15, "finish": "Day 15 (Week 2.1), from the start of changed-code work; first-slice upper bound only if all three serial gates, each with test ATF and harness replay, fit Days 11 to 15"},
+      {"milestone_id": "M-03", "step": "1", "approach": "Without Blitzy", "offset_days": null, "finish": "to be verified"},
+      {"milestone_id": "M-03", "step": "1", "approach": "With Blitzy", "offset_days": 15, "finish": "Day 15 (Week 2.1), from the start of changed-code work; first-slice upper bound only if all three serial gates, each with test ATF and harness replay, fit Days 11 to 15"},
+      {"milestone_id": "M-04", "step": "3", "approach": "Without Blitzy", "offset_days": null, "finish": "to be verified"},
+      {"milestone_id": "M-04", "step": "3", "approach": "With Blitzy", "offset_days": 45, "finish": "Day 45 (Week 6.4, Month 1.5 cumulative), from the start of changed-code work; planning offset subject to M-03 and the wave gates"},
+      {"milestone_id": "M-05", "step": "3", "approach": "Without Blitzy", "offset_days": null, "finish": "to be verified"},
+      {"milestone_id": "M-05", "step": "3", "approach": "With Blitzy", "offset_days": null, "finish": "to be verified"},
+      {"milestone_id": "M-06", "step": "3", "approach": "Without Blitzy", "offset_days": null, "finish": "to be verified"},
+      {"milestone_id": "M-06", "step": "3", "approach": "With Blitzy", "offset_days": null, "finish": "to be verified"},
+      {"milestone_id": "M-07", "step": "4", "approach": "Without Blitzy", "offset_days": null, "finish": "to be verified"},
+      {"milestone_id": "M-07", "step": "4", "approach": "With Blitzy", "offset_days": null, "finish": "to be verified"},
+      {"milestone_id": "M-08", "step": "4", "approach": "Without Blitzy", "offset_days": null, "finish": "to be verified"},
+      {"milestone_id": "M-08", "step": "4", "approach": "With Blitzy", "offset_days": null, "finish": "to be verified"}
+    ]
+  },
+  "transform": [
+    {"calculate": "datum.milestone_id + ', ' + datum.approach", "as": "row_label"},
+    {"calculate": "replace(datum.finish, /(?=.{59})(.{1,58}) /g, '$1\\n')", "as": "wrapped_finish"}
+  ],
+  "encoding": {
+    "y": {
+      "field": "milestone_id",
+      "type": "ordinal",
+      "sort": "ascending",
+      "scale": {"paddingInner": 0.3, "paddingOuter": 0.12},
+      "axis": null
+    },
+    "yOffset": {
+      "field": "approach",
+      "type": "nominal",
+      "sort": ["Without Blitzy", "With Blitzy"]
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "baseline": "middle",
+        "fontSize": 13,
+        "fontWeight": {"expr": "datum.milestone_id === 'M-03' || datum.milestone_id === 'M-08' ? 'bold' : 'normal'"}
+      },
+      "encoding": {
+        "x": {"value": -12},
+        "text": {"field": "row_label"},
+        "color": {
+          "condition": {"test": "datum.approach === 'With Blitzy'", "value": "#0072B2"},
+          "value": "#222222"
+        }
+      }
+    },
+    {
+      "transform": [
+        {"filter": "isValid(datum.offset_days) && datum.offset_days > 0"},
+        {"calculate": "'Day ' + datum.offset_days", "as": "bar_label"}
+      ],
+      "encoding": {
+        "x": {
+          "field": "offset_days",
+          "type": "quantitative",
+          "scale": {"domain": [0, 91.2], "nice": false},
+          "axis": {
+            "title": "Quarters from start of changed-code work",
+            "values": [0, 30.4, 60.8, 91.2],
+            "labelExpr": "datum.value === 0 ? 'Start' : datum.value === 30.4 ? 'Month 1' : datum.value === 60.8 ? 'Month 2' : 'Quarter 1'",
+            "labelOverlap": false,
+            "grid": true
+          }
+        }
+      },
+      "layer": [
+        {
+          "mark": {"type": "bar", "size": 12, "fill": "white", "strokeWidth": 2, "strokeDash": [4, 2]},
+          "encoding": {
+            "x2": {"datum": 0},
+            "stroke": {
+              "field": "approach",
+              "type": "nominal",
+              "scale": {"domain": ["Without Blitzy", "With Blitzy"], "range": ["#E69F00", "#0072B2"]},
+              "legend": null
+            },
+            "tooltip": [
+              {"field": "milestone_id", "type": "nominal", "title": "Milestone"},
+              {"field": "step", "type": "nominal", "title": "Step"},
+              {"field": "approach", "type": "nominal", "title": "Approach"},
+              {"field": "finish", "type": "nominal", "title": "Finish"}
+            ]
+          }
+        },
+        {"mark": {"type": "point", "shape": "diamond", "filled": true, "size": 38, "color": "#222222", "aria": false}},
+        {
+          "mark": {"type": "text", "align": "left", "baseline": "middle", "dx": 8, "fontSize": 12, "fontWeight": "bold"},
+          "encoding": {"text": {"field": "bar_label"}}
+        }
+      ]
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "lineBreak": "\n",
+        "lineHeight": 13,
+        "fontSize": 12,
+        "fontWeight": {"expr": "datum.milestone_id === 'M-03' || datum.milestone_id === 'M-08' ? 'bold' : 'normal'"}
+      },
+      "encoding": {
+        "x": {"value": 293},
+        "text": {"field": "wrapped_finish", "type": "nominal"}
+      }
+    }
+  ],
+  "config": {
+    "font": "sans-serif",
+    "view": {"stroke": null},
+    "axis": {"labelFontSize": 11, "titleFontSize": 12, "titlePadding": 8, "gridColor": "#BFBFBF", "gridOpacity": 0.5},
+    "title": {"fontSize": 17, "subtitleFontSize": 12, "offset": 12}
+  }
+}

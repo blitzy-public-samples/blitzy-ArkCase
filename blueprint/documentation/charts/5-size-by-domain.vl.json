@@ -1,0 +1,127 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Source files by domain and module",
+    "subtitle": [
+      "Segment names and file counts follow each bar from left to right.",
+      "Shared platform is a roll-up, not a capability domain."
+    ],
+    "anchor": "start"
+  },
+  "description": "Source-file counts by ordered domain and roll-up, with separate segments for the two Complaints modules, up to two named other modules, and remaining modules.",
+  "background": "white",
+  "width": 280,
+  "height": {"step": 58},
+  "padding": 8,
+  "data": {
+    "values": [
+      {"domain": "Case management", "segment": "acm-complaint-plugin", "group": "Complaints modules", "segment_order": 0, "modules": 1, "source_files": 118, "lines": 14024},
+      {"domain": "Case management", "segment": "acm-form-close-complaint", "group": "Complaints modules", "segment_order": 1, "modules": 1, "source_files": 10, "lines": 1080},
+      {"domain": "Case management", "segment": "acm-case-file-plugin", "group": "Named other modules", "segment_order": 2, "modules": 1, "source_files": 162, "lines": 17140},
+      {"domain": "Case management", "segment": "acm-object-association-plugin", "group": "Named other modules", "segment_order": 3, "modules": 1, "source_files": 25, "lines": 1983},
+      {"domain": "Case management", "segment": "Other modules (11)", "group": "Remaining modules", "segment_order": 4, "modules": 11, "source_files": 101, "lines": 10863},
+      {"domain": "External request integration", "segment": "acm-service-portal-gateway", "group": "Named other modules", "segment_order": 0, "modules": 1, "source_files": 46, "lines": 3854},
+      {"domain": "External request integration", "segment": "acm-service-message-broker", "group": "Named other modules", "segment_order": 1, "modules": 1, "source_files": 7, "lines": 744},
+      {"domain": "Discovery", "segment": "acm-service-search", "group": "Named other modules", "segment_order": 0, "modules": 1, "source_files": 94, "lines": 10780},
+      {"domain": "Oversight", "segment": "acm-service-audit", "group": "Named other modules", "segment_order": 0, "modules": 1, "source_files": 30, "lines": 3704},
+      {"domain": "Oversight", "segment": "acm-service-object-history", "group": "Named other modules", "segment_order": 1, "modules": 1, "source_files": 16, "lines": 1320},
+      {"domain": "Oversight", "segment": "Other modules (3)", "group": "Remaining modules", "segment_order": 2, "modules": 3, "source_files": 16, "lines": 1415},
+      {"domain": "Operational visibility", "segment": "acm-dashboard-plugin", "group": "Named other modules", "segment_order": 0, "modules": 1, "source_files": 76, "lines": 6898},
+      {"domain": "Operational visibility", "segment": "acm-report-plugin", "group": "Named other modules", "segment_order": 1, "modules": 1, "source_files": 33, "lines": 4063},
+      {"domain": "Operational visibility", "segment": "Other modules (5)", "group": "Remaining modules", "segment_order": 2, "modules": 5, "source_files": 40, "lines": 2709},
+      {"domain": "Case support", "segment": "acm-consultation-plugin", "group": "Named other modules", "segment_order": 0, "modules": 1, "source_files": 77, "lines": 8907},
+      {"domain": "Reference data", "segment": "acm-person-plugin", "group": "Named other modules", "segment_order": 0, "modules": 1, "source_files": 144, "lines": 17227},
+      {"domain": "Reference data", "segment": "acm-service-tag", "group": "Named other modules", "segment_order": 1, "modules": 1, "source_files": 35, "lines": 2945},
+      {"domain": "Reference data", "segment": "Other modules (3)", "group": "Remaining modules", "segment_order": 2, "modules": 3, "source_files": 51, "lines": 5044},
+      {"domain": "Shared platform", "segment": "arkcase", "group": "Named other modules", "segment_order": 0, "modules": 1, "source_files": 1428, "lines": 127620},
+      {"domain": "Shared platform", "segment": "acm-service-notification", "group": "Named other modules", "segment_order": 1, "modules": 1, "source_files": 71, "lines": 8288},
+      {"domain": "Shared platform", "segment": "Other modules (53)", "group": "Remaining modules", "segment_order": 2, "modules": 53, "source_files": 799, "lines": 76895},
+      {"domain": "Access administration", "segment": "acm-service-users", "group": "Named other modules", "segment_order": 0, "modules": 1, "source_files": 174, "lines": 20927},
+      {"domain": "Access administration", "segment": "acm-admin-plugin", "group": "Named other modules", "segment_order": 1, "modules": 1, "source_files": 119, "lines": 11574},
+      {"domain": "Access administration", "segment": "Other modules (9)", "group": "Remaining modules", "segment_order": 2, "modules": 9, "source_files": 248, "lines": 25208},
+      {"domain": "Content management", "segment": "acm-service-ecm", "group": "Named other modules", "segment_order": 0, "modules": 1, "source_files": 288, "lines": 41719},
+      {"domain": "Content management", "segment": "acm-service-media-engine", "group": "Named other modules", "segment_order": 1, "modules": 1, "source_files": 61, "lines": 5499},
+      {"domain": "Content management", "segment": "Other modules (22)", "group": "Remaining modules", "segment_order": 2, "modules": 22, "source_files": 423, "lines": 46286},
+      {"domain": "Work management", "segment": "acm-task-plugin", "group": "Named other modules", "segment_order": 0, "modules": 1, "source_files": 90, "lines": 15738},
+      {"domain": "Work management", "segment": "acm-service-ms-outlook-integration", "group": "Named other modules", "segment_order": 1, "modules": 1, "source_files": 53, "lines": 6557},
+      {"domain": "Work management", "segment": "Other modules (6)", "group": "Remaining modules", "segment_order": 2, "modules": 6, "source_files": 144, "lines": 14512},
+      {"domain": "Privacy/SAR extension", "segment": "acm-privacy", "group": "Named other modules", "segment_order": 0, "modules": 1, "source_files": 356, "lines": 46830},
+      {"domain": "Financial support", "segment": "acm-service-timesheet", "group": "Named other modules", "segment_order": 0, "modules": 1, "source_files": 49, "lines": 4940},
+      {"domain": "Financial support", "segment": "acm-service-costsheet", "group": "Named other modules", "segment_order": 1, "modules": 1, "source_files": 46, "lines": 4555},
+      {"domain": "Financial support", "segment": "Other modules (4)", "group": "Remaining modules", "segment_order": 2, "modules": 4, "source_files": 55, "lines": 6502},
+      {"domain": "U.S. Government FOIA extension", "segment": "acm-foia", "group": "Named other modules", "segment_order": 0, "modules": 1, "source_files": 460, "lines": 66143},
+      {"domain": "U.S. Government FOIA extension", "segment": "acm-service-exemption", "group": "Named other modules", "segment_order": 1, "modules": 1, "source_files": 32, "lines": 2078}
+    ]
+  },
+  "encoding": {
+    "y": {
+      "field": "domain",
+      "type": "nominal",
+      "sort": [
+        "Case management", "External request integration", "Discovery", "Oversight",
+        "Operational visibility", "Case support", "Reference data", "Shared platform",
+        "Access administration", "Content management", "Work management",
+        "Privacy/SAR extension", "Financial support", "U.S. Government FOIA extension"
+      ],
+      "axis": {"title": null, "labelLimit": 215, "labelPadding": 7, "ticks": false, "domain": false}
+    }
+  },
+  "layer": [
+    {
+      "mark": {"type": "bar", "size": 21, "stroke": "white", "strokeWidth": 0.4},
+      "encoding": {
+        "x": {
+          "field": "source_files",
+          "type": "quantitative",
+          "stack": "zero",
+          "axis": {"title": "Source files", "format": ",d", "tickCount": 5, "tickMinStep": 1}
+        },
+        "color": {
+          "field": "group",
+          "type": "nominal",
+          "scale": {
+            "domain": ["Complaints modules", "Named other modules", "Remaining modules"],
+            "range": ["#E69F00", "#0072B2", "#BFBFBF"]
+          },
+          "legend": {"title": null, "orient": "top", "direction": "horizontal", "columns": 3}
+        },
+        "order": {"field": "segment_order", "type": "quantitative", "sort": "ascending"},
+        "tooltip": [
+          {"field": "domain", "type": "nominal", "title": "Domain or roll-up"},
+          {"field": "segment", "type": "nominal", "title": "Module or group"},
+          {"field": "source_files", "type": "quantitative", "title": "Source files", "format": ",d"}
+        ]
+      }
+    },
+    {
+      "transform": [
+        {"joinaggregate": [{"op": "count", "as": "segments_in_domain"}], "groupby": ["domain"]},
+        {"calculate": "(datum.segment_order - (datum.segments_in_domain - 1) / 2) * 12.5", "as": "label_offset"}
+      ],
+      "layer": [
+        {
+          "mark": {"type": "text", "align": "right", "baseline": "middle", "dy": {"expr": "datum.label_offset"}, "fontWeight": "bold", "aria": false},
+          "encoding": {
+            "x": {"value": 325},
+            "text": {"field": "source_files", "type": "quantitative", "format": ",d"}
+          }
+        },
+        {
+          "mark": {"type": "text", "align": "left", "baseline": "middle", "dy": {"expr": "datum.label_offset"}, "aria": false},
+          "encoding": {
+            "x": {"value": 333},
+            "text": {"field": "segment", "type": "nominal"}
+          }
+        }
+      ]
+    }
+  ],
+  "config": {
+    "font": "sans-serif",
+    "view": {"stroke": null},
+    "axis": {"labelFontSize": 13, "titleFontSize": 13, "gridColor": "#BFBFBF", "gridOpacity": 0.45},
+    "legend": {"labelFontSize": 13, "symbolType": "square"},
+    "text": {"fontSize": 13},
+    "title": {"fontSize": 18, "subtitleFontSize": 13, "offset": 10}
+  }
+}

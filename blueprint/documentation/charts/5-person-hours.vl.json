@@ -1,0 +1,153 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": "Person-hours for sized codebase work",
+  "description": "Paired Without Blitzy and With Blitzy translation hours. Detail panels repeat selected workstreams without adding effort. Unknown work has no bar.",
+  "background": "white",
+  "padding": 12,
+  "spacing": 20,
+  "data": {
+    "values": [
+      {"workstream": "Complaints, all three passes", "without_blitzy_hours": 850, "with_blitzy_hours": 50, "saved_hours": 800, "sized": "yes, 1 slice", "detail": "smaller"},
+      {"workstream": "Proof slice", "without_blitzy_hours": null, "with_blitzy_hours": null, "saved_hours": null, "sized": "no; part of the Complaints row", "detail": "smaller"},
+      {"workstream": "Complaints, first pass", "without_blitzy_hours": null, "with_blitzy_hours": null, "saved_hours": null, "sized": "no; part of the Complaints row", "detail": "smaller"},
+      {"workstream": "Complaints, remainder", "without_blitzy_hours": null, "with_blitzy_hours": null, "saved_hours": null, "sized": "no; part of the Complaints row", "detail": "smaller"},
+      {"workstream": "Wave 1", "without_blitzy_hours": 850, "with_blitzy_hours": 50, "saved_hours": 800, "sized": "yes, 1 equivalent", "detail": "smaller"},
+      {"workstream": "Wave 2", "without_blitzy_hours": 1650, "with_blitzy_hours": 100, "saved_hours": 1550, "sized": "yes, 2 equivalents"},
+      {"workstream": "Wave 3", "without_blitzy_hours": 1650, "with_blitzy_hours": 100, "saved_hours": 1550, "sized": "yes, 2 equivalents"},
+      {"workstream": "Wave 4", "without_blitzy_hours": 1650, "with_blitzy_hours": 100, "saved_hours": 1550, "sized": "yes, 2 equivalents"},
+      {"workstream": "Rounding, wave rows to the P3 row", "without_blitzy_hours": 50, "with_blitzy_hours": 0, "saved_hours": 50, "sized": "reconciling line"},
+      {"workstream": "Interfaces", "without_blitzy_hours": null, "with_blitzy_hours": null, "saved_hours": null, "sized": "no; waits for callers per interface"},
+      {"workstream": "Recording and expert input", "without_blitzy_hours": null, "with_blitzy_hours": null, "saved_hours": null, "sized": "no; waits for customer access"},
+      {"workstream": "Technical governance", "without_blitzy_hours": null, "with_blitzy_hours": null, "saved_hours": null, "sized": "no; waits for a phase basis", "detail": "governance"},
+      {"workstream": "Automated parity review", "without_blitzy_hours": null, "with_blitzy_hours": null, "saved_hours": null, "sized": "no; waits for a phase basis"},
+      {"workstream": "Data tooling", "without_blitzy_hours": null, "with_blitzy_hours": null, "saved_hours": null, "sized": "no; waits for content volumes"},
+      {"workstream": "Total", "without_blitzy_hours": 6700, "with_blitzy_hours": 400, "saved_hours": 6300, "sized": "sized rows only"},
+      {"workstream": "Architecture review", "without_blitzy_hours": null, "with_blitzy_hours": null, "saved_hours": null, "sized": "no; waits for a phase basis", "detail": "governance", "detail_only": true},
+      {"workstream": "Security review", "without_blitzy_hours": null, "with_blitzy_hours": null, "saved_hours": null, "sized": "no; waits for a phase basis", "detail": "governance", "detail_only": true},
+      {"workstream": "Release review", "without_blitzy_hours": null, "with_blitzy_hours": null, "saved_hours": null, "sized": "no; waits for a phase basis", "detail": "governance", "detail_only": true}
+    ]
+  },
+  "transform": [
+    {"window": [{"op": "row_number", "as": "row_order"}]},
+    {"fold": ["without_blitzy_hours", "with_blitzy_hours"], "as": ["approach_key", "hours"]},
+    {"calculate": "datum.approach_key === 'without_blitzy_hours' ? 'Without Blitzy' : 'With Blitzy'", "as": "approach"},
+    {"calculate": "datum.hours === null ? 'to be verified' : datum.hours === 0 ? '0' : '~' + format(datum.hours, ',d')", "as": "hours_label"}
+  ],
+  "vconcat": [
+    {
+      "name": "main_workstreams",
+      "title": {
+        "text": "Workstreams",
+        "subtitle": [
+          "Without Blitzy (dashed) · With Blitzy (solid)",
+          "Totals and savings cover sized work only; fixed work is to be verified."
+        ],
+        "fontSize": 14
+      },
+      "transform": [{"filter": "datum.detail_only !== true"}],
+      "width": 456,
+      "height": 480,
+      "encoding": {
+        "y": {"field": "workstream", "type": "nominal", "sort": {"field": "row_order", "op": "min"}},
+        "x": {
+          "field": "hours", "type": "quantitative", "stack": null,
+          "scale": {"domain": [0, 7600], "nice": false},
+          "axis": {"title": "Sized person-hours", "values": [0, 2000, 4000, 6000], "format": ",d"}
+        }
+      },
+      "layer": [
+        {
+          "transform": [{"filter": "datum.hours > 0 && datum.approach === 'Without Blitzy'"}],
+          "mark": {"type": "bar", "orient": "horizontal", "fill": "white", "stroke": "#E69F00", "strokeDash": [4, 2], "strokeWidth": 1.7},
+          "encoding": {"yOffset": {"field": "approach", "type": "nominal", "sort": ["Without Blitzy", "With Blitzy"]}}
+        },
+        {
+          "transform": [{"filter": "datum.hours > 0 && datum.approach === 'With Blitzy'"}],
+          "mark": {"type": "bar", "orient": "horizontal", "color": "#0072B2"},
+          "encoding": {"yOffset": {"field": "approach", "type": "nominal", "sort": ["Without Blitzy", "With Blitzy"]}}
+        },
+        {
+          "transform": [{"filter": "datum.hours !== null"}],
+          "mark": {"type": "text", "dx": 7},
+          "encoding": {
+            "yOffset": {"field": "approach", "type": "nominal", "sort": ["Without Blitzy", "With Blitzy"]},
+            "text": {"field": "hours_label", "type": "nominal"}
+          }
+        },
+        {
+          "transform": [{"filter": "datum.hours === null && datum.approach === 'Without Blitzy'"}],
+          "mark": {"type": "text", "dx": 7},
+          "encoding": {"x": {"value": 0}, "text": {"field": "hours_label", "type": "nominal"}}
+        }
+      ]
+    },
+    {
+      "spacing": 18,
+      "hconcat": [
+        {
+          "name": "smaller_workstreams",
+          "title": "Detail: smaller workstreams",
+          "transform": [{"filter": "datum.detail === 'smaller'"}],
+          "width": 165,
+          "height": 160,
+          "encoding": {
+            "y": {"field": "workstream", "type": "nominal", "sort": {"field": "row_order", "op": "min"}},
+            "x": {
+              "field": "hours", "type": "quantitative", "stack": null,
+              "scale": {"domain": [0, 1200], "nice": false},
+              "axis": {"title": "Sized person-hours", "values": [0, 500, 1000], "format": ",d"}
+            }
+          },
+          "layer": [
+            {
+              "transform": [{"filter": "datum.hours > 0 && datum.approach === 'Without Blitzy'"}],
+              "mark": {"type": "bar", "orient": "horizontal", "fill": "white", "stroke": "#E69F00", "strokeDash": [4, 2], "strokeWidth": 1.7},
+              "encoding": {"yOffset": {"field": "approach", "type": "nominal", "sort": ["Without Blitzy", "With Blitzy"]}}
+            },
+            {
+              "transform": [{"filter": "datum.hours > 0 && datum.approach === 'With Blitzy'"}],
+              "mark": {"type": "bar", "orient": "horizontal", "color": "#0072B2"},
+              "encoding": {"yOffset": {"field": "approach", "type": "nominal", "sort": ["Without Blitzy", "With Blitzy"]}}
+            },
+            {
+              "transform": [{"filter": "datum.hours !== null"}],
+              "mark": {"type": "text", "dx": 7},
+              "encoding": {
+                "yOffset": {"field": "approach", "type": "nominal", "sort": ["Without Blitzy", "With Blitzy"]},
+                "text": {"field": "hours_label", "type": "nominal"}
+              }
+            },
+            {
+              "transform": [{"filter": "datum.hours === null && datum.approach === 'Without Blitzy'"}],
+              "mark": {"type": "text", "dx": 7},
+              "encoding": {"x": {"value": 0}, "text": {"field": "hours_label", "type": "nominal"}}
+            }
+          ]
+        },
+        {
+          "name": "technical_governance",
+          "title": "Detail: technical governance",
+          "transform": [{"filter": "datum.detail === 'governance' && datum.approach === 'Without Blitzy'"}],
+          "width": 116,
+          "height": 128,
+          "mark": {"type": "text", "dx": 7},
+          "encoding": {
+            "x": {"value": 0},
+            "y": {"field": "workstream", "type": "nominal", "sort": {"field": "row_order", "op": "min"}},
+            "text": {"field": "hours_label", "type": "nominal"}
+          }
+        }
+      ]
+    }
+  ],
+  "config": {
+    "font": "sans-serif",
+    "view": {"stroke": null},
+    "title": {"anchor": "start", "fontSize": 16, "subtitleFontSize": 13, "offset": 10},
+    "axisX": {"grid": true, "gridColor": "#BFBFBF", "gridOpacity": 0.45, "labelFontSize": 12, "titleFontSize": 13, "titlePadding": 6},
+    "axisY": {"title": null, "labelLimit": 240, "labelPadding": 9, "labelFontSize": 13, "ticks": false, "domain": false},
+    "scale": {"bandPaddingInner": 0.22},
+    "bar": {"size": 10},
+    "text": {"align": "left", "baseline": "middle", "fontSize": 13}
+  }
+}
