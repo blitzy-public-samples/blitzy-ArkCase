@@ -12,8 +12,8 @@
   "padding": 10,
   "data": {
     "values": [
-      {"view": "List", "matches": 7, "replaced": 1, "intended_difference": 1, "total": 9},
-      {"view": "Detail", "matches": 3, "replaced": 1, "intended_difference": 2, "total": 6}
+      {"view": "List", "matches": 10, "replaced": 2, "intended_difference": 4, "total": 16},
+      {"view": "Detail", "matches": 3, "replaced": 1, "intended_difference": 4, "total": 8}
     ]
   },
   "transform": [

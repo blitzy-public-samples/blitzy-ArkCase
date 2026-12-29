@@ -18,9 +18,9 @@ config:
 ---
 flowchart TB
     accTitle: Cutover and rollback gates for one case type
-    accDescr: Adoption requires the code gate, production approval and a test rehearsal that loads and reconciles the rollback delta in ArkCase. Both systems stay active. ServiceNow owns new records, ArkCase owns earlier records, and the bridge allows reads in both directions. M-06 verifies tooling on test data without moving live records or changing their ownership. After M-08, live counts and checksums must reconcile, the rollback delta must be verified again, and the customer must accept the transfer. Only then does ownership switch and ArkCase retire for this type. An unmet condition stops the relevant step.
+    accDescr: AC-17 applies to each confirmed case type. Adoption requires a passed code gate, passed accessibility and role checks, production approval and customer sign-off. A test rehearsal must load the recoverable delta back into ArkCase and reconcile it. An unmet condition blocks adoption, and ArkCase still owns all records. After adoption, ServiceNow owns new records and ArkCase owns earlier records. Both systems stay active, and the bridge allows reads in both directions. The recoverable delta holds every ServiceNow change since adoption. The capture and load method is not stated in the plan. Rollback requires loading and reconciling the delta in ArkCase, then completing the handoff. On successful rollback, ArkCase owns all records and ServiceNow stops writes for the case type. If any rollback condition fails, the ownership split stays unchanged: ArkCase owns earlier records and ServiceNow owns new records. A retry requires fresh proof that the delta loads back into ArkCase and reconciles. M-06 verifies tooling on test data without moving live records or changing their ownership. Live transfer starts after M-08. Live record, field and attachment counts and checksums must reconcile. The recoverable delta must still load back into ArkCase and reconcile. The customer must accept the transfer before ServiceNow takes ownership of earlier records. An unmet live acceptance condition leaves both systems active and ownership unchanged. ArkCase retires for the case type only after its live transfer is accepted and every module it runs is on ServiceNow.
 
-    adoption{{"Adoption gate<br/>Code gate and production approval<br/>Test: load delta back to ArkCase<br/>and reconcile"}}
+    adoption{{"Adoption gate<br/>For the confirmed case type:<br/>Code gate passed<br/>Accessibility and role checks passed<br/>Production approval and<br/>customer sign-off recorded<br/>Test rehearsal: delta loads back<br/>into ArkCase and reconciles"}}
     holdAdoption["Hold adoption<br/>ArkCase still owns all records"]
     coexistence["Coexistence<br/>Both systems active<br/>Two-way read bridge<br/>Keep all ServiceNow changes<br/>as a recoverable delta<br/>Capture and load method:<br/>not stated in the plan"]
     earlier["Earlier records<br/>ArkCase owns"]
@@ -30,11 +30,11 @@ flowchart TB
     accept{{"Live acceptance gate<br/>Reconcile record, field and<br/>attachment counts and checksums<br/>Recheck that the live delta<br/>loads back to ArkCase and reconciles<br/>Then obtain customer acceptance"}}
     holdTransfer["Hold transfer<br/>Both systems stay active<br/>Live ownership unchanged"]
     retired(["ServiceNow owns all records<br/>Then ArkCase retires for this type"])
-    recovery{{"Rollback check<br/>Delta loads back to ArkCase<br/>and reconciles?"}}
-    rollback(["Roll back to ArkCase"])
-    holdRollback["Stop: rollback unavailable"]
+    recovery{{"Rollback check<br/>Delta loaded back into<br/>ArkCase and reconciled,<br/>then handoff completed?"}}
+    rollback(["Roll back to ArkCase<br/>ArkCase owns all records<br/>ServiceNow stops writes<br/>for this case type"])
+    holdRollback["Stop: rollback unavailable<br/>Ownership unchanged<br/>ArkCase owns earlier records<br/>ServiceNow owns new records"]
 
-    adoption -->|All conditions met| coexistence
+    adoption -->|AC-17 met| coexistence
     adoption -.->|Any condition unmet| holdAdoption
     coexistence --> earlier
     coexistence --> newRecords

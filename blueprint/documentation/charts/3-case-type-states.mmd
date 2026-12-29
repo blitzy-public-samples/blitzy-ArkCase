@@ -18,7 +18,7 @@ config:
 ---
 flowchart TB
     accTitle: Case-type states with rollback
-    accDescr: Adoption requires a passed code gate, production approval and a test rehearsal in which the rollback delta loads and reconciles. Any unmet prerequisite keeps the case type on ArkCase. M-06 proves data tooling on test data and changes no live ownership. No case type starts live transfer before whole-system cutover readiness (M-08). Failure to reconcile, verify rollback or gain customer acceptance leaves the case type in coexistence. Rollback to ArkCase requires a recoverable delta that loads and reconciles. ArkCase stops serving this case type after the customer accepts its live transfer.
+    accDescr: Adoption requires the case type's complete AC-17 record, including a test rehearsal that loads the rollback delta into ArkCase and reconciles it. If AC-17 is incomplete, the case type stays on ArkCase. M-06 proves data tooling on test data and changes no live ownership. No case type starts live transfer before whole-system cutover readiness (M-08). Failure to reconcile, verify rollback or gain customer acceptance leaves the case type in coexistence. Rollback to ArkCase requires a recoverable delta that loads and reconciles. If delta proof, load or reconciliation fails in coexistence, the outcome is Stop: rollback unavailable. Ownership stays unchanged. ArkCase stops serving this case type after the customer accepts its live transfer.
 
     legacy["ArkCase service"]
     rehearsal["Rollback rehearsal on test"]
@@ -26,6 +26,7 @@ flowchart TB
     holdAdoption["Hold adoption<br/>Stay on ArkCase"]
     tooling["M-06: Data tooling on test<br/>Live ownership unchanged"]
     rollback["Rollback to<br/>ArkCase service"]
+    holdRollback["Stop: rollback unavailable"]
     readiness[/"Whole-system cutover<br/>readiness (M-08) required"\]
     transfer["Live transfer and checks<br/>Reconcile live data and content<br/>Verify rollback delta<br/>Obtain customer acceptance"]
     accepted["Live transfer accepted"]
@@ -33,9 +34,10 @@ flowchart TB
     retired(["ArkCase retired for the case type"])
 
     legacy --> rehearsal
-    rehearsal -->|Code gate passed,<br/>production approved and<br/>rehearsal delta loads<br/>and reconciles| coexist
-    rehearsal -.->|Any prerequisite unmet| holdAdoption
+    rehearsal -->|Case type's full AC-17<br/>record complete| coexist
+    rehearsal -.->|AC-17 incomplete| holdAdoption
     coexist -.->|Only if delta loads<br/>and reconciles| rollback
+    coexist -.->|Delta proof, load or<br/>reconciliation fails:<br/>ownership unchanged| holdRollback
     coexist --> readiness
     tooling -.->|Prerequisite only| readiness
     readiness -->|Gate met| transfer
@@ -52,5 +54,5 @@ flowchart TB
     class legacy,holdAdoption,rollback legacy
     class rehearsal,transfer gate
     class readiness shared
-    class coexist,tooling,holdTransfer interim
+    class coexist,tooling,holdTransfer,holdRollback interim
     class accepted,retired target

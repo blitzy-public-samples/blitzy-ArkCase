@@ -296,7 +296,7 @@ The measured role and permission group inventory assigns each entry to its sourc
 | U.S. Government FOIA extension | 4 |
 | not stated in the plan | 1 |
 
-The [role and group breakdown](data/2-roles-by-domain.csv) summarizes the [eight inventory entries](../analysis/roles.csv). Freedom of Information Act (FOIA) and privacy workbook variants share group identities. Button visibility and authentication authorities do not establish application privileges.
+The [role and group breakdown](data/2-roles-by-domain.csv) uses the [module-to-domain inventory](../analysis/size-by-module.csv) to summarize the [eight inventory entries](../analysis/roles.csv) by domain. Freedom of Information Act (FOIA) and privacy workbook variants share group identities. Button visibility and authentication authorities do not establish application privileges.
 
 | Inventory ID | Identity | Source purpose |
 | --- | --- | --- |

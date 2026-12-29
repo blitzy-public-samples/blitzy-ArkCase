@@ -18,7 +18,7 @@ config:
 ---
 flowchart TB
     accTitle: Planned write and workflow parity method
-    accDescr: The REST replay harness uses the same recorded request definition for an ArkCase run and a ServiceNow test run seeded from comparable fixtures. Each run captures case, task, audit log and content state before and after the request. The harness compares both responses and snapshots field by field, accounting for configured audit capture and masking. It reports differences. Separate server and user interface ATF tests run only on the test instance, never on production. Role-based access and accessibility checks apply where relevant. The planned checks supply evidence for gate review.
+    accDescr: The REST replay harness uses the same recorded request definition for an ArkCase run and a ServiceNow test run seeded from comparable fixtures. Each run takes a before-state snapshot of case, task, audit log and content, then captures and checks its response at replay. Both runs use a shared post-state checkpoint defined by an observable condition for each recorded transition. Each run takes an after-state snapshot of those same categories only after it meets that condition. The harness compares the responses and the before- and after-state snapshots field by field as separate checks. It accounts for configured audit capture and masking. It reports incomplete effects or timeouts separately from field differences. Separate server and user interface ATF tests run only on the test instance, never on production. Role-based access and accessibility checks apply where relevant. The planned checks supply evidence for gate review.
 
     subgraph paired["Paired REST replay"]
         request["Recorded request definition<br/>Write or workflow transition"]
@@ -26,17 +26,20 @@ flowchart TB
         harness["REST replay harness<br/>Use the same recorded request"]
         arkBefore["ArkCase before replay<br/>Capture state"]
         snBefore["ServiceNow before replay<br/>Capture state on test"]
-        arkReplay["ArkCase request replay"]
-        snReplay["ServiceNow request replay"]
-        arkAfter["ArkCase after replay<br/>Capture response<br/>and state"]
-        snAfter["ServiceNow after replay<br/>Capture response<br/>and state"]
-        compare["Field-by-field comparison<br/>Both responses and before/after state:<br/>case, task, audit log and content.<br/>Audit capture and masking<br/>follow configuration."]
-        report["Field-level difference report"]
+        arkReplay["ArkCase request replay<br/>Capture and check response"]
+        snReplay["ServiceNow request replay<br/>Capture and check response"]
+        checkpoint["Post-state checkpoint<br/>Observable condition<br/>per recorded transition<br/>Verify in each run"]
+        arkAfter["ArkCase after replay<br/>Capture state<br/>after checkpoint"]
+        snAfter["ServiceNow after replay<br/>Capture state on test<br/>after checkpoint"]
+        compare["Field-by-field comparison<br/>Compare responses separately<br/>from before and after state:<br/>case, task, audit log and content.<br/>Audit capture and masking<br/>follow configuration."]
+        report["Field-level difference report<br/>Distinguish incomplete effects<br/>or timeouts from field differences"]
 
         request --> harness
         fixture --> harness
-        harness --> arkBefore --> arkReplay --> arkAfter --> compare
-        harness --> snBefore --> snReplay --> snAfter --> compare
+        harness --> arkBefore --> arkReplay --> checkpoint
+        harness --> snBefore --> snReplay --> checkpoint
+        checkpoint --> arkAfter --> compare
+        checkpoint --> snAfter --> compare
         compare --> report
     end
 
@@ -57,6 +60,6 @@ flowchart TB
     class arkBefore,arkReplay,arkAfter current
     class snBefore,snReplay,snAfter,atf,access target
     class request,fixture,harness,report evidence
-    class compare,gate review
+    class checkpoint,compare,gate review
     style paired fill:#FFFFFF,stroke:#333333,color:#111111
     style checks fill:#FFFFFF,stroke:#333333,color:#111111

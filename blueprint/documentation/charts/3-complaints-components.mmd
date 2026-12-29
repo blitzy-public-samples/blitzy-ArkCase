@@ -13,17 +13,20 @@ config:
     clusterBkg: 'transparent'
     clusterBorder: '#333333'
   flowchart:
-    htmlLabels: false
+    htmlLabels: true
     nodeSpacing: 18
     rankSpacing: 18
     padding: 5
+    subGraphTitleMargin:
+      top: 4
+      bottom: 24
     curve: linear
 ---
 flowchart TB
     accTitle: Proposed Complaints components and the PS-01 read path
-    accDescr: PS-01 proposes the BL-001 list and BL-002 detail with minimum read controls. WP-01 and WP-02 use recorded related data on development and test. Dashed arrows show later behavior. The external adapter uses its own integration account and OAuth to submit batches to ComplaintApi. ComplaintChannels handles scoped mail and intake processing. Its calendar requests reach the private calendar server via MID Server. During coexistence and only with callable interfaces, ArkCaseBridge sends typed calls to ArkCase and exchanges change events both ways via MID Server.
+    accDescr: PS-01 proposes the BL-001 list and BL-002 detail with minimum read controls. WP-01 and WP-02 use recorded related data on development and test. Dashed arrows show later behavior. The capture system stays external. ComplaintChannels' external adapter admits only verified callers authorized to submit batches. As the channel's API-facing interface, it uses OAuth only for BL-043 batch intake in ComplaintApi. ComplaintChannels handles mail and sends calendar requests to the private calendar server via MID Server. ArkCaseBridge uses MID Server for callable ArkCase interfaces. Two-way change events require a delivery agreement before adoption.
 
-    adapter["External capture adapter<br/>Own integration account"]
+    adapter["External capture adapter<br/>ComplaintChannels API interface"]
     subgraph scope["Scoped application: x_arkcase"]
         workspace["ComplaintWorkspace<br/>PS-01: list and detail pages"]
         api["ComplaintApi<br/>PS-01: list and detail resources"]
@@ -38,7 +41,7 @@ flowchart TB
     end
 
     platform["Platform case<br/>and task tables"]
-    subgraph network["Customer network"]
+    subgraph network["<span style='display:inline-block;padding-left:260px'>Customer network</span>"]
         mid["MID Server"]
         legacy["ArkCase"]
         calendar["Private calendar server"]
@@ -57,13 +60,14 @@ flowchart TB
     flows -.->|Service methods| service
     rules -..->|Calendar subflow| channels
     rules -.->|Change events| bridge
+    channels -.->|Intake interface| adapter
     channels -.->|Service methods| service
     flows -.->|Typed subflows| bridge
     service -.->|Related records| bridge
     bridge -.->|Typed calls| mid
-    bridge <-.->|Change events| mid
+    bridge <-.->|Gated change events| mid
     mid -.->|Typed calls| legacy
-    mid <-.->|Change events| legacy
+    mid <-.->|Gated change events| legacy
     channels -.->|Calendar requests| mid
     mid -.->|Calendar requests| calendar
 

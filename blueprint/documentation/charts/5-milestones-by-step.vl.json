@@ -4,12 +4,12 @@
     "text": "Program milestones by sequence step",
     "subtitle": [
       "Solid blue: phase span · Dashed yellow: conditional phase span · Amber diamond: program milestone",
-      "Each step is about 3 weeks of changed-code work. The four-step horizon is nominal.",
+      "Each step is about 3 weeks of changed-code work; nominal grid scale: steps 1 to 4 ≈ 2.8 months.",
       "M-01 (prerequisite before step 1; no computed step)",
       "M-05 to M-08 show gate order, not computed finishes. The grid does not date live retirement."
     ]
   },
-  "description": "Phase spans and milestone gates on the nominal changed-code sequence. The platform approach and catalog are prerequisites before the grid. Step 4 gives no computed finish for whole-system parity or cutover readiness.",
+  "description": "Phase spans and milestone gates on the changed-code sequence. Each step is about 3 weeks of changed-code work; nominal grid scale: steps 1 to 4 ≈ 2.8 months. The platform approach and catalog are prerequisites before the grid. Step 4 gives no computed finish for whole-system parity or cutover readiness. The grid does not date live retirement.",
   "background": "white",
   "width": 412,
   "height": {"step": 32},

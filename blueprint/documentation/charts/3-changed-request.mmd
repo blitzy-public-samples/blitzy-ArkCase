@@ -19,18 +19,18 @@ config:
 ---
 flowchart TB
     accTitle: Complaint detail request and its planned proof check
-    accDescr: The detail page calls the registered ArkCase IF-150 handler, FindComplaintByIdAPIController, which reads through ComplaintDao. The baseline capture feeds ParityHarness before the planned replay through ComplaintApi, ComplaintAccess and ComplaintService. Replay reuses the complaint ID at the proposed ServiceNow detail endpoint. The endpoint path is an intended difference. Both captures feed a field-by-field comparison of recorded and replayed request inputs, HTTP status, record count, IDs, every returned field and resulting case state. Both reads must leave case state unchanged. ArkCase 500 and planned ServiceNow 404 for a missing complaint are a separate intended difference, not a replay result.
+    accDescr: The detail page calls the registered ArkCase IF-150 handler, FindComplaintByIdAPIController, which reads through ComplaintDao. The baseline capture feeds ParityHarness, which maps the recorded ArkCase complaint ID to its ServiceNow ID before replay through ComplaintApi, ComplaintAccess and ComplaintService. The endpoint path is an intended difference. The planned comparison normalizes IDs from both captures through the same map. It compares request inputs, HTTP status, record count, every returned field and resulting case state field by field. Both reads must leave case state unchanged. ArkCase 500 and planned ServiceNow 404 for a missing complaint are a separate intended difference, not a replay result.
 
     caller["Complaint detail page (BL-002, T1)"]
     current["FindComplaintByIdAPIController<br/>ArkCase: registered IF-150 GET"]
     database["ComplaintDao"]
     record["ArkCase baseline capture<br/>Request, response and before/after case state"]
-    harness["ParityHarness<br/>Replays the recorded request<br/>Reuses the complaint ID"]
+    harness["ParityHarness<br/>Maps the recorded ArkCase complaint ID<br/>to its ServiceNow ID before replay"]
     target["ComplaintApi<br/>Proposed ServiceNow detail GET<br/>Intended difference: endpoint path"]
     access["ComplaintAccess<br/>Read role and record read rule"]
     service["ComplaintService<br/>Reads the complaint table and recorded fixture"]
     replay["ServiceNow replay capture<br/>Request, response and before/after case state"]
-    compare["Planned PS-01 comparison<br/>Compare recorded and replayed request inputs.<br/>Compare HTTP status, record count, IDs and every returned field.<br/>Compare resulting case state; both reads must leave it unchanged."]
+    compare["Planned PS-01 comparison<br/>Compare IDs after normalizing them through the same map.<br/>Compare request inputs, HTTP status, record count and every returned field.<br/>Compare resulting case state; both reads must leave it unchanged."]
     difference["Intended difference for a missing complaint<br/>ArkCase: 500; planned ServiceNow: 404<br/>Not a replay result"]
 
     caller --> current --> database --> record --> harness

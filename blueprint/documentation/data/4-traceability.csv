@@ -2,7 +2,7 @@ future_rule_id,requirement_id,servicenow_artifact,backlog_item,test,acceptance_i
 FBR-01,FR-001,ComplaintRules initial status default,BL-030,ATF insert status default for null and blank input,AC-08
 FBR-02,FR-002,ComplaintRules empty title default,BL-030,ATF default empty titles and keep whitespace titles,AC-08
 FBR-03,FR-003,ComplaintRules complaint number assignment,BL-030,ATF number a complaint from save date and ID only when unnumbered,AC-08
-FBR-04,FR-004,ComplaintRules attachment location setup,BL-031,ATF initialize missing native attachment location without creating a repository folder,AC-08
+FBR-04,FR-004,ComplaintRules attachment location setup,BL-031,"ATF native attachment location initializes only when missing and preserves an existing location without a separate container, root folder or legacy path",AC-08
 FBR-05,FR-005,ComplaintRules complaint creator assignment,BL-030,ATF record the signed-in creator on insert,AC-08
 FBR-06,FR-006,ComplaintRules default assignee assignment,BL-030,ATF default assignee only for unassigned DRAFT complaints on save,AC-08
 FBR-07,FR-007,ComplaintAccess complaint record read,BL-032,ATF complaint read grants and No Access denial,AC-09
@@ -10,26 +10,26 @@ FBR-08,FR-008,ComplaintAccess action role check,BL-032,ATF scoped action roles i
 FBR-09,FR-009,ComplaintAccess restricted complaint read,BL-032,ATF restricted record disables default access and retains participant rules,AC-09
 FBR-10,FR-010,ComplaintApi GET /complaints list query,BL-001,PC-005,AC-04
 FBR-11,FR-011,ComplaintFlows complaint PDF generation,BL-033,ATF complaint PDF generation order and rollback for eligible saves,AC-08
-FBR-12,FR-012,ComplaintChannels apply_calendar_folder (create or update),BL-044,ATF configured calendar folder creation and participant update with failure and rollback paths,AC-08
-FBR-13,FR-013,ComplaintChannels apply_calendar_folder (remove),BL-044,ATF closed-status calendar folder removal and creator clearing,AC-08
+FBR-12,FR-012,ComplaintChannels apply_calendar_folder (create or update); ComplaintChannels save rollback cleanup,BL-044,"ATF calendar folder create and participant update: check folder and participants, no changes without a user, no disabled creation or update without a folder, and logged handled errors without save failure.",AC-08
+FBR-13,FR-013,ComplaintChannels apply_calendar_folder (remove),BL-044,ATF closed-status calendar folder removal moves the identified folder to Deleted Items and clears its creator reference with either a closed or unreadable purge setting.,AC-08
 FBR-14,FR-014,ComplaintService complaint change event publication,BL-034,ATF history-backed field and participant change events,AC-08
 FBR-15,FR-015,ComplaintService assignment change recording,BL-035,ATF first and changed assignee records and events,AC-08
 FBR-16,FR-016,ComplaintRules review request validation,BL-036,ATF review request saved-ID validation and acceptance or refusal events,AC-08
 FBR-17,FR-017,ComplaintFlows start_complaint_review,BL-036,ATF dispatch one parallel task per approver and complete review without closure,AC-08
-FBR-18,FR-018,ComplaintFlows complaint review task service level definition,BL-036,ATF review task due date and priority,AC-08
+FBR-18,FR-018,ComplaintFlows complaint review task service level definition,BL-036,ATF each parallel complaint review task is due three days after its own creation,AC-08
 FBR-19,FR-019,ComplaintRules close request validation,BL-038,ATF close validation by mode for invalid bodies and repeated or unresolved complaints,AC-08
 FBR-20,FR-020,ComplaintRules close status-flow check,BL-038,ATF pre-save close status follows the flag on non-edit mismatch,AC-08
-FBR-21,FR-021,ComplaintFlows review_close_request (dispatch),BL-039,ATF close-review dispatch by mode and status with enablement and buckslip branches,AC-08
+FBR-21,FR-021,ComplaintFlows review_close_request (dispatch),BL-039,"ATF native close routing: vary the workbook selection and verify the same flow and context for eligible IN APPROVAL requests. Exercise the Frevvo replacement with another status and verify no review. Check edit and disabled no-review branches, buckslip deferral and CLOSED direct disposition even with review disabled.",AC-08
 FBR-22,FR-022,ComplaintFlows review_close_request (process end),BL-039,ATF close-review end filters and approval context before closure writes,AC-08
 FBR-23,FR-023,ComplaintFlows apply_complaint_disposition (case actions),BL-040,ATF close-only and case dispositions with state and related-data checks,AC-08
-FBR-23,FR-058,ComplaintRules terminal closure event publication,BL-035,ATF terminal closure events follow a successful save and flush in order,AC-08
+FBR-23,FR-058,ComplaintFlows apply_complaint_disposition (case actions); ComplaintRules terminal closure event publication,BL-035,ATF terminal closure events follow a successful save and flush in order,AC-08
 FBR-24,FR-024,ComplaintChannels existing complaint inbound email action,BL-041,ATF existing complaint mail admission and filing with optional attachments and PDF,AC-08
-FBR-25,FR-025,ComplaintChannels new complaint inbound email action,BL-042,ATF new complaint mail creation and multipart filing with receipt checks,AC-08
-FBR-26,FR-026,ComplaintChannels scanned batch intake,BL-043,ATF capture batch eligibility and field mapping with parent and attachment filing,AC-08
-FBR-27,FR-027,ComplaintFlows complaint invoice handling,BL-045,ATF invoice PDF generation and notification use the highest-ID invoice without fallback,AC-08
+FBR-25,FR-025,ComplaintChannels new complaint inbound email action,BL-042,"ATF new complaint mail admission and mapping: check route, receiver, filter and missing or unmatched number; compare title, initiator and configured type with inputs. Matching numbers create nothing.",AC-08
+FBR-26,FR-026,ComplaintChannels scanned batch intake; ComplaintApi POST /intake-batches,BL-043,"ATF capture adapter handoff: verify supported additions and case-insensitive class admission, the scoped POST /intake-batches call with integration account authentication and HTTP 200 with created complaints on full success. Check one complaint per eligible document and compare mapped category, description, originator and employer.",AC-08
+FBR-27,FR-027,ComplaintFlows complaint invoice handling,BL-045,ATF invoice-created event renders and stores a PDF for the saved complaint invoice without a mail request,AC-08
 FBR-28,FR-028,ArkCaseRuntime audit capture,BL-034,ATF audit event masking and enabled destination order with failure short-circuiting,AC-08
 FBR-28,NFR-04,ArkCaseRuntime audit capture,BL-034,ATF audit acceptance uses agreed capture and masking settings per destination,AC-32
-FBR-29,FR-029,ComplaintRules write outcome event publication,BL-035,ATF write outcome publication by operation after persistence or handled failure,AC-08
+FBR-29,FR-029,ComplaintRules write outcome event publication,BL-035,"ATF complaint save publication follows persistence and the applicable form step. A save or form-step failure yields a failed event and an error, never a success event.",AC-08
 FBR-30,FR-030,ComplaintRules default wildcard participant assignment,BL-030,ATF add one wildcard participant only when absent on save,AC-08
 FBR-31,FR-031,ComplaintRules default owning group assignment,BL-030,ATF default owning group only for DRAFT complaints without a group,AC-08
 FBR-32,FR-032,ComplaintRules creator reader assignment,BL-030,ATF add the creator reader without duplicating the identity and type,AC-08
@@ -37,11 +37,11 @@ FBR-33,FR-033,ComplaintAccess working participant write grant,BL-032,ATF working
 FBR-34,FR-034,ComplaintAccess upload or replace check,BL-032,ATF complaint upload and replacement grants by participant and status,AC-09
 FBR-35,FR-035,ComplaintAccess wildcard collaboration grant,BL-032,ATF wildcard collaboration grants retain request and record read checks,AC-09
 FBR-36,FR-036,ComplaintRules saved close request status application,BL-065,ATF apply the persisted close status after any required PDF in each mode,AC-08
-FBR-36,FR-059,ComplaintRules close request event publication,BL-035,ATF close update and mode-bearing events follow status save including edit,AC-08
+FBR-36,FR-059,ComplaintRules saved close request status application; ComplaintRules close request event publication,BL-035,ATF close update and mode-bearing events follow status save including edit,AC-08
 FBR-37,FR-037,ComplaintFlows apply_complaint_disposition (direct close),BL-040,ATF already closed request takes direct disposition without starting review,AC-08
 FBR-38,FR-038,ComplaintFlows unmatched form workflow check,BL-048,ATF unmatched form submission starts no workflow,AC-08
 FBR-39,FR-039,ComplaintFlows complaint intake workflow check,BL-048,ATF new complaint form saves without workflow dispatch,AC-08
-FBR-40,FR-040,ComplaintFlows closed complaint record declaration,BL-047,ATF successful closure declares only eligible records through the enabled bridge,AC-08
+FBR-40,FR-040,ComplaintFlows closed complaint record declaration,BL-047,"ATF coexistence only: successful closure declares eligible files through the enabled records bridge. Failed closure, unresolved complaint or disabled settings cause no declaration. File links and existing RECORD files remain unchanged.",AC-08
 FBR-41,FR-041,ComplaintRules close PDF post-save step,BL-059,ATF close PDF runs after request save and stops later steps on generation failure,AC-08
 FBR-42,FR-042,ComplaintFlows complaint records folder setup,BL-047,ATF enabled creation sets up a records location without declaring files,AC-08
 FBR-43,FR-043,ComplaintFlows status notification,BL-058,ATF status-change notification recipients and missing template handling,AC-08
@@ -50,30 +50,30 @@ FBR-45,FR-045,ComplaintFlows participant addition notification,BL-058,ATF partic
 FBR-46,FR-046,ComplaintFlows participant removal notification,BL-058,ATF participant-removal notification only for an existing complaint,AC-08
 FBR-47,FR-047,ComplaintRules supplied tag persistence,BL-026,ATF persist and link the supplied complaint tag,AC-08
 FBR-48,FR-048,ComplaintWorkspace saved complaint form record,BL-048,ATF native form stores submitted data on the complaint without a form XML copy,AC-08
-FBR-49,FR-049,ComplaintApi GET /complaints table-backed freshness,BL-057,ATF saved complaint and access changes appear in platform search and table reads,AC-08
-FBR-50,FR-050,ComplaintService complaint lookup,BL-002,PC-009,AC-04
-FBR-50,FR-050,ComplaintService complaint lookup,BL-002,PC-010,AC-04
-FBR-50,FR-050,ComplaintService complaint lookup,BL-002,PC-011,AC-04
-FBR-50,FR-050,ComplaintService complaint lookup,BL-002,PC-012,AC-04
-FBR-50,FR-050,ComplaintService complaint lookup,BL-002,PC-013,AC-04
-FBR-50,FR-050,ComplaintService complaint lookup,BL-002,PC-014,AC-04
-FBR-50,FR-060,ComplaintApi GET /complaints/by-number/{number},BL-003,ATF lookup by number for allowed denied and missing records without a viewed event,AC-06
-FBR-50,FR-061,ArkCaseRuntime complaint view audit,BL-034,ATF ID view audit publication on success and persistence or transaction failure,AC-08
+FBR-49,FR-049,ComplaintApi GET /complaints table-backed freshness; platform search projection,BL-057,ATF platform search reflects changed complaint fields and visibility after a save. Check both newly readable and no-longer-readable results independently of the direct table read.,AC-08
+FBR-50,FR-050,ComplaintService complaint lookup; ComplaintApi GET /complaints/{complaint_id}; ComplaintAccess read checks,BL-002,PC-009,AC-04
+FBR-50,FR-050,ComplaintService complaint lookup; ComplaintApi GET /complaints/{complaint_id}; ComplaintAccess read checks,BL-002,PC-010,AC-04
+FBR-50,FR-050,ComplaintService complaint lookup; ComplaintApi GET /complaints/{complaint_id}; ComplaintAccess read checks,BL-002,PC-011,AC-04
+FBR-50,FR-050,ComplaintService complaint lookup; ComplaintApi GET /complaints/{complaint_id}; ComplaintAccess read checks,BL-002,PC-012,AC-04
+FBR-50,FR-050,ComplaintService complaint lookup; ComplaintApi GET /complaints/{complaint_id}; ComplaintAccess read checks,BL-002,PC-013,AC-04
+FBR-50,FR-050,ComplaintService complaint lookup; ComplaintApi GET /complaints/{complaint_id}; ComplaintAccess read checks,BL-002,PC-014,AC-04
+FBR-50,FR-060,ComplaintService complaint lookup; ComplaintApi GET /complaints/by-number/{number}; ComplaintAccess read checks,BL-003,ATF lookup by number for allowed denied and missing records without a viewed event,AC-06
+FBR-50,FR-061,ComplaintService complaint lookup; ArkCaseRuntime complaint view audit,BL-034,ATF ID view audit publication on success and persistence or transaction failure,AC-08
 FBR-51,FR-051,ComplaintWorkspace native complaint form data loading,BL-005,ATF intake and close form defaults with priority and type choices,AC-06
-FBR-51,FR-062,ComplaintWorkspace close form case lookup,BL-007,ATF close form case lookup displays matched details and clears missing ones,AC-06
-FBR-51,FR-063,ComplaintWorkspace initiator lookup,BL-008,ATF initiator search and selection with empty and missing results,AC-06
-FBR-51,FR-064,ComplaintWorkspace participant and group choices,BL-009,ATF create form participant types and eligible owning groups,AC-06
+FBR-51,FR-062,ComplaintWorkspace native complaint form data loading; ComplaintWorkspace close form case lookup,BL-007,ATF close form case lookup displays matched details and clears missing ones,AC-06
+FBR-51,FR-063,ComplaintWorkspace native complaint form data loading; ComplaintWorkspace initiator lookup,BL-008,ATF initiator search and selection with empty and missing results,AC-06
+FBR-51,FR-064,ComplaintWorkspace native complaint form data loading; ComplaintWorkspace participant and group choices,BL-009,ATF create form participant types and eligible owning groups,AC-06
 FBR-52,FR-052,ComplaintRules native close form submission,BL-048,ATF native close submission preserves mode and disposition and uses native validation,AC-08
-FBR-52,FR-065,ComplaintService close-request persistence,BL-060,ATF persist new or edited close request with participants and disposition before PDF,AC-08
-FBR-52,FR-066,Platform attachments for close requests,BL-025,ATF persist native close attachments without a form XML copy,AC-08
-FBR-52,FR-067,ArkCaseRuntime close request action audit,BL-034,ATF close action audit follows submission mode even when edit saves a new request,AC-08
+FBR-52,FR-065,ComplaintRules native close form submission; ComplaintService close-request persistence,BL-060,ATF persist new or edited close request with participants and disposition before PDF,AC-08
+FBR-52,FR-066,ComplaintRules native close form submission; Platform attachments for close requests,BL-025,ATF persist native close attachments without a form XML copy,AC-08
+FBR-52,FR-067,ComplaintRules native close form submission; ArkCaseRuntime close request action audit,BL-034,ATF close action audit follows submission mode even when edit saves a new request,AC-08
 FBR-53,FR-053,ComplaintRules external referral association,BL-023,ATF external referral links person and organization only when both IDs are supplied,AC-08
 FBR-54,FR-054,ComplaintChannels staff compose mail action,BL-046,ATF cancel staff mail or queue confirmed plain or templated composition with context,AC-08
 FBR-55,FR-055,ComplaintFlows buckslip routing,BL-037,ATF approval routing start withdrawal and reorder with eligibility checks,AC-08
-FBR-55,FR-083,ComplaintWorkspace approval task views,BL-017,ATF approval task and eligibility views preserve routing state,AC-06
+FBR-55,FR-083,ComplaintFlows buckslip routing; ComplaintWorkspace approval task views,BL-017,ATF approval task and eligibility views preserve routing state,AC-06
 FBR-56,FR-056,ComplaintRules native intake submission,BL-018,ATF ID-free intake creates and returns the saved native complaint record,AC-08
-FBR-56,FR-068,ComplaintWorkspace record lock and ComplaintService update,BL-019,ATF update requires an existing ID and observes the workspace lock lifecycle,AC-08
-FBR-56,FR-069,ArkCaseRuntime complaint intake action audit,BL-034,ATF last-create action audit requires a saved complaint ID,AC-08
+FBR-56,FR-068,ComplaintRules native intake submission; ComplaintService complaint update,BL-019,ATF complaint update captures prior state and returns the persisted changes for an existing ID. An unknown ID writes nothing.,AC-08
+FBR-56,FR-069,ComplaintRules native intake submission; ArkCaseRuntime complaint intake action audit,BL-034,ATF last-create action audit requires a saved complaint ID,AC-08
 FBR-57,FR-057,ComplaintRules save-time record linkage,BL-030,ATF save links the supplied originator and child records without a container pointer,AC-08
 not applicable,FR-070,ComplaintApi GET /complaints and ComplaintWorkspace list page,BL-001,PC-001,AC-04
 not applicable,FR-070,ComplaintApi GET /complaints and ComplaintWorkspace list page,BL-001,PC-002,AC-04
@@ -88,7 +88,7 @@ not applicable,FR-072,ComplaintWorkspace list controls,BL-006,ATF workspace filt
 not applicable,FR-073,ComplaintWorkspace reference and assignee search,BL-007,ATF reference and assignee picker reads without persisting selection,AC-06
 not applicable,FR-074,ComplaintWorkspace party and address views,BL-008,ATF party and address views return only readable records and fields,AC-06
 not applicable,FR-075,ComplaintWorkspace participants and directory views,BL-009,ATF participant group and profile reads do not grant access,AC-06
-not applicable,FR-076,ComplaintWorkspace documents and platform attachments,BL-010,ATF document inventory and settings reads with authorized stream and ZIP retrieval,AC-06
+not applicable,FR-076,ComplaintWorkspace documents and platform attachments,BL-010,"ATF document inventory lists, counts and searches readable files and folders with duplicate matches and participant information. Inaccessible items are excluded and document state is unchanged.",AC-06
 not applicable,FR-077,ComplaintWorkspace platform notes and tags,BL-011,ATF note paging and tag suggestions without writes,AC-06
 not applicable,FR-078,ComplaintWorkspace platform tasks and history,BL-012,ATF complaint child task and history reads without task changes,AC-06
 not applicable,FR-079,ComplaintWorkspace reference related list,BL-013,ATF linked reference list leaves associations unchanged,AC-06
@@ -98,17 +98,17 @@ not applicable,FR-082,ComplaintWorkspace dashboards and reports,BL-016,ATF compl
 not applicable,FR-084,ComplaintService claim and unclaim actions,BL-020,ATF claim assigns the current user and unclaim clears assignment,AC-08
 not applicable,FR-085,ComplaintService restriction action,BL-021,ATF permitted restriction action persists the flag separately from access enforcement,AC-08
 not applicable,FR-086,Platform complaint follow and unfollow actions,BL-022,ATF follow and unfollow records with unsubscribe cleanup only after deletion,AC-08
-not applicable,FR-087,ComplaintService party relationships and attachments,BL-023,ATF person picture record and attachment access with default picture behavior,AC-09
-not applicable,FR-087,ComplaintService party relationships and attachments,BL-023,ATF save complaint party and address relationships and protected person pictures,AC-08
+not applicable,FR-134,ComplaintService party relationships and attachments,BL-023,ATF authorized person picture read returns the selected protected bytes or the default when no picture exists. Denying either person read or attachment read exposes no protected bytes.,AC-09
+not applicable,FR-087,ComplaintService party relationships and attachments,BL-023,ATF party and address writes persist the supplied records and complaint relationships,AC-08
 not applicable,FR-088,ComplaintService participant records,BL-024,ATF save complaint participants and assignee and owning group values,AC-08
-not applicable,FR-089,ComplaintWorkspace attachment actions and ComplaintAccess,BL-025,ATF attachment writes and versions with whole and chunked uploads and edit locks,AC-08
+not applicable,FR-089,ComplaintWorkspace attachment actions and ComplaintAccess,BL-025,ATF authorized file metadata changes persist on the selected file without changing content or version. A denied change preserves metadata.,AC-08
 not applicable,FR-090,ComplaintWorkspace note and tag actions and scoped associations,BL-026,ATF note and tag writes and scoped reference association changes,AC-08
 not applicable,FR-091,ComplaintWorkspace time and cost forms,BL-027,ATF time and cost form saves persist complaint links,AC-08
 not applicable,FR-092,ComplaintService related billing records,BL-028,ATF persist the billing item for its complaint independently of invoice and event effects,AC-08
 not applicable,FR-093,ComplaintService template letter generation,BL-029,ATF generate and attach a letter from the selected active template,AC-08
-not applicable,FR-094,ComplaintAccess policy checks and enabled reconciliation job,BL-032,ATF role and record permission boundaries exclude participant decoration,AC-09
-not applicable,FR-094,ComplaintAccess policy checks and enabled reconciliation job,BL-032,ATF scheduled policy reconciliation honors enablement and saves changed complaints by page,AC-08
-not applicable,FR-095,ArkCaseRuntime history and read audit,BL-034,ATF persisted complaint snapshots and separate read audit with download success gating,AC-08
+not applicable,FR-094,ComplaintAccess policy checks,BL-032,"ATF complaint access applies role, record, participant, field, query and attachment checks independently of returned participant decoration",AC-09
+not applicable,FR-152,ComplaintAccess scheduled policy reconciliation,BL-032,ATF scheduled policy reconciliation saves changed complaints across multiple pages and leaves unchanged complaints alone. Disabled scheduling writes nothing. Observe saved policy state independently of search indexing.,AC-08
+not applicable,FR-095,ArkCaseRuntime history and read audit,BL-034,ATF persisted complaint creation and update each save the expected history snapshot independently of change comparison,AC-08
 not applicable,FR-096,ComplaintRules person image and note event publication,BL-035,ATF person picture insert and note write events follow their distinct outcome rules,AC-08
 not applicable,FR-097,ComplaintRules document copy and link event publication,BL-035,ATF document copy and link events follow their success and failure branches,AC-08
 not applicable,FR-098,ComplaintRules document move and recycle event publication,BL-035,ATF move and recycle events preserve flag and no-publication branches,AC-08
@@ -119,21 +119,95 @@ not applicable,FR-102,ArkCaseBridge typed subflows and MID Server,BL-049,ATF typ
 not applicable,FR-103,ComplaintWorkspace calendar view and MID Server,BL-050,ATF calendar enablement and event and attachment reads leave calendar state unchanged,AC-06
 not applicable,FR-104,ComplaintWorkspace subscription status,BL-051,ATF current-user subscription status read leaves subscriptions unchanged,AC-06
 not applicable,FR-105,ComplaintWorkspace lookup and form settings,BL-052,ATF scoped lookup choices and form routing settings load without changing case state,AC-06
-not applicable,FR-106,ComplaintService invoice record save,BL-053,ATF invoice retains gathered billing items on save and resave before publication,AC-08
+not applicable,FR-106,ComplaintService invoice record save,BL-053,ATF invoice persistence retains exactly the complaint's gathered billing items in its stored record,AC-08
 not applicable,FR-107,Platform complaint task records,BL-054,ATF add and remove the authorized ad hoc task linked to the complaint,AC-08
 not applicable,FR-108,ComplaintFlows platform approval task completion,BL-055,ATF approval task completion applies its submitted outcome and advances routing,AC-08
-not applicable,FR-109,ComplaintChannels calendar actions and MID Server,BL-056,ATF calendar event changes leave the complaint folder lifecycle separate,AC-08
+not applicable,FR-109,ComplaintChannels calendar actions and MID Server,BL-056,ATF calendar event creation returns a new event ID and the event can be read in the existing complaint folder. Verify its folder ID and creator reference are unchanged.,AC-08
 not applicable,FR-110,ComplaintFlows document review actions,BL-061,ATF selected and newly uploaded document review with single-task and standard branches,AC-08
-not applicable,FR-111,ComplaintFlows manual records declaration,BL-062,ATF authorized manual declaration of complaint files and folders during coexistence,AC-08
-not applicable,FR-112,Platform attachments and ArkCaseBridge document editing,BL-063,ATF legacy document edit role and attachment access,AC-09
-not applicable,FR-112,Platform attachments and ArkCaseBridge document editing,BL-063,ATF legacy document edit round trip through the content bridge,AC-08
-not applicable,FR-113,ComplaintRules invoice calculation step,BL-064,ATF configured invoice rule runs between saves before invoice-created publication,AC-08
-not stated in the plan,NFR-01,not stated in the plan,not stated in the plan,ATF performance acceptance evidence check against agreed workload and targets,AC-34
-not stated in the plan,NFR-02,not stated in the plan,not stated in the plan,ATF availability and recovery acceptance evidence check against agreed targets,AC-34
+not applicable,FR-111,ComplaintFlows manual records declaration,BL-062,ATF coexistence only: authorized staff manually declare an eligible file and folder through the scoped flow and callable repository bridge. Check denied requests leave both states unchanged.,AC-08
+not applicable,FR-112,Platform attachments and ArkCaseBridge document editing,BL-063,ATF coexistence only: legacy document editing enforces role and attachment access. Denial leaves content unchanged.,AC-09
+not applicable,FR-112,Platform attachments and ArkCaseBridge document editing,BL-063,ATF coexistence only: authorized legacy document edit round trip through the content bridge. Reopen the document and verify the saved content.,AC-08
+not applicable,FR-113,ComplaintRules invoice calculation step,BL-064,"ATF invoice ordering observes initial save, rule invocation, successful resave and then publication. A failed resave produces no invoice-created event.",AC-08
+not stated in the plan,NFR-01,not stated in the plan,not stated in the plan,"ATF performance evidence review compares captured operation mix, fixture volume, concurrent use and response timings with the agreed workload and response targets.",AC-34
+not stated in the plan,NFR-02,not stated in the plan,not stated in the plan,ATF availability evidence review compares timestamped service-check successes and failures over the agreed observation window with the agreed service target.,AC-34
 not stated in the plan,NFR-03,ComplaintWorkspace user interfaces,not stated in the plan,ATF Complaints accessibility checks for the confirmed type,AC-20
-not stated in the plan,NFR-03,ComplaintWorkspace user interfaces,not stated in the plan,ATF FOIA accessibility checks when profile and type are confirmed,AC-24
-not stated in the plan,NFR-03,ComplaintWorkspace user interfaces,not stated in the plan,ATF case-file accessibility checks for each confirmed subtype,AC-18
-not stated in the plan,NFR-03,ComplaintWorkspace user interfaces,not stated in the plan,ATF consultations accessibility checks for the confirmed type,AC-22
-not stated in the plan,NFR-03,ComplaintWorkspace user interfaces,not stated in the plan,ATF other confirmed case type accessibility checks,AC-28
-not stated in the plan,NFR-03,ComplaintWorkspace user interfaces,not stated in the plan,ATF privacy request accessibility checks when profile and type are confirmed,AC-26
-not stated in the plan,NFR-05,not stated in the plan,not stated in the plan,ATF retention outcomes distinguish marking deletion notification purges and queue moves,AC-33
+not stated in the plan,NFR-03,not stated in the plan,not stated in the plan,ATF FOIA accessibility checks when profile and type are confirmed,AC-24
+not stated in the plan,NFR-03,not stated in the plan,not stated in the plan,ATF case-file accessibility checks for each confirmed subtype,AC-18
+not stated in the plan,NFR-03,not stated in the plan,not stated in the plan,ATF consultations accessibility checks for the confirmed type,AC-22
+not stated in the plan,NFR-03,not stated in the plan,not stated in the plan,ATF other confirmed case type accessibility checks,AC-28
+not stated in the plan,NFR-03,not stated in the plan,not stated in the plan,ATF privacy request accessibility checks when profile and type are confirmed,AC-26
+not stated in the plan,NFR-05,not stated in the plan,not stated in the plan,"ATF enabled history cleanup marks eligible audit rows DELETE, purges older notifications and requests index removal. Keep ineligible rows and notifications unchanged.",AC-33
+FBR-12,FR-012,ComplaintChannels apply_calendar_folder (create or update); ComplaintChannels save rollback cleanup,BL-044,"ATF failed complaint save hard-deletes the folder by its retained ID, once after folder creation and once after an existing-folder participant update. Verify the folder is absent from the calendar and Deleted Items. Verify no deletion without a configured user or folder ID.",AC-08
+FBR-25,FR-025,ComplaintChannels new complaint inbound email action,BL-042,"ATF new complaint mail files the original and eligible extracted attachments to the new complaint's native attachments without a repository mail folder or PDF conversion. Cover both ordinary and multipart mail. Verify extraction enablement, separate error logs and receipt after original filing and attachment attempts. Filing failure yields no successful receipt.",AC-08
+FBR-26,FR-026,ComplaintChannels scanned batch intake; ComplaintApi POST /intake-batches,BL-043,"ATF scan filing verifies saved parent PDF when present and eligible matching attachments in the saved complaint's native location. Check absent PDF, invalid attachment, case-insensitive match, missing location or object type and logged item failures with remaining items processed.",AC-08
+FBR-18,FR-114,ComplaintFlows complaint review task service level definition,BL-036,ATF every new parallel complaint review task has priority 50 independently of its due date,AC-08
+FBR-27,FR-115,ComplaintFlows complaint invoice handling,BL-045,ATF requested invoice mail queues the highest-ID invoice's latest document version for the originator. A missing file or version queues nothing even if an older invoice has a PDF.,AC-08
+FBR-29,FR-116,ComplaintRules write outcome event publication,BL-035,ATF subscription creation publishes success for a new row and failure for a nonduplicate error. Check reuse without publication and error on failed duplicate recovery.,AC-08
+FBR-29,FR-117,ComplaintRules write outcome event publication,BL-035,ATF subscription delete outcome carries the subscriber and object ID for both a deleted row and a zero-row failure,AC-08
+FBR-29,FR-118,ComplaintRules write outcome event publication,BL-035,ATF person insertion sends the creation event for the saved person only after persistence,AC-08
+FBR-29,FR-119,ComplaintRules write outcome event publication,BL-035,"ATF person update publishes the saved person and changes relative to the prior snapshot, not a creation event",AC-08
+FBR-29,FR-120,ComplaintRules write outcome event publication,BL-035,ATF association creation publishes the saved link and parent only on success. A duplicate save is refused with no event.,AC-08
+FBR-29,FR-121,ComplaintRules write outcome event publication,BL-035,ATF association update publishes the saved link in UPDATE state for the correct parent. A refused duplicate emits no update event.,AC-08
+FBR-29,FR-122,ComplaintRules write outcome event publication,BL-035,"ATF association removal publishes DELETE with the pre-delete link and parent on a successful delete, not when no link is removed",AC-08
+FBR-29,FR-123,ComplaintRules write outcome event publication,BL-035,ATF billing item creation event follows persistence and carries the saved billing item,AC-08
+FBR-29,FR-124,ComplaintRules write outcome event publication,BL-035,"ATF invoice creation publishes the resulting invoice and parent after the FR-113 boundary, and no success event when that boundary fails",AC-08
+FBR-29,FR-125,ComplaintRules write outcome event publication,BL-035,ATF letter creation publishes the stored letter only after a successful write,AC-08
+FBR-29,FR-126,ComplaintRules write outcome event publication,BL-035,ATF ad hoc task creation reports the saved task ID on success and a failed event without an ID on a handled error,AC-08
+FBR-29,FR-127,ComplaintRules write outcome event publication,BL-035,ATF ad hoc task deletion reports the deleted task ID on success and the requested ID on handled failure,AC-08
+FBR-56,FR-128,ComplaintRules native intake submission; ComplaintWorkspace record lock,BL-019,"ATF workspace lock eligibility, acquisition and renewal prevent conflicting edits. Check release on save and on cancel without a complaint change.",AC-08
+not applicable,FR-129,ComplaintWorkspace documents and platform attachments,BL-010,"ATF document versions, active templates, languages, types, upload mode, sharing policy and review settings match the fixture and remain unchanged",AC-06
+not applicable,FR-130,ComplaintWorkspace documents and platform attachments,BL-010,ATF authorized file stream returns the selected bytes. Denied access returns no bytes and leaves source content unchanged.,AC-06
+not applicable,FR-131,ComplaintWorkspace documents and platform attachments,BL-010,ATF authorized ZIP selection starts preparation for the selected files and folders. A denied selection starts no preparation. Originals remain unchanged.,AC-06
+not applicable,FR-132,ComplaintWorkspace documents and platform attachments,BL-010,ATF ZIP completion makes the matching prepared archive ready. Pending or failed preparation does not signal success or expose an archive.,AC-06
+not applicable,FR-133,ComplaintWorkspace documents and platform attachments,BL-010,ATF authorized ZIP retrieval yields exactly the prepared selection after completion. Denied or premature retrieval returns no bytes. Source files are unchanged.,AC-06
+not applicable,FR-135,ComplaintService party relationships and attachments,BL-023,ATF person picture storage persists the supplied bytes and protects the attachment on the selected person,AC-08
+not applicable,FR-136,ComplaintWorkspace attachment actions and ComplaintAccess,BL-025,ATF whole-file upload writes the selected bytes directly without staging or merge and leaves state unchanged on denial,AC-08
+not applicable,FR-137,ComplaintWorkspace attachment actions and ComplaintAccess,BL-025,ATF configured chunk upload stages separate parts and merges to the expected file only after the last required part arrives. Failed or missing parts produce no complete file.,AC-08
+not applicable,FR-138,ComplaintWorkspace attachment actions and ComplaintAccess,BL-025,ATF authorized checkout obtains a write lock before returning bytes. Denial or lock contention leaves the file unchanged and releases no bytes.,AC-08
+not applicable,FR-139,ComplaintWorkspace attachment actions and ComplaintAccess,BL-025,ATF check-in stores replacement bytes and any supplied note in a new version and unlocks on confirmation. A missing required note cannot complete check-in.,AC-08
+not applicable,FR-140,ComplaintWorkspace attachment actions and ComplaintAccess,BL-025,ATF cancel document editing releases the lock and preserves the prior active bytes and version history,AC-08
+not applicable,FR-141,ComplaintWorkspace attachment actions and ComplaintAccess,BL-025,ATF file or folder copy creates the expected separate copy at the destination and leaves the original in place. Denial creates no copy.,AC-08
+not applicable,FR-142,ComplaintWorkspace attachment actions and ComplaintAccess,BL-025,ATF copy as link creates a reference to the intended target without changing the original. Denial creates no link.,AC-08
+not applicable,FR-143,ComplaintWorkspace attachment actions and ComplaintAccess,BL-025,ATF a permitted file or folder move changes its parent to the selected destination and retains the content. Denial preserves both locations.,AC-08
+not applicable,FR-144,ComplaintWorkspace attachment actions and ComplaintAccess,BL-025,ATF file recycle moves an eligible file out of its active location to recycle state. A declared record or denied file remains unchanged.,AC-08
+not applicable,FR-145,ComplaintWorkspace attachment actions and ComplaintAccess,BL-025,"ATF file-link removal deletes only the link, adds nothing to recycle for the target and preserves the target bytes and state. Denial preserves both link and target.",AC-08
+not applicable,FR-146,ComplaintWorkspace attachment actions and ComplaintAccess,BL-025,ATF selected duplicate removal recycles only the authorized selected files. Unselected and denied duplicates remain in place.,AC-08
+not applicable,FR-147,ComplaintWorkspace attachment actions and ComplaintAccess,BL-025,ATF permitted folder recycle updates the selected folder state and removes it from the active tree. A denied request leaves the folder and its contents unchanged.,AC-08
+not applicable,FR-148,ComplaintWorkspace attachment actions and ComplaintAccess,BL-025,ATF participant writes save the expected list on the permitted file or folder. Denial preserves the previous list.,AC-08
+not applicable,FR-149,ComplaintWorkspace attachment actions and ComplaintAccess,BL-025,ATF version activation switches active bytes to the selected version and retains version history. Denial preserves the active version.,AC-08
+not applicable,FR-150,ComplaintWorkspace attachment actions and ComplaintAccess,BL-025,ATF folder creation persists the new grouping under the selected parent. Denial creates nothing.,AC-08
+not applicable,FR-151,ComplaintWorkspace attachment actions and ComplaintAccess,BL-025,ATF folder rename changes only the selected folder name. Denial leaves it unchanged.,AC-08
+not applicable,FR-153,ComplaintAccess scheduled assignment reconciliation,BL-032,ATF scheduled policy assignment fixture starts with stale assignment and verifies the expected new assignee or owning group is persisted after reconciliation.,AC-08
+not applicable,FR-154,ComplaintAccess scheduled access reconciliation,BL-032,"ATF scheduled policy access fixture starts with stale grants. Verify the expected grants and denials after reconciliation, independently of assignment fields and indexing.",AC-08
+not applicable,FR-155,ArkCaseRuntime history and read audit,BL-034,ATF complaint list query writes the expected list audit and leaves complaint state unchanged,AC-08
+not applicable,FR-156,ArkCaseRuntime history and read audit,BL-034,ATF database by-user read records one audit per returned complaint and none for complaints absent from the result,AC-08
+not applicable,FR-157,ArkCaseRuntime history and read audit,BL-034,ATF successful file stream publishes its download audit after completion. A failed or denied stream publishes none.,AC-08
+not applicable,FR-158,ComplaintWorkspace list page; ComplaintApi GET /complaints,BL-001,"ATF ComplaintWorkspace list sends explicit n=32 on a fixture with more than 32 readable complaints. Check the rendered first and second page against returned IDs, offset and count. Denial displays no rows or count. Case state is unchanged.",AC-04
+not applicable,FR-159,ComplaintWorkspace detail page; ComplaintApi GET /complaints/{complaint_id},BL-002,ATF ComplaintWorkspace opens the selected fixture ID through scoped GET /complaints/{complaint_id}. Compare the rendered complaint and related fields with that fixture. Denial or a missing ID displays no complaint data. Case state is unchanged.,AC-04
+FBR-49,FR-160,ComplaintApi GET /complaints table-backed freshness,BL-001,PC-008,AC-04
+FBR-13,FR-013,ComplaintChannels apply_calendar_folder (remove),BL-044,"ATF closure with removal disabled or no folder ID makes no calendar call and preserves the stored creator reference. Also check no move for missing user, readable non-closed purge setting or no closed-status transition.",AC-08
+not applicable,FR-109,ComplaintChannels calendar actions and MID Server,BL-056,ATF calendar event update persists the changed fields under the same event ID. Verify the complaint folder and creator reference are unchanged.,AC-08
+not applicable,FR-109,ComplaintChannels calendar actions and MID Server,BL-056,ATF calendar event deletion removes the selected event from the calendar. Verify the complaint folder and creator reference are unchanged.,AC-08
+not stated in the plan,NFR-02,not stated in the plan,not stated in the plan,ATF recovery evidence review checks interruption and restoration timestamps and reconciled data state from an approved test rehearsal against the agreed recovery targets.,AC-34
+not stated in the plan,NFR-05,not stated in the plan,not stated in the plan,"ATF history cleanup with zero or negative configured age makes no audit marks, notification purges or index removal requests.",AC-33
+not stated in the plan,NFR-05,not stated in the plan,not stated in the plan,ATF failed history index removal logs the failure and does not report successful removal. Verify audit marking and notification purge state separately from index removal.,AC-33
+not stated in the plan,NFR-05,not stated in the plan,not stated in the plan,"ATF configured scheduler audit batch physically deletes only eligible scheduler audit rows, leaving other audit rows in place.",AC-33
+not stated in the plan,NFR-05,not stated in the plan,not stated in the plan,"ATF enabled FOIA and privacy Hold purges move eligible requests to Delete but retain their records. Non-Closed status becomes Deleted; Closed stays Closed. Disabled, zero-age and ineligible cases stay unchanged.",AC-33
+not stated in the plan,NFR-05,not stated in the plan,not stated in the plan,ATF eligible privacy Hold purge produces the correspondence letter for the selected request. Verify the generated letter independently of the queue move.,AC-33
+not stated in the plan,NFR-05,not stated in the plan,not stated in the plan,ATF eligible privacy Hold purge compresses the response folder for the selected request and queues it on the outbound message queue. Verify the queued artifact and distinguish queueing from delivery.,AC-33
+FBR-08,FR-008,ComplaintAccess action role check,BL-032,"ATF cross-cutting role workstream records expected and observed role, action and record scope. Verify authorized actions succeed and missing roles expose no data even with record permission.",AC-13
+FBR-43,FR-043,ComplaintFlows status notification,BL-058,"ATF cross-cutting status notification records the triggering status change, expected and observed non-portal recipients and queued artifact ID. Unrelated events queue nothing.",AC-13
+FBR-44,FR-044,ComplaintFlows priority notification,BL-058,"ATF cross-cutting priority notification records the triggering priority change, expected and observed non-portal recipients and queued artifact ID. Unrelated events queue nothing.",AC-13
+FBR-45,FR-045,ComplaintFlows participant addition notification,BL-058,"ATF cross-cutting participant addition records the trigger, expected and observed non-portal recipients and queued artifact ID. An unresolved complaint or unrelated event queues nothing.",AC-13
+FBR-46,FR-046,ComplaintFlows participant removal notification,BL-058,"ATF cross-cutting participant removal records the trigger, expected and observed non-portal recipients and queued artifact ID. An unresolved complaint or unrelated event queues nothing.",AC-13
+not applicable,FR-082,ComplaintWorkspace dashboards and reports,BL-016,"ATF cross-cutting reporting records report identity, caller role and inputs. Compare authorized output with fixture rows and fields. Denied users receive no output.",AC-13
+not applicable,FR-102,ArkCaseBridge typed subflows and MID Server,BL-049,"ATF cross-cutting integration records the interface ID, caller ID and replacement. Verify the outcome through the replacement matches the expected result and no ArkCase caller of the replaced interface remains.",AC-13
+not applicable,FR-070,ComplaintApi GET /complaints and ComplaintWorkspace list page,BL-001,PC-016,AC-04
+not applicable,FR-070,ComplaintApi GET /complaints and ComplaintWorkspace list page,BL-001,PC-017,AC-04
+not applicable,FR-070,ComplaintApi GET /complaints and ComplaintWorkspace list page,BL-001,PC-018,AC-04
+not applicable,FR-070,ComplaintApi GET /complaints and ComplaintWorkspace list page,BL-001,PC-019,AC-04
+not applicable,FR-070,ComplaintApi GET /complaints and ComplaintWorkspace list page,BL-001,PC-020,AC-04
+FBR-50,FR-050,ComplaintService complaint lookup; ComplaintApi GET /complaints/{complaint_id}; ComplaintAccess read checks,BL-002,PC-021,AC-04
+not applicable,FR-070,ComplaintApi GET /complaints and ComplaintWorkspace list page,BL-001,PC-022,AC-04
+FBR-50,FR-050,ComplaintService complaint lookup; ComplaintApi GET /complaints/{complaint_id}; ComplaintAccess read checks,BL-002,PC-023,AC-04
+not applicable,FR-070,ComplaintApi GET /complaints and ComplaintWorkspace list page,BL-001,PC-024,AC-04

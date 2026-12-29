@@ -18,10 +18,10 @@ config:
 ---
 flowchart TB
     accTitle: Proposed adoption flow for one case type
-    accDescr: Adoption follows the code gate, production approval and a successful rollback rehearsal. M-06 proves data tooling on test data and changes no live ownership. No case type starts live transfer before whole-system cutover readiness (M-08). Retirement follows live reconciliation, rollback verification and customer acceptance for the case type. Rollback to ArkCase requires a reconciled delta.
+    accDescr: Adoption requires the case type's complete AC-17 record, including a test rehearsal that loads the rollback delta into ArkCase and reconciles it. If AC-17 is incomplete, adoption stops. M-06 proves data tooling on test data and changes no live ownership. No case type starts live transfer before whole-system cutover readiness (M-08). Retirement follows live reconciliation, rollback verification and customer acceptance for the case type. Rollback to ArkCase requires a reconciled delta.
 
     arkcase(["Case type on ArkCase"])
-    adoption{{"Code gate passed,<br/>production approved and<br/>rollback rehearsal passed?"}}
+    adoption{{"Case type's full AC-17<br/>record complete?<br/>Includes rollback rehearsal<br/>on test"}}
     coexistence["Adopted on ServiceNow<br/>Coexists with ArkCase"]
     tooling["M-06: Data tooling on test<br/>Live ownership unchanged"]
     readiness[/"Whole-system cutover<br/>readiness (M-08) met?"\]
@@ -31,14 +31,14 @@ flowchart TB
     hold["Stop this step<br/>Keep ArkCase in service"]
 
     arkcase --> adoption
-    adoption -->|All met| coexistence
+    adoption -->|AC-17 complete| coexistence
     coexistence --> readiness
     tooling -.->|Prerequisite only| readiness
     readiness -->|Yes: start live transfer| acceptance
     acceptance -->|All met| retirement
     coexistence -.->|Rollback requested| recovery
     recovery -.->|Yes: return to ArkCase| arkcase
-    adoption -.->|Any unmet| hold
+    adoption -.->|AC-17 incomplete| hold
     readiness -.->|No| hold
     acceptance -.->|Any unmet| hold
     recovery -.->|No: block rollback| hold
