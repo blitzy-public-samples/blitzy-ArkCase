@@ -3,7 +3,23 @@ title: Complaint detail request and its planned proof check
 config:
   theme: base
   look: classic
-  layout: dagre
+  layout: grid
+  grid:
+    rowGap: 22
+    columnGap: 34
+    curve: rounded
+    placements:
+      caller: { row: 1, column: 1 }
+      current: { row: 1, column: 2 }
+      database: { row: 2, column: 2 }
+      record: { row: 2, column: 1 }
+      harness: { row: 3, column: 1 }
+      target: { row: 3, column: 2 }
+      access: { row: 4, column: 2 }
+      service: { row: 4, column: 1 }
+      replay: { row: 5, column: 1 }
+      compare: { row: 6, column: 1 }
+      difference: { row: 6, column: 2 }
   themeCSS: '.nodeLabel, .edgeLabel, .flowchartTitleText { font-family: Arial, sans-serif; }'
   themeVariables:
     fontFamily: 'Arial, sans-serif'
@@ -11,11 +27,8 @@ config:
     lineColor: '#333333'
   flowchart:
     htmlLabels: false
-    wrappingWidth: 410
-    nodeSpacing: 22
-    rankSpacing: 26
+    wrappingWidth: 255
     padding: 5
-    curve: linear
 ---
 flowchart TB
     accTitle: Complaint detail request and its planned proof check
