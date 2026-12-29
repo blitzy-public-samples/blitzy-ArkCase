@@ -1,0 +1,45 @@
+---
+title: Complaint list rule traced to acceptance
+config:
+  theme: base
+  look: classic
+  layout: dagre
+  htmlLabels: false
+  themeCSS: 'text { font-family: Arial, sans-serif; } .edgeLabel rect.background { fill: #FFFFFF; opacity: 1; }'
+  themeVariables:
+    fontFamily: 'Arial, sans-serif'
+    fontSize: '16px'
+    lineColor: '#333333'
+    edgeLabelBackground: '#FFFFFF'
+  flowchart:
+    nodeSpacing: 20
+    rankSpacing: 32
+    padding: 8
+    wrappingWidth: 360
+    curve: linear
+---
+flowchart TB
+    accTitle: Complaint list rule traced to acceptance
+    accDescr: The default complaint list rule becomes a requirement for the list query. The backlog item delivers the query. The planned parity case checks default exclusion of closed complaints and supplies evidence for the proof-slice exit criterion.
+
+    rule["Future-state rule: FBR-10"]
+    requirement["Requirement: FR-010"]
+    artifact["ServiceNow artifact<br/>ComplaintApi GET /complaints list query"]
+    backlog["Backlog item: BL-001"]
+    test["Planned parity case: PC-005"]
+    acceptance["Acceptance criterion: AC-04"]
+
+    rule -->|Defines| requirement
+    requirement -->|Maps to| artifact
+    artifact -->|Belongs to| backlog
+    backlog -->|Plans verification with| test
+    test -->|Supplies evidence for| acceptance
+
+    classDef sample fill:#E69F00,stroke:#333333,color:#111111
+    classDef scope fill:#BFBFBF,stroke:#333333,color:#111111
+    classDef target fill:#0072B2,stroke:#333333,color:#FFFFFF
+    classDef planned fill:#F0E442,stroke:#333333,color:#111111
+    class rule sample
+    class requirement,backlog scope
+    class artifact target
+    class test,acceptance planned
