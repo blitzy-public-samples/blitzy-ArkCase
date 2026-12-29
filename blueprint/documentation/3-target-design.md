@@ -287,14 +287,14 @@ Each mapped REST row covers one handler and its aliases. It returns a value unle
 | IF-309 | Read event attachment | Read event attachments through the calendar connection | BL-050 |
 | IF-310 | Read calendar event | Read event detail through the calendar connection | BL-050 |
 | IF-312 | Delete calendar event (no body) | ComplaintChannels calendar actions and MID Server | BL-056 |
-| IF-313 | List calendar events | Read the linked calendar’s event list | BL-050 |
+| IF-313 | List calendar events | Read the linked calendar's event list | BL-050 |
 | IF-316 | Read calendar | Read the complaint calendar via the MID Server | BL-050 |
 | IF-317 | Calendar settings | Read scoped calendar settings | BL-050 |
 | IF-320 | Calendar enabled? | Check whether the calendar channel is enabled for the record type | BL-050 |
 | IF-437 | Eligible group lookup | Read eligible groups from platform identity data | BL-009 |
 | IF-440 | Approver lookup | Lookup eligible approvers by role and group | BL-017 |
 | IF-501 | List child tasks | Read child platform tasks in related lists | BL-012, BL-017 |
-| IF-592 | Current user profile | Read the active user’s platform profile | BL-009 |
+| IF-592 | Current user profile | Read the active user's platform profile | BL-009 |
 
 **Documents and contacts.**
 
@@ -337,7 +337,7 @@ Each mapped REST row covers one handler and its aliases. It returns a value unle
 | IF-396 | Save file participants | Update file access through ComplaintAccess | BL-025 |
 | IF-397 | Save folder participants | Update group or repository folder access through ComplaintAccess | BL-025 |
 | IF-399 | Replace file | Check in a replacement version with an optional version note | BL-025 |
-| IF-401 | Background upload consumes `multipart/form-data`. Its `application/json` response mapping returns the file list as JSON. | Attachment upload from the browser’s background request | BL-025 |
+| IF-401 | Background upload consumes `multipart/form-data`. Its `application/json` response mapping returns the file list as JSON. | Attachment upload from the browser's background request | BL-025 |
 | IF-402 | Form upload consumes `multipart/form-data`. Its complementary `!application/json` response mapping sends the JSON file list as `text/plain`. | Attachment upload from the form request | BL-025 |
 | IF-403 | Read upload settings | Read attachment upload settings. BL-025 consumes the settings to choose the upload path. | BL-010 |
 | IF-405 | Upload a whole file (`isFileChunk=false`) or stage chunks (`isFileChunk=true`) | Store whole files directly. Stage parts only when chunking is enabled and the file exceeds the part size, then finalize via IF-394. | BL-025 |
@@ -365,7 +365,7 @@ Each mapped REST row covers one handler and its aliases. It returns a value unle
 | IF-458 | Queue manual email (no body) | Queue a manual platform notification | BL-046 |
 | IF-459 | Notify mentioned users | Queue platform mention notifications | BL-046 |
 | IF-523 | Unsubscribe. Deletion publishes success or failure. Cleanup runs only after deletion. | Unfollow and preserve the guarded cleanup (BL-022); publish the deletion outcome separately (BL-035) | BL-022, BL-035 |
-| IF-524 | Read subscription status | Read the user’s follow state | BL-051 |
+| IF-524 | Read subscription status | Read the user's follow state | BL-051 |
 | IF-525 | Subscribe | Follow the record and publish its creation effect separately | BL-022, BL-035 |
 | IF-527 | List defined tags | List available tags | BL-011 |
 | IF-528 | Create tag | Create a tag | BL-026 |
@@ -426,7 +426,7 @@ See Evidence appendix, Citations, for registered paths, ownership, types and dir
 
 Queue columns separate resolved queues by use. Topics are resolved. References show source dependencies, not traffic or available APIs.
 
-The figure groups earlier-to-later pairs from the [1,033-row dependency inventory](../analysis/module-dependencies.csv) by source phase and destination wave.
+The figure groups earlier-to-later pairs from the [module dependency inventory](../analysis/module-dependencies.csv) by source phase and destination wave.
 
 ![Coexistence links by phase and wave][chart-3-coexistence-map]
 
@@ -446,7 +446,7 @@ The figure groups earlier-to-later pairs from the [1,033-row dependency inventor
 | Wave 3 | Wave 4 | 6 | 4 | 0 | 2 | 21 |
 | Wave 4 | No later wave | 0 | 0 | 0 | 0 | 0 |
 
-See Implementation plan, Work dependency matrix, for coexistence totals and link-kind definitions. Static references are not observed calls and do not establish a callable interface.
+Implementation plan, Work dependency matrix, gives graph and coexistence totals and defines link kinds. Static references are not observed calls and do not establish a callable interface.
 
 Complaints calls Wave 1 case-save inside ArkCase, not over REST. A live bridge needs a callable contract. See ADR-005 in Implementation plan, Phase 1 project scope.
 
@@ -537,7 +537,7 @@ Fit is not parity. Prefer customer-accepted platform behavior. The [65-row Compl
 | BL-003 | Missing number: 500 from the single-result lookup. Found but unreadable: 403. | Keep record read checks and 403. The proposed missing-number response changes to 404. | custom |
 | BL-006 | Index filters, sorting and paging | Workspace controls; reject invalid parameters at ComplaintApi | configure |
 | BL-013 | Shared reference lookup | Related list of complaint associations | configure |
-| BL-051 | Subscription existence read | Read the user’s platform follow state | configure |
+| BL-051 | Subscription existence read | Read the user's platform follow state | configure |
 
 **T2: Record changes.**
 
