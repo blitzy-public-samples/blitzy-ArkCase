@@ -1,0 +1,707 @@
+id,type,module,direction,protocol
+IF-001,REST,acm-plugins/acm-default-plugins/acm-addressable-plugin,inbound,HTTP value
+IF-002,REST,acm-plugins/acm-default-plugins/acm-addressable-plugin,inbound,HTTP value
+IF-003,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-004,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP no body
+IF-005,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-006,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-007,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-008,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-009,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-010,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-011,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-012,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-013,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP no body
+IF-014,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP no body
+IF-015,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-016,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-017,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-018,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-019,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP no body
+IF-020,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-021,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-022,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP no body
+IF-023,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-024,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-025,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-026,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-027,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP no body
+IF-028,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-029,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-030,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-031,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-032,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-033,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-034,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-035,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-036,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-037,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-038,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-039,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-040,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-041,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-042,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-043,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-044,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-045,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-046,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-047,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-048,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-049,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-050,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP no body
+IF-051,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP no body
+IF-052,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-053,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-054,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-055,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-056,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP no body
+IF-057,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-058,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-059,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-060,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP no body
+IF-061,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-062,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-063,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-064,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-065,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-066,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-067,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-068,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-069,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-070,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-071,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-072,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-073,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-074,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-075,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP no body
+IF-076,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP no body
+IF-077,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-078,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-079,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-080,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP no body
+IF-081,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP no body
+IF-082,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP no body
+IF-083,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP no body
+IF-084,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP response stream
+IF-085,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-086,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-087,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-088,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-089,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-090,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-091,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-092,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-093,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-094,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-095,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-096,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-097,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-098,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-099,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP no body
+IF-100,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-101,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP no body
+IF-102,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-103,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-104,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-105,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-106,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-107,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-108,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-109,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-110,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-111,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP no body
+IF-112,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-113,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP no body
+IF-114,REST,acm-plugins/acm-default-plugins/acm-admin-plugin,inbound,HTTP value
+IF-115,REST,acm-plugins/acm-default-plugins/acm-audit-plugin,inbound,HTTP no body
+IF-116,REST,acm-plugins/acm-default-plugins/acm-audit-plugin,inbound,HTTP no body
+IF-117,REST,acm-plugins/acm-default-plugins/acm-audit-plugin,inbound,HTTP value
+IF-118,REST,acm-plugins/acm-default-plugins/acm-audit-plugin,inbound,HTTP value
+IF-119,REST,acm-plugins/acm-default-plugins/acm-audit-plugin,inbound,HTTP value
+IF-120,REST,acm-plugins/acm-default-plugins/acm-case-file-plugin,inbound,HTTP value
+IF-121,REST,acm-plugins/acm-default-plugins/acm-case-file-plugin,inbound,HTTP value
+IF-122,REST,acm-plugins/acm-default-plugins/acm-case-file-plugin,inbound,HTTP value
+IF-123,REST,acm-plugins/acm-default-plugins/acm-case-file-plugin,inbound,HTTP value
+IF-124,REST,acm-plugins/acm-default-plugins/acm-case-file-plugin,inbound,HTTP no body
+IF-125,REST,acm-plugins/acm-default-plugins/acm-case-file-plugin,inbound,HTTP value
+IF-126,REST,acm-plugins/acm-default-plugins/acm-case-file-plugin,inbound,HTTP value
+IF-127,REST,acm-plugins/acm-default-plugins/acm-case-file-plugin,inbound,HTTP value
+IF-128,REST,acm-plugins/acm-default-plugins/acm-case-file-plugin,inbound,HTTP value
+IF-129,REST,acm-plugins/acm-default-plugins/acm-case-file-plugin,inbound,HTTP value
+IF-130,REST,acm-plugins/acm-default-plugins/acm-case-file-plugin,inbound,HTTP value
+IF-131,REST,acm-plugins/acm-default-plugins/acm-case-file-plugin,inbound,HTTP value
+IF-132,REST,acm-plugins/acm-default-plugins/acm-case-file-plugin,inbound,HTTP value
+IF-133,REST,acm-plugins/acm-default-plugins/acm-case-file-plugin,inbound,HTTP value
+IF-134,REST,acm-plugins/acm-default-plugins/acm-case-file-plugin,inbound,HTTP value
+IF-135,REST,acm-plugins/acm-default-plugins/acm-case-file-plugin,inbound,HTTP value
+IF-136,REST,acm-plugins/acm-default-plugins/acm-case-file-plugin,inbound,HTTP value
+IF-137,REST,acm-plugins/acm-default-plugins/acm-case-file-plugin,inbound,HTTP value
+IF-138,REST,acm-plugins/acm-default-plugins/acm-category-plugin,inbound,HTTP value
+IF-139,REST,acm-plugins/acm-default-plugins/acm-category-plugin,inbound,HTTP value
+IF-140,REST,acm-plugins/acm-default-plugins/acm-category-plugin,inbound,HTTP value
+IF-141,REST,acm-plugins/acm-default-plugins/acm-category-plugin,inbound,HTTP value
+IF-142,REST,acm-plugins/acm-default-plugins/acm-category-plugin,inbound,HTTP value
+IF-143,REST,acm-plugins/acm-default-plugins/acm-category-plugin,inbound,HTTP no body
+IF-144,REST,acm-plugins/acm-default-plugins/acm-category-plugin,inbound,HTTP value
+IF-145,REST,acm-plugins/acm-default-plugins/acm-category-plugin,inbound,HTTP value
+IF-146,REST,acm-plugins/acm-default-plugins/acm-category-plugin,inbound,HTTP value
+IF-147,REST,acm-plugins/acm-default-plugins/acm-category-plugin,inbound,HTTP value
+IF-148,REST,acm-plugins/acm-default-plugins/acm-complaint-plugin,inbound,HTTP value
+IF-149,REST,acm-plugins/acm-default-plugins/acm-complaint-plugin,inbound,HTTP no body
+IF-150,REST,acm-plugins/acm-default-plugins/acm-complaint-plugin,inbound,HTTP value
+IF-151,REST,acm-plugins/acm-default-plugins/acm-complaint-plugin,inbound,HTTP value
+IF-152,REST,acm-plugins/acm-default-plugins/acm-complaint-plugin,inbound,HTTP value
+IF-153,REST,acm-plugins/acm-default-plugins/acm-complaint-plugin,inbound,HTTP value
+IF-154,REST,acm-plugins/acm-default-plugins/acm-complaint-plugin,inbound,HTTP value
+IF-155,REST,acm-plugins/acm-default-plugins/acm-complaint-plugin,inbound,HTTP value
+IF-156,REST,acm-plugins/acm-default-plugins/acm-complaint-plugin,inbound,HTTP value
+IF-157,REST,acm-plugins/acm-default-plugins/acm-consultation-plugin,inbound,HTTP value
+IF-158,REST,acm-plugins/acm-default-plugins/acm-consultation-plugin,inbound,HTTP value
+IF-159,REST,acm-plugins/acm-default-plugins/acm-consultation-plugin,inbound,HTTP no body
+IF-160,REST,acm-plugins/acm-default-plugins/acm-consultation-plugin,inbound,HTTP value
+IF-161,REST,acm-plugins/acm-default-plugins/acm-consultation-plugin,inbound,HTTP value
+IF-162,REST,acm-plugins/acm-default-plugins/acm-consultation-plugin,inbound,HTTP value
+IF-163,REST,acm-plugins/acm-default-plugins/acm-consultation-plugin,inbound,HTTP value
+IF-164,REST,acm-plugins/acm-default-plugins/acm-consultation-plugin,inbound,HTTP value
+IF-165,REST,acm-plugins/acm-default-plugins/acm-consultation-plugin,inbound,HTTP value
+IF-166,REST,acm-plugins/acm-default-plugins/acm-consultation-plugin,inbound,HTTP value
+IF-167,REST,acm-plugins/acm-default-plugins/acm-consultation-plugin,inbound,HTTP value
+IF-168,REST,acm-plugins/acm-default-plugins/acm-consultation-plugin,inbound,HTTP value
+IF-169,REST,acm-plugins/acm-default-plugins/acm-dashboard-plugin,inbound,HTTP value
+IF-170,REST,acm-plugins/acm-default-plugins/acm-dashboard-plugin,inbound,HTTP value
+IF-171,REST,acm-plugins/acm-default-plugins/acm-dashboard-plugin,inbound,HTTP value
+IF-172,REST,acm-plugins/acm-default-plugins/acm-dashboard-plugin,inbound,HTTP value
+IF-173,REST,acm-plugins/acm-default-plugins/acm-dashboard-plugin,inbound,HTTP value
+IF-174,REST,acm-plugins/acm-default-plugins/acm-dashboard-plugin,inbound,HTTP value
+IF-175,REST,acm-plugins/acm-default-plugins/acm-dashboard-plugin,inbound,HTTP value
+IF-176,REST,acm-plugins/acm-default-plugins/acm-dashboard-plugin,inbound,HTTP value
+IF-177,REST,acm-plugins/acm-default-plugins/acm-dashboard-plugin,inbound,HTTP value
+IF-178,REST,acm-plugins/acm-default-plugins/acm-dashboard-plugin,inbound,HTTP value
+IF-179,REST,acm-plugins/acm-default-plugins/acm-dashboard-plugin,inbound,HTTP value
+IF-180,REST,acm-plugins/acm-default-plugins/acm-dashboard-plugin,inbound,HTTP value
+IF-181,REST,acm-plugins/acm-default-plugins/acm-document-repository-plugin,inbound,HTTP value
+IF-182,REST,acm-plugins/acm-default-plugins/acm-document-repository-plugin,inbound,HTTP no body
+IF-183,REST,acm-plugins/acm-default-plugins/acm-document-repository-plugin,inbound,HTTP value
+IF-184,REST,acm-plugins/acm-default-plugins/acm-document-repository-plugin,inbound,HTTP value
+IF-185,REST,acm-plugins/acm-default-plugins/acm-object-association-plugin,inbound,HTTP value
+IF-186,REST,acm-plugins/acm-default-plugins/acm-object-association-plugin,inbound,HTTP value
+IF-187,REST,acm-plugins/acm-default-plugins/acm-object-association-plugin,inbound,HTTP value
+IF-188,REST,acm-plugins/acm-default-plugins/acm-object-association-plugin,inbound,HTTP no body
+IF-189,REST,acm-plugins/acm-default-plugins/acm-object-association-plugin,inbound,HTTP value
+IF-190,REST,acm-plugins/acm-default-plugins/acm-object-lock-plugin,inbound,HTTP value
+IF-191,REST,acm-plugins/acm-default-plugins/acm-object-lock-plugin,inbound,HTTP value
+IF-192,REST,acm-plugins/acm-default-plugins/acm-object-lock-plugin,inbound,HTTP value
+IF-193,REST,acm-plugins/acm-default-plugins/acm-object-lock-plugin,inbound,HTTP no body
+IF-194,REST,acm-plugins/acm-default-plugins/acm-object-lock-plugin,inbound,HTTP value
+IF-195,REST,acm-plugins/acm-default-plugins/acm-object-lock-plugin,inbound,HTTP no body
+IF-196,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP value
+IF-197,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP value
+IF-198,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP no body
+IF-199,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP value
+IF-200,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP value
+IF-201,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP value
+IF-202,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP value
+IF-203,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP value
+IF-204,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP value
+IF-205,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP value
+IF-206,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP value
+IF-207,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP value
+IF-208,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP value
+IF-209,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP value
+IF-210,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP value
+IF-211,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP value
+IF-212,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP value
+IF-213,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP value
+IF-214,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP value
+IF-215,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP no body
+IF-216,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP value
+IF-217,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP no body
+IF-218,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP value
+IF-219,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP value
+IF-220,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP value
+IF-221,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP no body
+IF-222,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP value
+IF-223,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP value
+IF-224,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP value
+IF-225,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP value
+IF-226,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP value
+IF-227,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP value
+IF-228,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP value
+IF-229,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP value
+IF-230,REST,acm-plugins/acm-default-plugins/acm-person-plugin,inbound,HTTP value
+IF-231,REST,acm-plugins/acm-default-plugins/acm-profile-plugin,inbound,HTTP value
+IF-232,REST,acm-plugins/acm-default-plugins/acm-profile-plugin,inbound,HTTP value
+IF-233,REST,acm-plugins/acm-default-plugins/acm-profile-plugin,inbound,HTTP response stream
+IF-234,REST,acm-plugins/acm-default-plugins/acm-profile-plugin,inbound,HTTP value
+IF-235,REST,acm-plugins/acm-default-plugins/acm-report-plugin,inbound,HTTP value
+IF-236,REST,acm-plugins/acm-default-plugins/acm-report-plugin,inbound,HTTP value
+IF-237,REST,acm-plugins/acm-default-plugins/acm-report-plugin,inbound,HTTP value
+IF-238,REST,acm-plugins/acm-default-plugins/acm-report-plugin,inbound,HTTP value
+IF-239,REST,acm-plugins/acm-default-plugins/acm-report-plugin,inbound,HTTP value
+IF-240,REST,acm-plugins/acm-default-plugins/acm-report-plugin,inbound,HTTP value
+IF-241,REST,acm-plugins/acm-default-plugins/acm-report-plugin,inbound,HTTP value
+IF-242,REST,acm-plugins/acm-default-plugins/acm-report-plugin,inbound,HTTP value
+IF-243,REST,acm-plugins/acm-default-plugins/acm-report-plugin,inbound,HTTP value
+IF-244,REST,acm-plugins/acm-default-plugins/acm-report-plugin,inbound,HTTP value
+IF-245,REST,acm-plugins/acm-default-plugins/acm-report-plugin,inbound,HTTP value
+IF-246,REST,acm-plugins/acm-default-plugins/acm-report-plugin,inbound,HTTP value
+IF-247,REST,acm-plugins/acm-default-plugins/acm-report-plugin,inbound,HTTP value
+IF-248,REST,acm-plugins/acm-default-plugins/acm-report-plugin,inbound,HTTP value
+IF-249,REST,acm-plugins/acm-default-plugins/acm-report-plugin,inbound,HTTP value
+IF-250,REST,acm-plugins/acm-default-plugins/acm-report-plugin,inbound,HTTP value
+IF-251,REST,acm-plugins/acm-default-plugins/acm-state-of-arkcase-plugin,inbound,HTTP value
+IF-252,REST,acm-plugins/acm-default-plugins/acm-task-plugin,inbound,HTTP value
+IF-253,REST,acm-plugins/acm-default-plugins/acm-task-plugin,inbound,HTTP value
+IF-254,REST,acm-plugins/acm-default-plugins/acm-task-plugin,inbound,HTTP value
+IF-255,REST,acm-plugins/acm-default-plugins/acm-task-plugin,inbound,HTTP value
+IF-256,REST,acm-plugins/acm-default-plugins/acm-task-plugin,inbound,HTTP no body
+IF-257,REST,acm-plugins/acm-default-plugins/acm-task-plugin,inbound,HTTP value
+IF-258,REST,acm-plugins/acm-default-plugins/acm-task-plugin,inbound,HTTP value
+IF-259,REST,acm-plugins/acm-default-plugins/acm-task-plugin,inbound,HTTP value
+IF-260,REST,acm-plugins/acm-default-plugins/acm-task-plugin,inbound,HTTP value
+IF-261,REST,acm-plugins/acm-default-plugins/acm-task-plugin,inbound,HTTP value
+IF-262,REST,acm-plugins/acm-default-plugins/acm-task-plugin,inbound,HTTP value
+IF-263,REST,acm-plugins/acm-default-plugins/acm-task-plugin,inbound,HTTP value
+IF-264,REST,acm-plugins/acm-default-plugins/acm-task-plugin,inbound,HTTP value
+IF-265,REST,acm-plugins/acm-default-plugins/acm-task-plugin,inbound,HTTP value
+IF-266,REST,acm-plugins/acm-default-plugins/acm-task-plugin,inbound,HTTP no body
+IF-267,REST,acm-plugins/acm-default-plugins/acm-task-plugin,inbound,HTTP value
+IF-268,REST,acm-plugins/acm-default-plugins/acm-task-plugin,inbound,HTTP value
+IF-269,REST,acm-plugins/acm-default-plugins/acm-task-plugin,inbound,HTTP value
+IF-270,REST,acm-plugins/acm-default-plugins/acm-task-plugin,inbound,HTTP value
+IF-271,REST,acm-plugins/acm-default-plugins/acm-task-plugin,inbound,HTTP value
+IF-272,REST,acm-plugins/acm-default-plugins/acm-task-plugin,inbound,HTTP value
+IF-273,REST,acm-plugins/acm-default-plugins/acm-task-plugin,inbound,HTTP value
+IF-274,REST,acm-plugins/acm-default-plugins/acm-task-plugin,inbound,HTTP value
+IF-275,REST,acm-plugins/acm-default-plugins/acm-task-plugin,inbound,HTTP value
+IF-276,REST,acm-plugins/acm-default-plugins/acm-task-plugin,inbound,HTTP value
+IF-277,REST,acm-plugins/acm-default-plugins/acm-task-plugin,inbound,HTTP value
+IF-278,REST,acm-plugins/acm-default-plugins/acm-task-plugin,inbound,HTTP value
+IF-279,REST,acm-plugins/acm-default-plugins/acm-task-plugin,inbound,HTTP no body
+IF-280,REST,acm-plugins/acm-extra-plugins/acm-ms-outlook-plugin,inbound,HTTP value
+IF-281,REST,acm-plugins/acm-extra-plugins/acm-ms-outlook-plugin,inbound,HTTP value
+IF-282,REST,acm-plugins/acm-extra-plugins/acm-ms-outlook-plugin,inbound,HTTP value
+IF-283,REST,acm-plugins/acm-extra-plugins/acm-ms-outlook-plugin,inbound,HTTP value
+IF-284,REST,acm-plugins/acm-extra-plugins/acm-ms-outlook-plugin,inbound,HTTP value
+IF-285,REST,acm-plugins/acm-extra-plugins/acm-ms-outlook-plugin,inbound,HTTP value
+IF-286,REST,acm-plugins/acm-extra-plugins/acm-ms-outlook-plugin,inbound,HTTP value
+IF-287,REST,acm-plugins/acm-extra-plugins/acm-onlyoffice-plugin,inbound,HTTP value
+IF-288,REST,acm-plugins/acm-extra-plugins/acm-onlyoffice-plugin,inbound,HTTP value
+IF-289,REST,acm-plugins/acm-extra-plugins/acm-onlyoffice-plugin,inbound,HTTP value
+IF-290,REST,acm-plugins/acm-extra-plugins/acm-wopi-plugin,inbound,HTTP no body
+IF-291,REST,acm-plugins/acm-extra-plugins/acm-wopi-plugin,inbound,HTTP value
+IF-292,REST,acm-plugins/acm-extra-plugins/acm-wopi-plugin,inbound,HTTP value
+IF-293,REST,acm-plugins/acm-extra-plugins/acm-wopi-plugin,inbound,HTTP no body
+IF-294,REST,acm-plugins/acm-extra-plugins/acm-wopi-plugin,inbound,HTTP value
+IF-295,REST,acm-plugins/acm-extra-plugins/acm-wopi-plugin,inbound,HTTP value
+IF-296,REST,acm-plugins/acm-extra-plugins/acm-wopi-plugin,inbound,HTTP value
+IF-297,REST,acm-plugins/acm-extra-plugins/acm-wopi-plugin,inbound,HTTP no body
+IF-298,REST,acm-plugins/acm-extra-plugins/acm-wopi-plugin,inbound,HTTP value
+IF-299,REST,acm-plugins/acm-extra-plugins/acm-wopi-plugin,inbound,HTTP value
+IF-300,REST,acm-services/acm-service-authentication-token,inbound,HTTP value
+IF-301,REST,acm-services/acm-service-billing,inbound,HTTP value
+IF-302,REST,acm-services/acm-service-billing,inbound,HTTP value
+IF-303,REST,acm-services/acm-service-billing,inbound,HTTP value
+IF-304,REST,acm-services/acm-service-billing,inbound,HTTP value
+IF-305,REST,acm-services/acm-service-billing,inbound,HTTP value
+IF-306,REST,acm-services/acm-service-billing,inbound,HTTP value
+IF-307,REST,acm-services/acm-service-calendar,inbound,HTTP no body
+IF-308,REST,acm-services/acm-service-calendar,inbound,HTTP no body
+IF-309,REST,acm-services/acm-service-calendar,inbound,HTTP value
+IF-310,REST,acm-services/acm-service-calendar,inbound,HTTP value
+IF-311,REST,acm-services/acm-service-calendar,inbound,HTTP value
+IF-312,REST,acm-services/acm-service-calendar,inbound,HTTP no body
+IF-313,REST,acm-services/acm-service-calendar,inbound,HTTP value
+IF-314,REST,acm-services/acm-service-calendar,inbound,HTTP value
+IF-315,REST,acm-services/acm-service-calendar,inbound,HTTP value
+IF-316,REST,acm-services/acm-service-calendar,inbound,HTTP value
+IF-317,REST,acm-services/acm-service-calendar,inbound,HTTP value
+IF-318,REST,acm-services/acm-service-calendar,inbound,HTTP no body
+IF-319,REST,acm-services/acm-service-calendar,inbound,HTTP value
+IF-320,REST,acm-services/acm-service-calendar,inbound,HTTP value
+IF-321,REST,acm-services/acm-service-calendar-integration-exchange,inbound,HTTP value
+IF-322,REST,acm-services/acm-service-calendar-integration-exchange,inbound,HTTP value
+IF-323,REST,acm-services/acm-service-calendar-integration-exchange,inbound,HTTP value
+IF-324,REST,acm-services/acm-service-comprehend-medical,inbound,HTTP value
+IF-325,REST,acm-services/acm-service-comprehend-medical,inbound,HTTP value
+IF-326,REST,acm-services/acm-service-comprehend-medical,inbound,HTTP value
+IF-327,REST,acm-services/acm-service-comprehend-medical,inbound,HTTP value
+IF-328,REST,acm-services/acm-service-comprehend-medical,inbound,HTTP value
+IF-329,REST,acm-services/acm-service-compress-folder,inbound,HTTP no body
+IF-330,REST,acm-services/acm-service-compress-folder,inbound,HTTP no body
+IF-331,REST,acm-services/acm-service-compress-folder,inbound,HTTP value
+IF-332,REST,acm-services/acm-service-compress-folder,inbound,HTTP response stream
+IF-333,REST,acm-services/acm-service-compress-folder,inbound,HTTP value
+IF-334,REST,acm-services/acm-service-config,inbound,HTTP value
+IF-335,REST,acm-services/acm-service-config,inbound,HTTP value
+IF-336,REST,acm-services/acm-service-config,inbound,HTTP value
+IF-337,REST,acm-services/acm-service-config,inbound,HTTP value
+IF-338,REST,acm-services/acm-service-config,inbound,HTTP value
+IF-339,REST,acm-services/acm-service-config,inbound,HTTP value
+IF-340,REST,acm-services/acm-service-config,inbound,HTTP value
+IF-341,REST,acm-services/acm-service-correspondence,inbound,HTTP value
+IF-342,REST,acm-services/acm-service-correspondence,inbound,HTTP value
+IF-343,REST,acm-services/acm-service-correspondence,inbound,HTTP value
+IF-344,REST,acm-services/acm-service-correspondence,inbound,HTTP value
+IF-345,REST,acm-services/acm-service-costsheet,inbound,HTTP value
+IF-346,REST,acm-services/acm-service-costsheet,inbound,HTTP value
+IF-347,REST,acm-services/acm-service-costsheet,inbound,HTTP value
+IF-348,REST,acm-services/acm-service-costsheet,inbound,HTTP no body
+IF-349,REST,acm-services/acm-service-costsheet,inbound,HTTP value
+IF-350,REST,acm-services/acm-service-costsheet,inbound,HTTP value
+IF-351,REST,acm-services/acm-service-costsheet,inbound,HTTP value
+IF-352,REST,acm-services/acm-service-data-access-control,inbound,HTTP value
+IF-353,REST,acm-services/acm-service-ecm,inbound,HTTP response stream
+IF-354,REST,acm-services/acm-service-ecm,inbound,HTTP response stream
+IF-355,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-356,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-357,REST,acm-services/acm-service-ecm,inbound,HTTP response stream
+IF-358,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-359,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-360,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-361,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-362,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-363,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-364,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-365,REST,acm-services/acm-service-ecm,inbound,HTTP no body
+IF-366,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-367,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-368,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-369,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-370,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-371,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-372,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-373,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-374,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-375,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-376,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-377,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-378,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-379,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-380,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-381,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-382,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-383,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-384,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-385,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-386,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-387,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-388,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-389,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-390,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-391,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-392,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-393,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-394,REST,acm-services/acm-service-ecm,inbound,HTTP no body
+IF-395,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-396,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-397,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-398,REST,acm-services/acm-service-ecm,inbound,HTTP no body
+IF-399,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-400,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-401,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-402,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-403,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-404,REST,acm-services/acm-service-ecm,inbound,HTTP no body
+IF-405,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-406,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-407,REST,acm-services/acm-service-ecm,inbound,HTTP value
+IF-408,REST,acm-services/acm-service-electronic-signature,inbound,HTTP value
+IF-409,REST,acm-services/acm-service-electronic-signature,inbound,HTTP value
+IF-410,REST,acm-services/acm-service-email,inbound,HTTP value
+IF-411,REST,acm-services/acm-service-email,inbound,HTTP value
+IF-412,REST,acm-services/acm-service-email,inbound,HTTP value
+IF-413,REST,acm-services/acm-service-email,inbound,HTTP value
+IF-414,REST,acm-services/acm-service-email,inbound,HTTP value
+IF-415,REST,acm-services/acm-service-exemption,inbound,HTTP no body
+IF-416,REST,acm-services/acm-service-exemption,inbound,HTTP value
+IF-417,REST,acm-services/acm-service-exemption,inbound,HTTP no body
+IF-418,REST,acm-services/acm-service-exemption,inbound,HTTP no body
+IF-419,REST,acm-services/acm-service-exemption,inbound,HTTP value
+IF-420,REST,acm-services/acm-service-exemption,inbound,HTTP no body
+IF-421,REST,acm-services/acm-service-form-configuration,inbound,HTTP value
+IF-422,REST,acm-services/acm-service-form-configuration,inbound,HTTP value
+IF-423,REST,acm-services/acm-service-form-configuration,inbound,HTTP value
+IF-424,REST,acm-services/acm-service-frevvo-forms,inbound,HTTP response stream
+IF-425,REST,acm-services/acm-service-frevvo-forms,inbound,HTTP response stream
+IF-426,REST,acm-services/acm-service-frevvo-forms,inbound,HTTP no body
+IF-427,REST,acm-services/acm-service-functional-access-control,inbound,HTTP value
+IF-428,REST,acm-services/acm-service-functional-access-control,inbound,HTTP value
+IF-429,REST,acm-services/acm-service-functional-access-control,inbound,HTTP value
+IF-430,REST,acm-services/acm-service-functional-access-control,inbound,HTTP value
+IF-431,REST,acm-services/acm-service-functional-access-control,inbound,HTTP value
+IF-432,REST,acm-services/acm-service-functional-access-control,inbound,HTTP value
+IF-433,REST,acm-services/acm-service-functional-access-control,inbound,HTTP value
+IF-434,REST,acm-services/acm-service-functional-access-control,inbound,HTTP value
+IF-435,REST,acm-services/acm-service-functional-access-control,inbound,HTTP value
+IF-436,REST,acm-services/acm-service-functional-access-control,inbound,HTTP value
+IF-437,REST,acm-services/acm-service-functional-access-control,inbound,HTTP value
+IF-438,REST,acm-services/acm-service-functional-access-control,inbound,HTTP value
+IF-439,REST,acm-services/acm-service-functional-access-control,inbound,HTTP value
+IF-440,REST,acm-services/acm-service-functional-access-control,inbound,HTTP value
+IF-441,REST,acm-services/acm-service-holiday,inbound,HTTP value
+IF-442,REST,acm-services/acm-service-holiday,inbound,HTTP no body
+IF-443,REST,acm-services/acm-service-holiday,inbound,HTTP value
+IF-444,REST,acm-services/acm-service-holiday,inbound,HTTP no body
+IF-445,REST,acm-services/acm-service-login,inbound,HTTP value
+IF-446,REST,acm-services/acm-service-login,inbound,HTTP no body
+IF-447,REST,acm-services/acm-service-login,inbound,HTTP value
+IF-448,REST,acm-services/acm-service-login,inbound,HTTP value
+IF-449,REST,acm-services/acm-service-login,inbound,HTTP value
+IF-450,REST,acm-services/acm-service-login,inbound,HTTP value
+IF-451,REST,acm-services/acm-service-login,inbound,HTTP no body
+IF-452,REST,acm-services/acm-service-milestone,inbound,HTTP value
+IF-453,REST,acm-services/acm-service-note,inbound,HTTP value
+IF-454,REST,acm-services/acm-service-note,inbound,HTTP value
+IF-455,REST,acm-services/acm-service-note,inbound,HTTP value
+IF-456,REST,acm-services/acm-service-note,inbound,HTTP value
+IF-457,REST,acm-services/acm-service-notification,inbound,HTTP value
+IF-458,REST,acm-services/acm-service-notification,inbound,HTTP no body
+IF-459,REST,acm-services/acm-service-notification,inbound,HTTP value
+IF-460,REST,acm-services/acm-service-notification,inbound,HTTP value
+IF-461,REST,acm-services/acm-service-notification,inbound,HTTP value
+IF-462,REST,acm-services/acm-service-notification,inbound,HTTP value
+IF-463,REST,acm-services/acm-service-notification,inbound,HTTP value
+IF-464,REST,acm-services/acm-service-notification,inbound,HTTP value
+IF-465,REST,acm-services/acm-service-notification,inbound,HTTP value
+IF-466,REST,acm-services/acm-service-object-title,inbound,HTTP value
+IF-467,REST,acm-services/acm-service-object-title,inbound,HTTP no body
+IF-468,REST,acm-services/acm-service-ocr,inbound,HTTP value
+IF-469,REST,acm-services/acm-service-ocr,inbound,HTTP value
+IF-470,REST,acm-services/acm-service-ocr,inbound,HTTP value
+IF-471,REST,acm-services/acm-service-participants,inbound,HTTP value
+IF-472,REST,acm-services/acm-service-plugin-manager,inbound,HTTP value
+IF-473,REST,acm-services/acm-service-plugin-manager,inbound,HTTP value
+IF-474,REST,acm-services/acm-service-portal-gateway,inbound,HTTP value
+IF-475,REST,acm-services/acm-service-portal-gateway,inbound,HTTP no body
+IF-476,REST,acm-services/acm-service-portal-gateway,inbound,HTTP value
+IF-477,REST,acm-services/acm-service-portal-gateway,inbound,HTTP value
+IF-478,REST,acm-services/acm-service-portal-gateway,inbound,HTTP value
+IF-479,REST,acm-services/acm-service-portal-gateway,inbound,HTTP value
+IF-480,REST,acm-services/acm-service-portal-gateway,inbound,HTTP value
+IF-481,REST,acm-services/acm-service-portal-gateway,inbound,HTTP value
+IF-482,REST,acm-services/acm-service-portal-gateway,inbound,HTTP value
+IF-483,REST,acm-services/acm-service-portal-gateway,inbound,HTTP value
+IF-484,REST,acm-services/acm-service-portal-gateway,inbound,HTTP value
+IF-485,REST,acm-services/acm-service-portal-gateway,inbound,HTTP value
+IF-486,REST,acm-services/acm-service-portal-gateway,inbound,HTTP value
+IF-487,REST,acm-services/acm-service-portal-gateway,inbound,HTTP value
+IF-488,REST,acm-services/acm-service-portal-gateway,inbound,HTTP value
+IF-489,REST,acm-services/acm-service-portal-gateway,inbound,HTTP value
+IF-490,REST,acm-services/acm-service-portal-gateway,inbound,HTTP value
+IF-491,REST,acm-services/acm-service-portal-gateway,inbound,HTTP value
+IF-492,REST,acm-services/acm-service-portal-gateway,inbound,HTTP value
+IF-493,REST,acm-services/acm-service-portal-gateway,inbound,HTTP value
+IF-494,REST,acm-services/acm-service-portal-gateway,inbound,HTTP value
+IF-495,REST,acm-services/acm-service-search,inbound,HTTP value
+IF-496,REST,acm-services/acm-service-search,inbound,HTTP value
+IF-497,REST,acm-services/acm-service-search,inbound,HTTP value
+IF-498,REST,acm-services/acm-service-search,inbound,HTTP value
+IF-499,REST,acm-services/acm-service-search,inbound,HTTP value
+IF-500,REST,acm-services/acm-service-search,inbound,HTTP value
+IF-501,REST,acm-services/acm-service-search,inbound,HTTP value
+IF-502,REST,acm-services/acm-service-search,inbound,HTTP value
+IF-503,REST,acm-services/acm-service-search,inbound,HTTP value
+IF-504,REST,acm-services/acm-service-search,inbound,HTTP value
+IF-505,REST,acm-services/acm-service-search,inbound,HTTP value
+IF-506,REST,acm-services/acm-service-search,inbound,HTTP value
+IF-507,REST,acm-services/acm-service-search,inbound,HTTP value
+IF-508,REST,acm-services/acm-service-search,inbound,HTTP value
+IF-509,REST,acm-services/acm-service-search,inbound,HTTP value
+IF-510,REST,acm-services/acm-service-search,inbound,HTTP value
+IF-511,REST,acm-services/acm-service-search,inbound,HTTP value and response stream on export
+IF-512,REST,acm-services/acm-service-sequence-manager,inbound,HTTP value
+IF-513,REST,acm-services/acm-service-sequence-manager,inbound,HTTP value
+IF-514,REST,acm-services/acm-service-sequence-manager,inbound,HTTP value
+IF-515,REST,acm-services/acm-service-sequence-manager,inbound,HTTP value
+IF-516,REST,acm-services/acm-service-sequence-manager,inbound,HTTP value
+IF-517,REST,acm-services/acm-service-sequence-manager,inbound,HTTP value
+IF-518,REST,acm-services/acm-service-sequence-manager,inbound,HTTP no body
+IF-519,REST,acm-services/acm-service-sequence-manager,inbound,HTTP value
+IF-520,REST,acm-services/acm-service-sequence-manager,inbound,HTTP value
+IF-521,REST,acm-services/acm-service-sequence-manager,inbound,HTTP value
+IF-522,REST,acm-services/acm-service-subscription,inbound,HTTP value
+IF-523,REST,acm-services/acm-service-subscription,inbound,HTTP value
+IF-524,REST,acm-services/acm-service-subscription,inbound,HTTP value
+IF-525,REST,acm-services/acm-service-subscription,inbound,HTTP value
+IF-526,REST,acm-services/acm-service-suggestion,inbound,HTTP value
+IF-527,REST,acm-services/acm-service-tag,inbound,HTTP value
+IF-528,REST,acm-services/acm-service-tag,inbound,HTTP value
+IF-529,REST,acm-services/acm-service-tag,inbound,HTTP value
+IF-530,REST,acm-services/acm-service-tag,inbound,HTTP value
+IF-531,REST,acm-services/acm-service-tag,inbound,HTTP value
+IF-532,REST,acm-services/acm-service-tag,inbound,HTTP value
+IF-533,REST,acm-services/acm-service-tag,inbound,HTTP value
+IF-534,REST,acm-services/acm-service-timesheet,inbound,HTTP value
+IF-535,REST,acm-services/acm-service-timesheet,inbound,HTTP value
+IF-536,REST,acm-services/acm-service-timesheet,inbound,HTTP no body
+IF-537,REST,acm-services/acm-service-timesheet,inbound,HTTP value
+IF-538,REST,acm-services/acm-service-timesheet,inbound,HTTP value
+IF-539,REST,acm-services/acm-service-timesheet,inbound,HTTP no body
+IF-540,REST,acm-services/acm-service-timesheet,inbound,HTTP value
+IF-541,REST,acm-services/acm-service-timesheet,inbound,HTTP value
+IF-542,REST,acm-services/acm-service-timesheet,inbound,HTTP value
+IF-543,REST,acm-services/acm-service-transcribe,inbound,HTTP value
+IF-544,REST,acm-services/acm-service-transcribe,inbound,HTTP value
+IF-545,REST,acm-services/acm-service-transcribe,inbound,HTTP value
+IF-546,REST,acm-services/acm-service-transcribe,inbound,HTTP value
+IF-547,REST,acm-services/acm-service-transcribe,inbound,HTTP value
+IF-548,REST,acm-services/acm-service-transcribe,inbound,HTTP value
+IF-549,REST,acm-services/acm-service-transcribe,inbound,HTTP value
+IF-550,REST,acm-services/acm-service-transcribe,inbound,HTTP value
+IF-551,REST,acm-services/acm-service-transcribe,inbound,HTTP value
+IF-552,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-553,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-554,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-555,REST,acm-services/acm-service-users,inbound,HTTP no body
+IF-556,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-557,REST,acm-services/acm-service-users,inbound,HTTP no body
+IF-558,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-559,REST,acm-services/acm-service-users,inbound,HTTP no body
+IF-560,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-561,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-562,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-563,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-564,REST,acm-services/acm-service-users,inbound,HTTP no body
+IF-565,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-566,REST,acm-services/acm-service-users,inbound,HTTP no body
+IF-567,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-568,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-569,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-570,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-571,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-572,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-573,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-574,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-575,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-576,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-577,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-578,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-579,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-580,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-581,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-582,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-583,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-584,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-585,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-586,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-587,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-588,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-589,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-590,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-591,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-592,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-593,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-594,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-595,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-596,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-597,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-598,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-599,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-600,REST,acm-services/acm-service-users,inbound,HTTP value
+IF-601,REST,acm-services/acm-service-zylab-integration,inbound,HTTP value
+IF-602,REST,acm-services/acm-service-zylab-integration,inbound,HTTP no body
+IF-603,REST,acm-standard-applications/acm-foia,inbound,HTTP value
+IF-604,REST,acm-standard-applications/acm-foia,inbound,HTTP value
+IF-605,REST,acm-standard-applications/acm-foia,inbound,HTTP value
+IF-606,REST,acm-standard-applications/acm-foia,inbound,HTTP value
+IF-607,REST,acm-standard-applications/acm-foia,inbound,HTTP no body
+IF-608,REST,acm-standard-applications/acm-foia,inbound,HTTP value
+IF-609,REST,acm-standard-applications/acm-foia,inbound,HTTP value
+IF-610,REST,acm-standard-applications/acm-foia,inbound,HTTP value
+IF-611,REST,acm-standard-applications/acm-foia,inbound,HTTP no body
+IF-612,REST,acm-standard-applications/acm-foia,inbound,HTTP no body
+IF-613,REST,acm-standard-applications/acm-foia,inbound,HTTP value
+IF-614,REST,acm-standard-applications/acm-foia,inbound,HTTP value
+IF-615,REST,acm-standard-applications/acm-foia,inbound,HTTP no body
+IF-616,REST,acm-standard-applications/acm-foia,inbound,HTTP value
+IF-617,REST,acm-standard-applications/acm-foia,inbound,HTTP value
+IF-618,REST,acm-standard-applications/acm-foia,inbound,HTTP value
+IF-619,REST,acm-standard-applications/acm-foia,inbound,HTTP value
+IF-620,REST,acm-standard-applications/acm-foia,inbound,HTTP no body
+IF-621,REST,acm-standard-applications/acm-foia,inbound,HTTP value
+IF-622,REST,acm-standard-applications/acm-foia,inbound,HTTP value
+IF-623,REST,acm-standard-applications/acm-foia,inbound,HTTP value
+IF-624,REST,acm-standard-applications/acm-foia,inbound,HTTP value
+IF-625,REST,acm-standard-applications/acm-foia,inbound,HTTP value
+IF-626,REST,acm-standard-applications/acm-foia,inbound,HTTP value
+IF-627,REST,acm-standard-applications/acm-foia,inbound,HTTP no body
+IF-628,REST,acm-standard-applications/acm-foia,inbound,HTTP no body
+IF-629,REST,acm-standard-applications/acm-foia,inbound,HTTP value
+IF-630,REST,acm-standard-applications/acm-foia,inbound,HTTP value
+IF-631,REST,acm-standard-applications/acm-foia,inbound,HTTP value
+IF-632,REST,acm-standard-applications/acm-foia,inbound,HTTP no body
+IF-633,REST,acm-standard-applications/acm-foia,inbound,HTTP value
+IF-634,REST,acm-standard-applications/acm-foia,inbound,HTTP value
+IF-635,REST,acm-standard-applications/acm-foia,inbound,HTTP value
+IF-636,REST,acm-standard-applications/acm-foia,inbound,HTTP value
+IF-637,REST,acm-standard-applications/acm-foia,inbound,HTTP no body
+IF-638,REST,acm-standard-applications/acm-foia,inbound,HTTP no body
+IF-639,REST,acm-standard-applications/acm-foia,inbound,HTTP value
+IF-640,REST,acm-standard-applications/acm-foia,inbound,HTTP no body
+IF-641,REST,acm-standard-applications/acm-privacy,inbound,HTTP value
+IF-642,REST,acm-standard-applications/acm-privacy,inbound,HTTP value
+IF-643,REST,acm-standard-applications/acm-privacy,inbound,HTTP value
+IF-644,REST,acm-standard-applications/acm-privacy,inbound,HTTP value
+IF-645,REST,acm-standard-applications/acm-privacy,inbound,HTTP value
+IF-646,REST,acm-standard-applications/acm-privacy,inbound,HTTP value
+IF-647,REST,acm-standard-applications/acm-privacy,inbound,HTTP no body
+IF-648,REST,acm-standard-applications/acm-privacy,inbound,HTTP value
+IF-649,REST,acm-standard-applications/acm-privacy,inbound,HTTP value
+IF-650,REST,acm-standard-applications/acm-privacy,inbound,HTTP value
+IF-651,REST,acm-standard-applications/acm-privacy,inbound,HTTP value
+IF-652,REST,acm-standard-applications/acm-privacy,inbound,HTTP value
+IF-653,REST,acm-standard-applications/acm-privacy,inbound,HTTP value
+IF-654,REST,acm-standard-applications/acm-privacy,inbound,HTTP value
+IF-655,REST,acm-standard-applications/acm-privacy,inbound,HTTP value
+IF-656,REST,acm-standard-applications/acm-privacy,inbound,HTTP value
+IF-657,REST,acm-standard-applications/acm-privacy,inbound,HTTP no body
+IF-658,REST,acm-standard-applications/acm-privacy,inbound,HTTP no body
+IF-659,REST,acm-standard-applications/acm-privacy,inbound,HTTP value
+IF-660,REST,acm-standard-applications/acm-privacy,inbound,HTTP no body
+IF-661,REST,acm-standard-applications/acm-privacy,inbound,HTTP no body
+IF-662,REST,acm-standard-applications/acm-privacy,inbound,HTTP value
+IF-663,REST,acm-standard-applications/acm-privacy,inbound,HTTP no body
+IF-664,directory/SSO,acm-services/acm-service-login,inbound,Kerberos (inventory)
+IF-665,directory/SSO,acm-services/acm-service-login,inbound,Okta MFA (inventory)
+IF-666,directory/SSO,acm-services/acm-service-login,inbound,OpenID Connect (inventory)
+IF-667,directory/SSO,acm-services/acm-service-login,inbound,SAML (inventory)
+IF-668,directory/SSO,acm-services/acm-service-users,outbound,LDAP (inventory)
+IF-669,directory/SSO,acm-web,inbound,LDAP (inventory)
+IF-670,email,acm-plugins/acm-default-plugins/acm-case-file-plugin,inbound,IMAPS / Spring Integration (inventory)
+IF-671,email,acm-plugins/acm-default-plugins/acm-case-file-plugin,inbound,IMAPS / Spring Integration (inventory)
+IF-672,email,acm-plugins/acm-default-plugins/acm-complaint-plugin,inbound,IMAPS / Spring Integration (inventory)
+IF-673,email,acm-plugins/acm-default-plugins/acm-complaint-plugin,inbound,IMAPS / Spring Integration (inventory)
+IF-674,email,acm-services/acm-service-email,outbound,Exchange Web Services (inventory)
+IF-675,email,acm-services/acm-service-email,inbound,IMAPS / Spring Integration (inventory)
+IF-676,email,acm-services/acm-service-email-smtp,outbound,SMTP / SMTPS (inventory)
+IF-677,email,acm-tool-integrations/acm-email,inbound,IMAPS / Spring Integration (inventory)
+IF-678,messaging,acm-services/acm-service-ecm,outbound,JMS topic (not resolved)
+IF-679,messaging,acm-services/acm-service-ecm,inbound,JMS queue
+IF-680,messaging,acm-services/acm-service-ecm,outbound,JMS queue
+IF-681,messaging,acm-services/acm-service-zylab-integration,outbound,JMS queue
+IF-682,messaging,acm-services/acm-service-zylab-integration,inbound,JMS queue
+IF-683,messaging,acm-standard-applications/acm-foia,outbound,JMS queue (not resolved)
+IF-684,messaging,acm-standard-applications/acm-foia,outbound,JMS queue (not resolved)
+IF-685,messaging,acm-standard-applications/acm-foia,inbound,JMS queue (not resolved)
+IF-686,messaging,acm-standard-applications/acm-privacy,outbound,JMS queue (not resolved)
+IF-687,messaging,acm-standard-applications/acm-privacy,outbound,JMS queue (not resolved)
+IF-688,messaging,acm-standard-applications/acm-privacy,inbound,JMS queue (not resolved)
+IF-689,messaging,acm-tool-integrations/acm-configuration,inbound,JMS topic
+IF-690,messaging,acm-tool-integrations/acm-configuration,inbound,JMS topic
+IF-691,messaging,acm-tool-integrations/acm-configuration,inbound,JMS topic
+IF-692,messaging,acm-tool-integrations/acm-configuration,inbound,JMS topic
+IF-693,messaging,acm-tool-integrations/acm-configuration,inbound,JMS topic
+IF-694,messaging,acm-tool-integrations/acm-drools-rule-monitor,inbound,JMS topic
+IF-695,repository/content,acm-plugins/acm-default-plugins/acm-complaint-plugin,inbound,File drop / batch XML (inventory)
+IF-696,repository/content,acm-plugins/acm-extra-plugins/acm-alfresco-rma-integration,outbound,Alfresco records services (inventory)
+IF-697,repository/content,acm-services/acm-service-ecm,outbound,CMIS / Camel (inventory)
+IF-698,repository/content,acm-services/acm-service-ecm,outbound,File drop / PDF conversion (inventory)
+IF-699,repository/content,acm-services/acm-service-form-configuration,outbound,HTTP(S) / Frevvo (inventory)
+IF-700,repository/content,acm-services/acm-service-ms-outlook-integration,outbound,Exchange Web Services (inventory)
+IF-701,repository/content,acm-services/acm-service-webdav,inbound,WebDAV / Milton (inventory)
+IF-702,repository/content,acm-tool-integrations/acm-ephesoft,inbound,Watched folder / converted PDF (inventory)
+IF-703,search indexing,acm-services/acm-service-ecm,internal,JMS queue
+IF-704,search indexing,acm-services/acm-service-search,outbound,JMS queue
+IF-705,search indexing,acm-services/acm-service-search,outbound,JMS queue
+IF-706,search indexing,acm-services/acm-service-search,internal,JMS queue

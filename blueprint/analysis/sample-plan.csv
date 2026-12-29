@@ -1,0 +1,66 @@
+work_package,area,tier,backlog_item,depends_on,size_class,sequence_step
+WP-01,Proof slice,T1,"BL-001 Complaint list: table, minimum read role, record read rule, list resource, page",none,S,1
+WP-01,Proof slice,T1,"BL-002 Complaint detail: resource and page, with related records from the fixture",BL-001,S,1
+WP-02,Remaining read-only functions,T1,BL-003 Lookup by number,BL-002,XL,1
+WP-02,Remaining read-only functions,T1,BL-004 Complaints by user and by assigned user,BL-001,XL,1
+WP-02,Remaining read-only functions,T1,BL-005 Priority and type lookups,BL-001,XL,1
+WP-02,Remaining read-only functions,T1,"BL-006 List filters, sorting and paging",BL-001,XL,1
+WP-02,Remaining read-only functions,T1,BL-007 Reference search grid,BL-001,XL,1
+WP-02,Remaining read-only functions,T1,"BL-008 People, organization and address views",BL-002,XL,1
+WP-02,Remaining read-only functions,T1,BL-009 Participant view,BL-002,XL,1
+WP-02,Remaining read-only functions,T1,BL-010 Document view and download,BL-002,XL,1
+WP-02,Remaining read-only functions,T1,BL-011 Note and tag views,BL-002,XL,1
+WP-02,Remaining read-only functions,T1,BL-012 Task and history views,BL-002,XL,1
+WP-02,Remaining read-only functions,T1,BL-013 Reference view,BL-002,XL,1
+WP-02,Remaining read-only functions,T1,BL-014 Timesheet and costsheet views,BL-002,XL,1
+WP-02,Remaining read-only functions,T1,BL-015 Billing item and invoice views,BL-002,XL,1
+WP-02,Remaining read-only functions,T1,"BL-016 Dashboard widgets, time-interval search and reports",BL-001,XL,1
+WP-02,Remaining read-only functions,T1,"BL-017 Approval status views: current, future and past tasks, approver lookup",BL-002,XL,1
+WP-02,Remaining read-only functions,T1,"BL-050 View the complaint calendar, events and event attachments",BL-002,XL,1
+WP-02,Remaining read-only functions,T1,BL-051 Read the user's complaint subscription status,BL-002,XL,1
+WP-02,Remaining read-only functions,T1,"BL-052 Read complaint status, frequency, disposition and geographic lookups",BL-005,XL,1
+WP-03,Intake and maintenance,T2,BL-018 Save a new complaint,BL-002;BL-005,L,1
+WP-03,Intake and maintenance,T2,"BL-019 Save changes to a complaint, with its record lock",BL-018,L,1
+WP-03,Intake and maintenance,T2,BL-020 Claim and unclaim,BL-019,L,1
+WP-03,Intake and maintenance,T2,BL-021 Restrict a complaint,BL-019,L,1
+WP-03,Intake and maintenance,T2,BL-022 Subscribe and unsubscribe,BL-018,L,1
+WP-03,Intake and maintenance,T2,BL-060 Save the close-request record,BL-018,L,1
+WP-04,Related records,T2,"BL-023 Maintain people, organizations and addresses",BL-018,XL,1
+WP-04,Related records,T2,BL-024 Maintain participants,BL-018,XL,1
+WP-04,Related records,T2,BL-025 Maintain documents and versions,BL-018,XL,1
+WP-04,Related records,T2,"BL-026 Maintain notes, tags and references",BL-018,XL,1
+WP-04,Related records,T2,BL-027 Maintain timesheet and costsheet links,BL-018,XL,1
+WP-04,Related records,T2,BL-028 Add billing items,BL-018,XL,1
+WP-04,Related records,T2,BL-029 Create a letter from a template,BL-025,XL,1
+WP-04,Related records,T2,BL-053 Create a complaint invoice record,BL-028,XL,1
+WP-04,Related records,T2,BL-054 Add and remove ad hoc complaint task records,BL-018;BL-025,XL,1
+WP-05,Record rules and event effects,T3,BL-030 Number and default values,BL-018,XL,1
+WP-05,Record rules and event effects,T3,BL-031 Document location for each complaint,BL-025;BL-030,XL,1
+WP-05,Record rules and event effects,T3,BL-032 Full role and participant access rules,BL-024,XL,1
+WP-05,Record rules and event effects,T3,BL-033 Generated complaint document,BL-031,XL,1
+WP-05,Record rules and event effects,T3,BL-034 Change history and audit trail,BL-019,XL,1
+WP-05,Record rules and event effects,T3,"BL-035 Assignment record, and the events that record writes publish",BL-019;BL-022;BL-023;BL-024;BL-025;BL-026;BL-028;BL-029;BL-053;BL-054;BL-064,XL,1
+WP-05,Record rules and event effects,T3,"BL-058 Queue notifications on complaint status, priority or participant changes",BL-034;BL-035,XL,1
+WP-05,Record rules and event effects,T3,BL-064 Run the billing rule on invoice creation,BL-053,XL,1
+WP-06,Review and approval routing,T3,BL-036 Complaint review flow,BL-032,L,1
+WP-06,Review and approval routing,T3,"BL-037 Approval routing: start, withdraw, reorder",BL-017;BL-036,L,1
+WP-06,Review and approval routing,T3,BL-055 Complete a complaint approval task with a selected outcome,BL-037,L,1
+WP-06,Review and approval routing,T3,BL-061 Start review for selected or newly uploaded complaint documents,BL-025;BL-032,L,1
+WP-07,Closure,T3,BL-038 Close-request checks and pre-save status flag,BL-032,XL,1
+WP-07,Closure,T3,BL-039 Close-request review,BL-038;BL-065,XL,1
+WP-07,Closure,T3,"BL-040 Disposition: close, open a case, add to a case, refer",BL-023;BL-039;BL-049,XL,1
+WP-07,Closure,T3,BL-059 Generate the native close-request document,BL-031;BL-038;BL-060,XL,1
+WP-07,Closure,T3,BL-065 Apply the close-request status after save,BL-035;BL-059,XL,1
+WP-08,Interfaces,T3,BL-041 Mail filed to an existing complaint,BL-031,XL,1
+WP-08,Interfaces,T3,BL-042 New complaint from mail,BL-030,XL,1
+WP-08,Interfaces,T3,BL-043 Complaints from a scanned batch,BL-030;BL-031,XL,1
+WP-08,Interfaces,T3,"BL-044 Calendar folder: create, update, remove",BL-024;BL-035,XL,1
+WP-08,Interfaces,T3,BL-045 Generate and mail an invoice,BL-028;BL-033;BL-035,XL,1
+WP-08,Interfaces,T3,BL-046 Other mail sent from a complaint,BL-019,XL,1
+WP-08,Interfaces,T3,BL-047 Records filing on folder creation and closure,BL-040;BL-049,XL,1
+WP-08,Interfaces,T3,BL-048 Native replacement for the Frevvo create and close forms,BL-018;BL-038,XL,1
+WP-08,Interfaces,T3,"BL-056 Create, update and delete complaint calendar events",BL-044;BL-050,XL,1
+WP-08,Interfaces,T3,BL-057 Project complaint records and access changes into search,BL-032;BL-035,XL,1
+WP-08,Interfaces,T3,BL-062 Declare complaint files and folders as records,BL-025;BL-032,XL,1
+WP-08,Interfaces,T3,BL-063 Edit complaint documents through WebDAV,BL-025;BL-032,XL,1
+WP-09,Live bridge,T3,BL-049 Live bridge to modules ArkCase still serves,BL-002,S,1
