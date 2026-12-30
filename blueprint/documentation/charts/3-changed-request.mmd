@@ -43,7 +43,7 @@ flowchart TB
     access["ComplaintAccess<br/>Read role and record read rule"]
     service["ComplaintService<br/>Reads the complaint table and uses<br/>recorded fixtures for related data."]
     replay["ServiceNow replay capture<br/>Request, response and case state<br/>before and after the read"]
-    compare["Planned PS-01 comparison<br/>Normalizes corresponding returned<br/>complaint and related-record IDs<br/>through the same typed map<br/>before comparing fields. See<br/>Requirements and acceptance,<br/>Functional parity matrix."]
+    compare["Planned PS-01 comparison<br/>Normalizes corresponding returned<br/>complaint and related-record IDs<br/>through the same typed map<br/>before comparing fields.<br/>Requirements and acceptance,<br/>Functional parity matrix, defines it."]
     difference["PC-012: Intended difference<br/>ArkCase: 500; planned ServiceNow: 404<br/>Not a replay result"]
 
     caller --> current --> database --> record --> harness
