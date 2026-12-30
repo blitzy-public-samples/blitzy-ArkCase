@@ -533,7 +533,7 @@ Each gate connects a release to the evidence needed for the next decision. The p
 
 **Release order.** The delivery team installs the required platform plugins first on each instance, then promotes the scoped application as one release. The application has no dependent application of its own. An update set follows and carries only the records that cannot live in the application, such as global settings.
 
-Production approval and customer sign-off are acceptance records, not dependencies in the changed-code schedule. Both are recorded under Requirements and acceptance, Acceptance criteria you sign off on.
+Production approval and customer sign-off are acceptance records, not dependencies in the codebase schedule. Both are recorded under Requirements and acceptance, Acceptance criteria you sign off on.
 
 | Phase | Entry gate | Exit gate | Closing evidence |
 | --- | --- | --- | --- |
@@ -581,71 +581,73 @@ M-01 and S-01 are prerequisites before step 1 with no computed step.
 | Data | Conditional | Conditional | Milestone |  | M-06 (step 3) |
 | Retirement of ArkCase |  |  |  | Milestone | M-07, M-08 (step 4) |
 
-S-01 records current behavior before step 1. Within step 1, S-02 closes PS-01, S-03 closes the remaining reads, and S-04 closes the remainder with a role check. M-05 to M-08 show gate order, not computed finishes. Step 4 does not date live retirement. Program milestone exits are defined in Implementation plan, Blitzy delivery roadmap.
+S-01 records current behavior before step 1. Within step 1, S-02 closes PS-01, S-03 closes the remaining reads, and S-04 closes the remainder with a role check. Gate order fixes the steps for M-05 to M-08; their estimated finishes are in Implementation plan, Blitzy delivery roadmap. Step 4 does not date live retirement. Program milestone exits are defined in Implementation plan, Blitzy delivery roadmap.
 
 ## Codebase boundary and benchmark
 
-Without Blitzy and With Blitzy estimate schedules and person-hours for moving ArkCase's Java/Spring back end and JavaScript front end to one ServiceNow scoped application. Both cover full module translation, static code and configuration extraction, target table and access-control normalization, and platform primitive replacement (server scripts, flows, user interface). Both automate dual-execution parity on the target branch, excluding ServiceNow provisioning, licensing, security authorization, penetration testing, user acceptance gates, live cutovers and hosting.
+Planning estimates for schedules and person-hours cover moving ArkCase's Java/Spring back end and JavaScript front end to one ServiceNow scoped application. Without Blitzy and With Blitzy cover the same codebase scope and automate dual-execution parity on the target branch.
 
 | Constraint or benchmark | Specification and extrapolation implication |
 | --- | --- |
 | Codebase and data estate | The [module size inventory](../analysis/size-by-module.csv) counts 143 modules, 5,977 source files and 646,571 nonblank lines. Database branches declare 199 table names and 2,080 columns; the repository defines two content types. Declared counts do not establish the deployed schema. |
-| Blitzy benchmark | The `x_casemgmt` proof of concept covers cases, tasks, parties, access, portal and dashboards. Six named owners and two dashboard and reporting proxies represent its scope: 844 files and 97,421 lines. Their coverage is inferred. The planning slice uses 15 calendar days: 2 for reverse engineering, 8 for target code and 5 for platform build and parity. The record has ~833 person-hours total, of which ~783 are complete and ~50 remain. Using total and open work as approach rates gives ~783 saved (94%) on sized hours only. The benchmark is not PS-01. |
+| Blitzy benchmark | The `x_casemgmt` proof of concept covers cases, tasks, parties, access, portal and dashboards. Six named owners and two dashboard and reporting proxies represent its scope: 844 files and 97,421 lines. Their coverage is inferred. The planning slice uses 15 calendar days: 2 for reverse engineering, 8 for target code and 5 for platform build and parity. The record has ~833 person-hours total, of which ~783 are complete and ~50 remain. Using total and open work as approach rates gives ~783 saved (94%) on translation hours only. The benchmark is not PS-01. |
 | Target technical stack | Extensions of platform case and task tables, unlike the benchmark's stand-alone tables (ADR-002). Script Includes, Business Rules, Flow Designer flows, Scripted REST APIs, UI Builder or Service Portal, and ATF tests. |
 | Pure codebase scope boundary | Included: static code and configuration extraction, target table and access-control normalization, and platform primitive replacement (server scripts, flows, user interface). Also included: full module translation and automated dual-execution parity on the target application branch. Excluded: ServiceNow instance provisioning and licensing, security authorization and penetration testing, user acceptance gates, live cutovers and hosting. |
-| Rate and velocity basis | Calendar offsets follow assumed autonomous build throughput, automated platform build and parity closure, and automated harness execution. The benchmark records no elapsed time. |
+| Rate and velocity basis | The benchmark calendar reflects autonomous build throughput, automated platform build and parity closure, and automated harness execution. The benchmark records no elapsed time. |
+
+**Basis note.** Planning assumptions allow 40 engineer hours per engineer per week and use 4.33 weeks per month. Without Blitzy, teams of 3, 5, 10 and 6 cover P1 to P4 respectively, with parallel pods in P3. With Blitzy, each phase uses a team of 3. Translation runs within the benchmark calendar, with fixed work alongside it. Fixed work does not compress like translation. Fixed hours and durations are planning estimates.
 
 ## Traditional delivery roadmap
 
-A competent integrator uses artificial intelligence (AI) tools that apply learned patterns to suggest code and help engineers interpret source. Custom static-analysis scripts, general-purpose large language models and developer copilots speed delivery of the same scope to the same standard. Duration: **to be verified**; **~6,700 sized person-hours** plus fixed work to be verified.
+Without Blitzy, the estimate is **7.4 to 9.6 months** and **~9,700 to 11,800 person-hours**. A competent integrator uses artificial intelligence (AI) and custom static-analysis scripts to meet the same standard. AI tools include general-purpose large language models and developer copilots.
 
 Three bottlenecks dominate:
 
-- **Assisted schema and workflow extraction (span: to be verified; effort: to be verified):** Extraction traces Spring wiring and process definitions without whole-repository dependency graph closure.
-- **Complaints fidelity correction (span: to be verified; ~850 sized person-hours):** Engineers hand-correct first-pass ServiceNow scripts and flows that fail recorded cases.
-- **Remaining module translation (P3 and P4 span: to be verified; ~5,850 sized P3 person-hours):** Parallel pods translate batches and triage replay mismatches. P4 effort: to be verified.
+- **Assisted schema and workflow extraction (5.0 to 8.3 weeks; ~600 to 1,000 person-hours):** Engineers trace Spring wiring and process definitions without whole-repository dependency graph closure.
+- **Complaints fidelity correction (6.3 to 7.8 weeks; ~1,250 to 1,550 person-hours):** Engineers hand-correct first-pass ServiceNow scripts and flows that fail recorded cases.
+- **Remaining module translation (P3: 4.1 to 4.5 months, ~7,050 to 7,850 person-hours; P4: 3.3 to 5.8 weeks, ~800 to 1,400 person-hours):** Parallel pods translate batches and triage replay mismatches.
 
 ### Phased codebase schedule and sizing, Without Blitzy
 
-| Codebase phase | Timeline | Person-hours | Pure codebase engineering deliverable |
+| Codebase phase | Timeline (estimate) | Person-hours (estimate) | Pure codebase engineering deliverable |
 | --- | --- | ---: | --- |
-| P1 Discovery and target platform design | to be verified (*elapsed months: to be verified*) | to be verified | System catalog and platform approach, M-01 |
-| P2 Core platform foundation and Complaints app | to be verified (*elapsed months: to be verified*) | ~850 plus fixed work to be verified | Foundation, proof slice and complete Complaints code, M-02 and M-03 |
-| P3 Domain waves and later modules | to be verified (*elapsed months: to be verified*) | ~5,850 plus fixed work to be verified | Domain translation; roles, integrations, notifications and reporting (caller clearance, passing AC-13 checks, promotion exit); data tooling and test reconciliation, M-04 to M-06 |
-| P4 Automated parity and data tooling | to be verified (*elapsed months: to be verified*) | to be verified | Data tooling verification; passing whole-system parity (M-07); confirmed codebase cutover readiness (M-08) |
-| **Total** | **to be verified** (*elapsed months: to be verified*) | **~6,700 plus fixed work to be verified** | **First project M-03: to be verified; cutover readiness M-08: to be verified** |
+| P1 Discovery and target platform design | 5.0 to 8.3 weeks (*cumulative: 5.0 to 8.3 weeks*) | ~600 to 1,000 | System catalog and platform approach, M-01 |
+| P2 Core platform foundation and Complaints app | 6.3 to 7.8 weeks (*cumulative: 2.6 to 3.7 months*) | ~1,250 to 1,550 | Foundation, proof slice and complete Complaints code, M-02 and M-03 |
+| P3 Domain waves and later modules | 4.1 to 4.5 months (*cumulative: 6.7 to 8.2 months*) | ~7,050 to 7,850 | Domain translation; roles, integrations, notifications and reporting (caller clearance, passing AC-13 checks, promotion exit); data tooling and test reconciliation, M-04 to M-06 |
+| P4 Automated parity and data tooling | 3.3 to 5.8 weeks (*cumulative: 7.4 to 9.6 months*) | ~800 to 1,400 | Data tooling verification; passing whole-system parity (M-07); confirmed codebase cutover readiness (M-08) |
+| **Total** | **7.4 to 9.6 months** (*cumulative: 7.4 to 9.6 months*) | **~9,700 to 11,800** | **First project M-03: 2.6 to 3.7 months; cutover readiness M-08: 7.4 to 9.6 months** |
 
 **Data and content phase.** Each module enters separately after its code phase passes, with that release on test and passing ATF. The data release must meet its own promotion exit (Implementation plan, Implementation sequencing). Exit requires accepted tooling and a report reconciling record, field and attachment counts and checksums on test data. Attachment checks need repository content; live migration and cutover are excluded.
 
 ## Blitzy delivery roadmap
 
-Benchmark extrapolation projects codebase speed without non-code gates; changed-code offsets omit P1 and pre-slice foundation (environment setup, case/task tables, access roles, recorded behavior). Both move every later finish, including M-02; their durations and the notice-to-proceed finish are to be verified.
+The With Blitzy roadmap estimates codebase effort and duration across four sequential phases from notice to proceed. Estimates include discovery and the platform foundation.
 
-- **Direct extrapolation of the benchmark (15 planning days; ~783 person-hours saved on sized work):** Slice: 97,421 lines, 844 files. Stages: **2 days of reverse engineering**, **8 days of target code completion**, **5 days of platform build and parity closure**. Sized reduction: **94%**, from ~833 to ~50 person-hours.
-- **Full Complaints (Week 2.1; Month 0.5 cumulative on the changed-code clock):** A verification pod accompanies autonomous translation of 15,104 lines (one slice). **Day 15 is the upper bound only if the three serial test ATF and harness gates fit.** Package savings: ~800 sized person-hours.
-- **Full estate (Months 0.5 to 1.5 for the later waves; finish past M-04: to be verified):** Four pipelines translate the remaining 631,467 lines as seven equivalents over two 15-day cycles. Allocation uses line shares and largest fractions. Cycle 1 runs equivalents from Waves 1, 2 and 3 (one, two and one, respectively). Cycle 2 runs the other Wave 3 equivalent and two from Wave 4, leaving one pipeline free. **Nominal M-04: Day 45, subject to the gates. M-08: to be verified. Sized work: ~400 against ~6,700 person-hours, saving ~6,300 (94%); fixed work to be verified.**
+- **Direct extrapolation of the benchmark (15 planning days; ~783 person-hours saved):** Slice: 97,421 lines, 844 files. Stages: **2 days of reverse engineering**, **8 days of target code completion**, **5 days of platform build and parity closure**. From ~833 to ~50 person-hours, the reduction is **94%** on translation hours only.
+- **Full Complaints (M-03: 3.1 to 4.5 weeks):** A verification pod accompanies autonomous translation of 15,104 lines (one slice). Estimated savings: 8.1 to 11.6 weeks and ~1,530 to 1,960 person-hours. The P2 estimate assumes all three serial gate runs fit the last benchmark stage. Gate lengths and fit remain to be verified.
+- **Full estate (M-08: 9.1 to 12.1 weeks):** Four pipelines translate the remaining 631,467 lines as seven equivalents over two 15-day cycles. Line shares allocate equivalents. Cycle 1 runs one from Wave 1, two from Wave 2 and one from Wave 3. Cycle 2 runs the last Wave 3 equivalent and two from Wave 4, leaving one pipeline free. **M-04: 7.4 to 8.8 weeks. ~1,170 to 1,840 versus ~9,700 to 11,800 person-hours; ~8,530 to 9,960 saved.** Estimated time saved: 5.3 to 6.8 months.
 
 ### Phased codebase schedule and sizing, With Blitzy
 
-| Codebase phase | Timeline | Person-hours | Autonomous codebase execution and verification |
+| Codebase phase | Timeline (estimate) | Person-hours (estimate) | Autonomous codebase execution and verification |
 | --- | --- | ---: | --- |
-| P1 Discovery and target platform design | to be verified, before changed-code work (*elapsed months: to be verified*) | to be verified | System catalog and target approach, M-01 |
-| P2 Core platform foundation and Complaints app | Day 0 to Day 15 (Weeks 0 to 2.1), conditional on the serial gate runs fitting (*0.5 months for changed code*); foundation duration to be verified | ~50 plus fixed work to be verified | Complaints translation and closure of all three gates in order, M-02 and M-03 |
-| P3 Domain waves and later modules | Nominal wave translation only: Weeks 2.1 to 6.4, with work on Days 16 to 45 (*1.0 months*). Actual wave span and full P3 finish: to be verified. | ~350 plus fixed work to be verified | Wave translation and completed changes to roles, integrations, notifications and reporting (caller clearance, passing AC-13 checks, promotion exit). Data tooling and test-data reconciliation, M-04 to M-06 |
-| P4 Automated parity and data tooling | to be verified (*elapsed months: to be verified*) | to be verified | Data tooling verification; passing whole-system parity (M-07); confirmed codebase cutover readiness (M-08) |
-| **Total** | **to be verified** (*elapsed months: to be verified*) | **~400 plus fixed work to be verified** | **M-03: conditional Day 15 upper bound; M-08: to be verified; ~6,300 person-hours saved (94%) on sized work only** |
+| P1 Discovery and target platform design | 1.0 to 2.0 weeks (*cumulative: 1.0 to 2.0 weeks*) | ~120 to 240 | System catalog and target approach, M-01 |
+| P2 Core platform foundation and Complaints app | 2.1 to 2.5 weeks (*cumulative: 3.1 to 4.5 weeks*) | ~200 to 350 | Foundation, Complaints translation and closure of all three gates in order, M-02 and M-03 |
+| P3 Domain waves and later modules | 4.3 weeks (*cumulative: 7.4 to 8.8 weeks*) | ~650 to 850 | Wave translation and completed changes to roles, integrations, notifications and reporting (caller clearance, passing AC-13 checks, promotion exit). Data tooling and test-data reconciliation, M-04 to M-06 |
+| P4 Automated parity and data tooling | 1.7 to 3.3 weeks (*cumulative: 9.1 to 12.1 weeks*) | ~200 to 400 | Data tooling verification; passing whole-system parity (M-07); confirmed codebase cutover readiness (M-08) |
+| **Total** | **9.1 to 12.1 weeks** (*cumulative: 9.1 to 12.1 weeks*) | **~1,170 to 1,840** | **M-03: 3.1 to 4.5 weeks; M-08: 9.1 to 12.1 weeks; ~8,530 to 9,960 person-hours saved (88% to 84%)** |
 
 **Data and content phase.** Each module enters separately after its code phase passes, with that release on test and passing ATF. The data release must meet its own promotion exit (Implementation plan, Implementation sequencing). Exit requires accepted tooling and a report reconciling record, field and attachment counts and checksums on test data. Attachments need repository content; the schedule excludes live migration and cutover.
 
-P3's offset requires M-03 on test with passing ATF by Day 15. Late wave gates delay M-04 (Implementation plan, Implementation sequencing); M-05 and M-06 remain undated.
+Savings compare low against low and high against high. P2 translation accounts for ~850 Without Blitzy and ~50 With Blitzy; P3 accounts for ~5,850 and ~350 person-hours, respectively. The two 15-day cycles set the P3 duration at both ends. If the first project's gates overrun, dependent finishes move.
 
 ### Program milestones by sequence step
 
-**Milestones.** M-07 follows M-04 and requires M-05 and M-06: whole-system parity needs all callers moved and test data reconciled. Steps do not date P4 completion or live retirement.
+**Milestones.** M-07 follows M-04 and requires M-05 and M-06: whole-system parity needs all callers moved and test data reconciled. Steps indicate gate order, not finish estimates.
 
 M-01 is a prerequisite before step 1 with no computed step.
 
-🟦 Phase span · 🟨 Conditional phase span · 🔶 Program milestone · nominal changed-code grid: each step ≈ 3 weeks; steps 1 to 4 ≈ 2.8 months.
+🟦 Phase span · 🟨 Conditional phase span · 🔶 Program milestone · estimates: each step ≈ 3 weeks; steps 1 to 4 ≈ 12 weeks.
 
 | Phase / step | 1 | 2 | 3 | 4 | Milestone IDs |
 | --- | :---: | :---: | :---: | :---: | --- |
@@ -660,7 +662,7 @@ M-01 is a prerequisite before step 1 with no computed step.
 | Data | 🟨 | 🟨 | 🔶 |  | M-06 (step 3) |
 | Retirement of ArkCase |  |  |  | 🔶 | M-07, M-08 (step 4) |
 
-*Program milestones by sequence step*
+*Program milestones by sequence step (estimates)*
 
 | Phase | Step 1 | Step 2 | Step 3 | Step 4 | Milestones |
 | --- | --- | --- | --- | --- | --- |
@@ -677,74 +679,74 @@ M-01 is a prerequisite before step 1 with no computed step.
 
 ### Milestone catalog
 
-Only With Blitzy shows conditional offsets; actual finishes are to be verified. M-02 to M-08 also require the promotion exit: release on test, passing ATF there and readiness for production promotion (Implementation plan, Implementation sequencing). Cumulative sized savings (person-hours): M-03 ~800, M-04 ~6,300. M-01 and M-02 savings and M-05 to M-08 increments are to be verified.
+Both approaches measure estimated finishes from notice to proceed. M-02 to M-08 require a release on test, passing ATF and readiness for production promotion (Implementation plan, Implementation sequencing). Savings compare low against low and high against high. Estimated savings through M-01 are ~480 to 760 person-hours and through M-02 and M-03 are ~1,530 to 1,960. Through M-04 to M-06 they are ~7,930 to 8,960 person-hours and through M-07 and M-08 they are ~8,530 to 9,960.
 
-| ID | Step | Codebase workstream | With Blitzy | Without Blitzy | Technical codebase exit criterion |
+| ID | Step | Codebase workstream | With Blitzy (estimate) | Without Blitzy (estimate) | Technical codebase exit criterion |
 | --- | --- | --- | --- | --- | --- |
-| M-01 | Before step 1; no computed step | Discovery and target platform design | to be verified | to be verified | Recorded platform approach and current-system catalog. |
-| M-02 | 1 | Foundation application and PS-01 | Day 15 (Week 2.1), from the start of changed-code work; first-slice upper bound only if all three serial gates fit Days 11 to 15 | to be verified | The foundation release reaches test, and all PS-01 cases reach their intended classes. |
-| **M-03** | **1** | **Complaints** | **Day 15 (Week 2.1), from the start of changed-code work; first-slice upper bound only if all three serial gates fit Days 11 to 15** | **to be verified** | **First project complete: all three gates pass in order, with recorded per-item read parity, T2/T3 before-and-after state comparisons and role-based access checks.** |
-| M-04 | 3 | Domain waves 1 to 4 | Day 45 (Week 6.4, Month 1.5 cumulative), from the start of changed-code work; planning offset subject to M-03 and the wave gates | to be verified | Every module in each wave passes its recorded cases. |
-| M-05 | 3 | Cross-cutting: roles, integrations, notifications and reporting | to be verified | to be verified | No ArkCase callers of replaced interfaces; passing tests for all four workstreams (AC-13). |
-| M-06 | 3 | Data and content tooling | to be verified | to be verified | Accepted tooling and reconciled record, field and attachment counts and checksums on test data. |
-| M-07 | 4 | Whole-system parity | to be verified | to be verified | Whole-system parity cases pass after M-04, M-05 and M-06. |
-| **M-08** | **4** | **Codebase cutover readiness** | **to be verified** | **to be verified** | **The codebase is ready for cutover after M-07; live transfer and retirement follow separately.** |
+| M-01 | Before step 1; no computed step | Discovery and target platform design | 1.0 to 2.0 weeks | 5.0 to 8.3 weeks | Recorded platform approach and current-system catalog. |
+| M-02 | 1 | Foundation application and PS-01 | 3.1 to 4.5 weeks | 2.6 to 3.7 months | The foundation release reaches test, and all PS-01 cases reach their intended classes. |
+| **M-03** | **1** | **Complaints** | **3.1 to 4.5 weeks** | **2.6 to 3.7 months** | **First project complete: all three gates pass in order, with recorded per-item read parity, T2/T3 before-and-after state comparisons and role-based access checks.** |
+| M-04 | 3 | Domain waves 1 to 4 | 7.4 to 8.8 weeks | 6.7 to 8.2 months | Every module in each wave passes its recorded cases. |
+| M-05 | 3 | Cross-cutting: roles, integrations, notifications and reporting | 7.4 to 8.8 weeks | 6.7 to 8.2 months | No ArkCase callers of replaced interfaces; passing tests for all four workstreams (AC-13). |
+| M-06 | 3 | Data and content tooling | 7.4 to 8.8 weeks | 6.7 to 8.2 months | Accepted tooling and reconciled record, field and attachment counts and checksums on test data. |
+| M-07 | 4 | Whole-system parity | 9.1 to 12.1 weeks | 7.4 to 9.6 months | Whole-system parity cases pass after M-04, M-05 and M-06. |
+| **M-08** | **4** | **Codebase cutover readiness** | **9.1 to 12.1 weeks** | **7.4 to 9.6 months** | **The codebase is ready for cutover after M-07; live transfer and retirement follow separately.** |
 
 ### Milestone finish comparison
 
-**Pure codebase compression.** M-03 has a conditional Day 15 upper bound With Blitzy and a finish to be verified Without Blitzy. M-08 is to be verified under both.
+**Pure codebase compression.** M-03 takes 2.6 to 3.7 months Without Blitzy and 3.1 to 4.5 weeks With Blitzy. M-08 takes 7.4 to 9.6 months Without Blitzy and 9.1 to 12.1 weeks With Blitzy.
 
-🟧 Without Blitzy · 🟦 With Blitzy · one square per month, rounded up.
+🟧 Without Blitzy · 🟦 With Blitzy · one square per month to the high end, rounded up.
 
-| Milestone and approach | Start of changed-code work to Quarter 1 | Finish |
+| Milestone and approach | Notice to proceed to Quarter 4 | Finish (estimate) |
 | --- | --- | --- |
-| M-01, Without Blitzy |  | to be verified |
-| M-01, With Blitzy |  | to be verified |
-| M-02, Without Blitzy |  | to be verified |
-| M-02, With Blitzy | 🟦 | Day 15 (Week 2.1), from the start of changed-code work; first-slice upper bound only if all three serial gates fit Days 11 to 15 |
-| **M-03, Without Blitzy** |  | **to be verified** |
-| **M-03, With Blitzy** | 🟦 | **Day 15 (Week 2.1), from the start of changed-code work; first-slice upper bound only if all three serial gates fit Days 11 to 15** |
-| M-04, Without Blitzy |  | to be verified |
-| M-04, With Blitzy | 🟦🟦 | Day 45 (Week 6.4, Month 1.5 cumulative), from the start of changed-code work; planning offset subject to M-03 and the wave gates |
-| M-05, Without Blitzy |  | to be verified |
-| M-05, With Blitzy |  | to be verified |
-| M-06, Without Blitzy |  | to be verified |
-| M-06, With Blitzy |  | to be verified |
-| M-07, Without Blitzy |  | to be verified |
-| M-07, With Blitzy |  | to be verified |
-| **M-08, Without Blitzy** |  | **to be verified** |
-| **M-08, With Blitzy** |  | **to be verified** |
+| M-01, Without Blitzy | 🟧🟧 | 5.0 to 8.3 weeks |
+| M-01, With Blitzy | 🟦 | 1.0 to 2.0 weeks |
+| M-02, Without Blitzy | 🟧🟧🟧🟧 | 2.6 to 3.7 months |
+| M-02, With Blitzy | 🟦🟦 | 3.1 to 4.5 weeks |
+| **M-03, Without Blitzy** | 🟧🟧🟧🟧 | **2.6 to 3.7 months** |
+| **M-03, With Blitzy** | 🟦🟦 | **3.1 to 4.5 weeks** |
+| M-04, Without Blitzy | 🟧🟧🟧🟧🟧🟧🟧🟧🟧 | 6.7 to 8.2 months |
+| M-04, With Blitzy | 🟦🟦🟦 | 7.4 to 8.8 weeks |
+| M-05, Without Blitzy | 🟧🟧🟧🟧🟧🟧🟧🟧🟧 | 6.7 to 8.2 months |
+| M-05, With Blitzy | 🟦🟦🟦 | 7.4 to 8.8 weeks |
+| M-06, Without Blitzy | 🟧🟧🟧🟧🟧🟧🟧🟧🟧 | 6.7 to 8.2 months |
+| M-06, With Blitzy | 🟦🟦🟦 | 7.4 to 8.8 weeks |
+| M-07, Without Blitzy | 🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧 | 7.4 to 9.6 months |
+| M-07, With Blitzy | 🟦🟦🟦 | 9.1 to 12.1 weeks |
+| **M-08, Without Blitzy** | 🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧 | **7.4 to 9.6 months** |
+| **M-08, With Blitzy** | 🟦🟦🟦 | **9.1 to 12.1 weeks** |
 
-*Milestone finish comparison*
+*Milestone finish comparison (estimates)*
 
-| Milestone | Step | Approach | Finish |
+| Milestone | Step | Approach | Finish (estimate) |
 | --- | --- | --- | --- |
-| M-01 | Before step 1; no computed step | Without Blitzy | to be verified |
-| M-01 | Before step 1; no computed step | With Blitzy | to be verified |
-| M-02 | 1 | Without Blitzy | to be verified |
-| M-02 | 1 | With Blitzy | Day 15 (Week 2.1), from the start of changed-code work; first-slice upper bound only if all three serial gates fit Days 11 to 15 |
-| **M-03** | **1** | **Without Blitzy** | **to be verified** |
-| **M-03** | **1** | **With Blitzy** | **Day 15 (Week 2.1), from the start of changed-code work; first-slice upper bound only if all three serial gates fit Days 11 to 15** |
-| M-04 | 3 | Without Blitzy | to be verified |
-| M-04 | 3 | With Blitzy | Day 45 (Week 6.4, Month 1.5 cumulative), from the start of changed-code work; planning offset subject to M-03 and the wave gates |
-| M-05 | 3 | Without Blitzy | to be verified |
-| M-05 | 3 | With Blitzy | to be verified |
-| M-06 | 3 | Without Blitzy | to be verified |
-| M-06 | 3 | With Blitzy | to be verified |
-| M-07 | 4 | Without Blitzy | to be verified |
-| M-07 | 4 | With Blitzy | to be verified |
-| **M-08** | **4** | **Without Blitzy** | **to be verified** |
-| **M-08** | **4** | **With Blitzy** | **to be verified** |
+| M-01 | Before step 1; no computed step | Without Blitzy | 5.0 to 8.3 weeks |
+| M-01 | Before step 1; no computed step | With Blitzy | 1.0 to 2.0 weeks |
+| M-02 | 1 | Without Blitzy | 2.6 to 3.7 months |
+| M-02 | 1 | With Blitzy | 3.1 to 4.5 weeks |
+| **M-03** | **1** | **Without Blitzy** | **2.6 to 3.7 months** |
+| **M-03** | **1** | **With Blitzy** | **3.1 to 4.5 weeks** |
+| M-04 | 3 | Without Blitzy | 6.7 to 8.2 months |
+| M-04 | 3 | With Blitzy | 7.4 to 8.8 weeks |
+| M-05 | 3 | Without Blitzy | 6.7 to 8.2 months |
+| M-05 | 3 | With Blitzy | 7.4 to 8.8 weeks |
+| M-06 | 3 | Without Blitzy | 6.7 to 8.2 months |
+| M-06 | 3 | With Blitzy | 7.4 to 8.8 weeks |
+| M-07 | 4 | Without Blitzy | 7.4 to 9.6 months |
+| M-07 | 4 | With Blitzy | 9.1 to 12.1 weeks |
+| **M-08** | **4** | **Without Blitzy** | **7.4 to 9.6 months** |
+| **M-08** | **4** | **With Blitzy** | **9.1 to 12.1 weeks** |
 
 ### Person-hours for sized codebase work
 
-Sized translation saves ~6,300 person-hours.
+Estimated savings total ~8,530 to 9,960 person-hours.
 
-**Sized engineering labor (~94% reduction).** ~6,700 Without Blitzy versus ~400 With Blitzy; fixed work: to be verified. Waves 2 to 4 each compare ~1,650 against ~100 person-hours.
+**Sized engineering labor (~88% to 84% reduction, estimate).** ~9,700 to 11,800 Without Blitzy versus ~1,170 to 1,840 With Blitzy. Waves 2 to 4 each compare ~1,650 against ~100 translation person-hours.
 
-🟧 Without Blitzy · 🟦 With Blitzy · each square represents about 500 person-hours; nonzero values round up.
+🟧 Without Blitzy · 🟦 With Blitzy · about 500 person-hours per square to the high end, rounded up.
 
-| Workstream | Sized person-hours | Without Blitzy · With Blitzy |
+| Workstream | Person-hours (estimate) | Without Blitzy · With Blitzy (estimate) |
 | --- | --- | ---: |
 | Complaints, all three passes | 🟧🟧🟦 | ~850 · ~50 |
 | Proof slice |  | to be verified |
@@ -755,18 +757,18 @@ Sized translation saves ~6,300 person-hours.
 | Wave 3 | 🟧🟧🟧🟧🟦 | ~1,650 · ~100 |
 | Wave 4 | 🟧🟧🟧🟧🟦 | ~1,650 · ~100 |
 | Rounding, wave rows to the P3 row | 🟧 | ~50 · 0 |
-| Interfaces |  | to be verified |
-| Recording and expert input |  | to be verified |
-| Technical governance |  | to be verified |
-| Automated parity review |  | to be verified |
-| Data tooling |  | to be verified |
-| Total | 🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟦 | ~6,700 · ~400 plus fixed work to be verified |
+| Interfaces | 🟧🟧🟦 | ~480 to 800 · ~120 to 200 |
+| Recording and expert input | 🟧🟧🟦 | ~460 to 780 · ~120 to 240 |
+| Technical governance | 🟧🟧🟧🟦 | ~660 to 1,110 · ~165 to 310 |
+| Automated parity review | 🟧🟧🟧🟦 | ~840 to 1,450 · ~225 to 430 |
+| Data tooling | 🟧🟧🟦 | ~560 to 960 · ~140 to 260 |
+| Total | 🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟦🟦🟦🟦 | ~9,700 to 11,800 · ~1,170 to 1,840 |
 
 **Detail: smaller workstreams**
 
-🟧 Without Blitzy · 🟦 With Blitzy · each square represents about 100 person-hours; nonzero values round up.
+🟧 Without Blitzy · 🟦 With Blitzy · about 100 person-hours per square to the high end, rounded up.
 
-| Workstream | Sized person-hours | Without Blitzy · With Blitzy |
+| Workstream | Person-hours (estimate) | Without Blitzy · With Blitzy (estimate) |
 | --- | --- | ---: |
 | Complaints, all three passes | 🟧🟧🟧🟧🟧🟧🟧🟧🟧🟦 | ~850 · ~50 |
 | Proof slice |  | to be verified |
@@ -776,20 +778,20 @@ Sized translation saves ~6,300 person-hours.
 
 **Detail: technical governance**
 
-🟧 Without Blitzy · 🟦 With Blitzy · each square represents about one person-hour; nonzero values round up.
+🟧 Without Blitzy · 🟦 With Blitzy · about 100 person-hours per square to the high end, rounded up.
 
-| Workstream | Sized person-hours | Without Blitzy · With Blitzy |
+| Workstream | Person-hours (estimate) | Without Blitzy · With Blitzy (estimate) |
 | --- | --- | ---: |
-| Technical governance |  | to be verified |
-| Architecture review |  | to be verified |
-| Security review |  | to be verified |
-| Release review |  | to be verified |
+| Technical governance | 🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟧🟦🟦🟦🟦 | ~660 to 1,110 · ~165 to 310 |
+| Architecture review | 🟧🟧🟧🟧🟦🟦 | ~220 to 370 · ~55 to 103 |
+| Security review | 🟧🟧🟧🟧🟦🟦 | ~220 to 370 · ~55 to 103 |
+| Release review | 🟧🟧🟧🟧🟦🟦 | ~220 to 370 · ~55 to 103 |
 
-*Person-hours for sized codebase work*
+*Person-hours for sized codebase work (estimates)*
 
-**Sized work note.** Codebase engineering only. Complaints' proof slice, first pass and remainder share one estimate; item counts cannot measure per-pass effort. Interface sizing requires identifying callers for each interface; recording and expert input await customer access. Technical governance (architecture, security and release reviews) and automated parity review await a phase basis. Data tooling awaits content volumes. Rounding reconciles wave rows to P3 without adding labor.
+**Sized work note.** Codebase engineering only. Complaints' three passes share one translation estimate. Interfaces, recording and expert input, technical governance and its reviews, automated parity review, and data tooling use planning assumptions. Interfaces and data tooling are least certain: callers per interface and content volumes are not stated in the plan. Totals count governance once, excluding its detail rows. Savings compare low against low and high against high.
 
-| Workstream | Without Blitzy | With Blitzy | Saved on sized work only | Basis |
+| Workstream | Without Blitzy (estimate) | With Blitzy (estimate) | Saved (estimate) | Basis |
 | --- | ---: | ---: | ---: | --- |
 | Complaints, all three passes | ~850 | ~50 | ~800 | yes, 1 slice |
 | Proof slice | to be verified | to be verified | to be verified | no; part of the Complaints row |
@@ -799,37 +801,37 @@ Sized translation saves ~6,300 person-hours.
 | Wave 2 | ~1,650 | ~100 | ~1,550 | yes, 2 equivalents |
 | Wave 3 | ~1,650 | ~100 | ~1,550 | yes, 2 equivalents |
 | Wave 4 | ~1,650 | ~100 | ~1,550 | yes, 2 equivalents |
-| Rounding, wave rows to the P3 row | ~50 | 0 | ~50 | reconciling line |
-| Interfaces | to be verified | to be verified | to be verified | no; waits for callers per interface |
-| Recording and expert input | to be verified | to be verified | to be verified | no; waits for customer access |
-| Technical governance | to be verified | to be verified | to be verified | no; waits for a phase basis |
-| Automated parity review | to be verified | to be verified | to be verified | no; waits for a phase basis |
-| Data tooling | to be verified | to be verified | to be verified | no; waits for content volumes |
-| Total | ~6,700 plus fixed work to be verified | ~400 plus fixed work to be verified | ~6,300 on sized hours only | sized rows only |
-| Architecture review | to be verified | to be verified | to be verified | no; waits for a phase basis |
-| Security review | to be verified | to be verified | to be verified | no; waits for a phase basis |
-| Release review | to be verified | to be verified | to be verified | no; waits for a phase basis |
+| Rounding, wave rows to the P3 row | ~50 | 0 | ~50 | reconciling line; exact translation total Without Blitzy: 6,664 |
+| Interfaces | ~480 to 800 | ~120 to 200 | ~360 to 600 | yes, planning assumption; least certain: callers per interface not stated |
+| Recording and expert input | ~460 to 780 | ~120 to 240 | ~340 to 540 | yes, planning assumption |
+| Technical governance | ~660 to 1,110 | ~165 to 310 | ~495 to 800 | yes, planning assumption |
+| Automated parity review | ~840 to 1,450 | ~225 to 430 | ~615 to 1,020 | yes, planning assumption |
+| Data tooling | ~560 to 960 | ~140 to 260 | ~420 to 700 | yes, planning assumption; least certain: content volumes not stated |
+| Total | ~9,700 to 11,800 | ~1,170 to 1,840 | ~8,530 to 9,960 | sum of displayed rows |
+| Architecture review | ~220 to 370 | ~55 to 103 | ~165 to 267 | yes, one third of technical governance, rounded |
+| Security review | ~220 to 370 | ~55 to 103 | ~165 to 267 | yes, one third of technical governance, rounded |
+| Release review | ~220 to 370 | ~55 to 103 | ~165 to 267 | yes, one third of technical governance, rounded |
 
 ### Quantitative comparison summary
 
-Savings use displayed sized hours.
+Savings compare low against low and high against high. The person-hour saving is lower than on translation hours alone because fixed work compresses less.
 
-| Codebase metric | Without Blitzy (AI-accelerated integrator) | With Blitzy (pure codebase scope) | **Net compression** |
+| Codebase metric | Without Blitzy (AI-accelerated integrator, estimate) | With Blitzy (pure codebase scope, estimate) | **Net compression (estimate)** |
 | --- | --- | --- | --- |
-| Benchmark slice | ~833 person-hours | ~50 person-hours | **~783 person-hours (94%) on sized hours only** |
-| First project (M-03) | Months: to be verified; ~850 sized person-hours plus fixed work to be verified | 0.5 months from changed-code start only if all three gates fit; comparable duration to be verified; ~50 sized person-hours plus fixed work to be verified | **Months and time percentage: to be verified; ~800 person-hours (94%) on sized hours only** |
-| Full estate (M-08) | Months: to be verified; ~6,700 sized person-hours plus fixed work to be verified | Months: to be verified; ~400 sized person-hours plus fixed work to be verified | **Months and time percentage: to be verified; ~6,300 person-hours (94%) on sized hours only** |
-| Total sized engineering hours | ~6,700 person-hours | ~400 person-hours | **~6,300 person-hours (94%) on sized hours only** |
+| Benchmark slice | ~833 person-hours | ~50 person-hours | **~783 person-hours (94%) on translation hours only** |
+| First project (M-03) | 2.6 to 3.7 months; ~1,850 to 2,550 person-hours | 3.1 to 4.5 weeks; ~320 to 590 person-hours | **8.1 to 11.6 weeks (72% at both ends); ~1,530 to 1,960 person-hours (83% to 77%)** |
+| Full estate (M-08) | 7.4 to 9.6 months; ~9,700 to 11,800 person-hours | 9.1 to 12.1 weeks; ~1,170 to 1,840 person-hours | **5.3 to 6.8 months (72% to 71%); ~8,530 to 9,960 person-hours (88% to 84%)** |
+| Total sized engineering hours | ~9,700 to 11,800 person-hours | ~1,170 to 1,840 person-hours | **~8,530 to 9,960 person-hours (88% to 84%)** |
 
 ## Phase 1 project scope
 
-Complaints uses the Java namespaces `com.armedia.acm.plugins.complaint` and `com.armedia.acm.form.closecomplaint`, plus the JavaScript `complaints` screen module. Its two source owners span 128 files and 15,104 nonblank lines in the [module size inventory](../analysis/size-by-module.csv). M-03 delivers three gated passes, a live coexistence bridge and a reusable runtime. With Blitzy: conditional Day 15 (Week 2.1) changed-code upper bound, ~50 sized person-hours. Without Blitzy: finish to be verified, ~850 sized person-hours. Fixed work: to be verified for both.
+First-project estimates include discovery and foundation through M-03. With Blitzy: 3.1 to 4.5 weeks and ~320 to 590 person-hours. Without Blitzy: 2.6 to 3.7 months and ~1,850 to 2,550 person-hours. Complaints uses the Java namespaces `com.armedia.acm.plugins.complaint` and `com.armedia.acm.form.closecomplaint`, plus the JavaScript `complaints` screen module. Its two source owners span 128 files and 15,104 nonblank lines in the [module size inventory](../analysis/size-by-module.csv). M-03 delivers three gated passes, a live coexistence bridge and a reusable runtime.
 
-**Benchmark 15-day slice execution (~783 person-hours saved per slice on sized work · 1 slice = full Complaints):**
+**Benchmark 15-day slice execution (~783 person-hours saved per slice on translation hours only · 1 slice = full Complaints):**
 
-- **Days 1 to 2 (autonomous reverse engineering, 2 days):** The stage packages the already-recorded Complaints baseline, including its case definitions, with the frozen rule, workflow and interface inventory. Baseline recording precedes step 1 and remains unsized.
+- **Days 1 to 2 (autonomous reverse engineering, 2 days):** The stage packages the recorded Complaints baseline and case definitions with the frozen rule, workflow and interface inventory. Fixed hours cover baseline recording before step 1.
 - **Days 3 to 10 (target code completion, 8 days):** Code covers tables, rules, flows, access rules, REST resources and pages for all three passes. Writing code does not enter a pass; its entry gate must permit promotion to test.
-- **Days 11 to 15 (platform build and parity closure, 5 days):** Deliverables: bridge and ATF suite. Test ATF and harness replay run with corrections in gate order: proof slice; remaining reads; writes, workflows and interfaces. Gate lengths: to be verified; overruns shift dependent finishes.
+- **Days 11 to 15 (platform build and parity closure, 5 days):** Deliverables: bridge and ATF suite. Test ATF and harness replay run with corrections in gate order: proof slice; remaining reads; writes, workflows and interfaces. Gate timing remains open under Implementation plan, Blitzy delivery roadmap.
 
 ### Whitebox building block view
 
@@ -882,16 +884,17 @@ Cross-module calls use typed Scripted REST and subflows, not shared state. Only 
 | `publish_record_change` | In: table (String), record (Reference), change (Object). Out: delivery state (String). | `ArkCaseBridge` | `ComplaintRules`, `ComplaintFlows` |
 | `apply_calendar_folder` | In: complaint (Reference), action (String: create, update or remove). Out: folder ID (String), result (String). | `ComplaintChannels` | `ComplaintRules` |
 
-### First project verification pod sizing (Weeks 1 to 2.1)
+### First project verification pod sizing (Weeks 1 to 4.5, estimate)
 
-Benchmark role shares do not size Complaints.
+The three roles share ~270 to 540 fixed person-hours in the benchmark's 40:32:28 ratio, not a measure of Complaints.
 
-| Engineering role (with Blitzy) | Person-hours | Codebase responsibility across weeks 1 to 2.1 |
+| Engineering role (with Blitzy) | Person-hours (estimate) | Codebase responsibility across weeks 1 to 4.5 |
 | --- | ---: | --- |
-| Platform engineer | to be verified | Application build and promotion, bridge contract maintenance and evaluation of ATF and harness differences. |
-| Security administrator | to be verified | Verification of scoped roles, record access and audit settings on test. |
-| Product owner | to be verified | Case specification, review of intended differences and assessment of exit evidence. |
-| **Total** | **~50 sized plus fixed work to be verified** | **M-01 to M-03: M-01 precedes changed-code work; M-03 has a conditional Week 2.1 upper bound. Without Blitzy: ~850 sized person-hours plus fixed work to be verified; elapsed months and finish to be verified.** |
+| Platform engineer | ~108 to 216 | Application build and promotion, bridge contract maintenance and evaluation of ATF and harness differences. |
+| Security administrator | ~86 to 173 | Verification of scoped roles, record access and audit settings on test. |
+| Product owner | ~76 to 151 | Case specification, review of intended differences and assessment of exit evidence. |
+| Complaints | ~50 | Translation within the benchmark calendar. |
+| **Total** | **~320 to 590** | **M-01 to M-03; M-03 finishes in 3.1 to 4.5 weeks With Blitzy. Without Blitzy: ~1,850 to 2,550 person-hours and 2.6 to 3.7 months.** |
 
 ### Architecture decision records
 
@@ -1031,9 +1034,9 @@ Each locator starts at the directory for the path root before the first slash. T
 | Strongest static links among the 15 modules with the most inbound references | The figure ranks modules by summed incoming weights across the full graph, then shows the ten strongest pairs among the displayed modules. | VERIFIED |
 | Planned phases from proof slice to ArkCase retirement | Dependencies follow the entry and exit gates in Implementation plan, Implementation sequencing. | INFERRED |
 | Phases and milestones by sequence step | The grid follows the allocation in Implementation plan, Implementation sequencing and includes the four Complaints milestones. | INFERRED |
-| Program milestones by sequence step | The grid in Implementation plan, Blitzy delivery roadmap follows the allocation in Implementation plan, Implementation sequencing. It omits the four Complaints milestones. | INFERRED |
-| Milestone finish comparison | Only conditional changed-code offsets appear on the common axis; unsized rows have no bars. | INFERRED |
-| Paired workstream figure in Implementation plan, Blitzy delivery roadmap | The figure compares displayed amounts in pairs; rounded waves reconcile to P3, and sums exclude unknowns. | INFERRED |
+| Program milestones by sequence step (estimates) | The grid in Implementation plan, Blitzy delivery roadmap follows the allocation in Implementation plan, Implementation sequencing. It omits the four Complaints milestones. | INFERRED |
+| Milestone finish comparison (estimates) | Both approaches accumulate phases from notice to proceed. Bars end at the upper estimate. | INFERRED |
+| Paired workstream figure in Implementation plan, Blitzy delivery roadmap | The figure compares translation and fixed-work estimates. Rounded wave values reconcile to P3, and detail rows do not add to the total. | INFERRED |
 | Cutover and rollback gates for one case type | Ownership and rollback conditions from Implementation plan, Migration strategy. | INFERRED |
 | Planned write and workflow parity method | The figure shows the paired fixture, replay, comparison and acceptance flow in Implementation plan, Master test strategy. | INFERRED |
 
@@ -1044,7 +1047,7 @@ Each locator starts at the directory for the path root before the first slash. T
 | Planned duration and stages | INFERRED | Implementation plan, Codebase boundary and benchmark, row “Blitzy benchmark”. |
 | Coverage by selected modules | INFERRED | Implementation plan, Codebase boundary and benchmark, row “Blitzy benchmark”. |
 | Pipeline count | INFERRED | Implementation plan, Blitzy delivery roadmap, Full estate bullet. |
-| Step length | INFERRED | Implementation plan, Blitzy delivery roadmap, key for Program milestones by sequence step. |
+| Step length | INFERRED | Implementation plan, Blitzy delivery roadmap, key for Program milestones by sequence step (estimates). |
 
 ### Assumptions and open questions
 
@@ -1059,8 +1062,8 @@ Each locator starts at the directory for the path root before the first slash. T
 | Case-number lookup | IF-127 (BL-007, FR-062) requires an access-checked lookup for the close form by case number (String), not by ArkCase record ID. `ArkCaseBridge` supplies the lookup to `ComplaintService` while ArkCase owns the case. The callable contract is not stated in the plan. Before adoption, the delivery team agrees on the contract and verifies the match result. A match returns case number, title, creation date and priority. A lookup without a match leaves those fields empty; denial returns no case data. |
 | Complaint identifier and mapping | The BL-002 path takes the ServiceNow complaint ID. Before existing-record replay, the delivery team defines one typed map shared by `ComplaintApi`, `ArkCaseBridge` and `ParityHarness`. Before BL-002 detail replay for an existing complaint, `ParityHarness` maps the recorded ArkCase `Long` to the corresponding ServiceNow complaint ID. The harness translates path and body IDs through that map. It normalizes corresponding returned IDs through the same map before comparing responses and case state in a common namespace. If a required mapping is missing or ambiguous, the harness stops existing-record replay without selecting another record or reporting a match. PC-012 requires a contract-valid identifier for each endpoint and independent verification that each ID is absent in its own system before replay. PC-012 uses no existing-record map. A missing map entry does not establish that a complaint is absent. Adoption requires proof that the mapping works in both directions. The target ID format, wire type and mappings for records first created on ServiceNow are not stated in the plan. The bridge's handling of missing or ambiguous mappings is not stated in the plan. |
 | ArkCase read of ServiceNow-owned complaints | Before adoption, `ComplaintApi` provides an authorized read for the ArkCase consumer of ServiceNow-owned complaints. This is not `read_related_record` or a change event. `ComplaintApi` authenticates the ArkCase caller, resolves the complaint using the agreed identifier mapping, and enforces operation, record and field access. Endpoint, wire fields and identity mechanism are not stated in the plan. The delivery team verifies that ArkCase reads the correct ServiceNow-owned record and receives no data for denied or unmapped requests. |
-| Gate fit and phase basis | Gate fit and the phase basis remain open in Implementation plan, Blitzy delivery roadmap. |
-| Deployed schema and content volumes | The deployed schema and attachment volumes are not stated in the plan. Before sizing tooling, the delivery team confirms deployed declarations and measures attachment volumes. |
+| Gate fit and phase basis | Gate fit remains open in Implementation plan, Blitzy delivery roadmap. The delivery team validates the planning assumptions. |
+| Deployed schema and content volumes | The deployed schema and attachment volumes are not stated in the plan. The delivery team confirms deployed declarations and measures attachment volumes before finalizing tooling. |
 | Deployed case types | The deployed case-type list is not stated in the plan. The delivery team confirms case-file lookup values and which FOIA and privacy profiles apply. |
 | Proposed and deployed roles | Reads require `x_arkcase.complaint_reader` and record read access. Writes require `x_arkcase.complaint_worker` plus explicit create permission for inserts or record write access for updates. Closing needs `x_arkcase.complaint_approver` where the flow asks for review. Deployed group and identity mappings are not stated in the plan. The delivery team confirms both mappings. |
 | Intake authorization | `ComplaintApi` accepts the dedicated intake OAuth principal only at `POST /intake-batches`. It needs the scoped worker role and explicit batch create permission, with no update or other route access. Tests verify denial on all other routes. |
