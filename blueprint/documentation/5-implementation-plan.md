@@ -215,7 +215,7 @@ Adoption, interim ownership, live transfer and rollback follow the rules in Impl
 | Exclusion | What it means | What it does not imply |
 | --- | --- | --- |
 | Hosting and infrastructure moves | No hosting or infrastructure relocation is planned. | Network reachability is still a prerequisite. |
-| New capabilities and user-interface redesign beyond functional parity | Build for accepted parity or an accepted difference. | ServiceNow need not reproduce the old page structure. |
+| New capabilities and user-interface redesign beyond functional parity | Delivery covers accepted parity or an accepted difference. | ServiceNow need not reproduce the old page structure. |
 | ServiceNow instance provisioning | Instance availability is an entry prerequisite. | Availability is not established. |
 | Target data model, target data-flow diagrams, data migration plan and field-level data dictionary | These are follow-on artifacts of the data phase. | The tooling and reconciliation gates still apply. |
 
@@ -223,9 +223,9 @@ Adoption, interim ownership, live transfer and rollback follow the rules in Impl
 
 | Decision | Scope effect |
 | --- | --- |
-| First write and workflow replay result | Revise the method if it cannot account for the recorded state changes. |
-| Obsolete or platform-replaced module | Confirm obsolescence or accept the standard behavior before removing translation work. |
-| Customer changes domain order | Recheck the waves, their prerequisites and coexistence links. |
+| First write and workflow replay result | The method changes if it cannot account for the recorded state changes. |
+| Obsolete or platform-replaced module | Removal of translation work requires confirmed obsolescence or accepted standard behavior. |
+| Customer changes domain order | The delivery team reassesses the waves, their prerequisites and coexistence links. |
 
 ## Engineering backlog
 
@@ -591,8 +591,8 @@ Without Blitzy and With Blitzy estimate schedules and person-hours for moving Ar
 | --- | --- |
 | Codebase and data estate | The [module size inventory](../analysis/size-by-module.csv) counts 143 modules, 5,977 source files and 646,571 nonblank lines. Database branches declare 199 table names and 2,080 columns; the repository defines two content types. Declared counts do not establish the deployed schema. |
 | Blitzy benchmark | The `x_casemgmt` proof of concept covers cases, tasks, parties, access, portal and dashboards. Six named owners and two dashboard and reporting proxies represent its scope: 844 files and 97,421 lines. Their coverage is inferred. The planning slice uses 15 calendar days: 2 for reverse engineering, 8 for target code and 5 for platform build and parity. The record has ~833 person-hours total, of which ~783 are complete and ~50 remain. Using total and open work as approach rates gives ~783 saved (94%) on sized hours only. The benchmark is not PS-01. |
-| Target technical stack | Extend the platform case and task tables, unlike the benchmark's stand-alone tables (ADR-002). Use Script Includes, Business Rules, Flow Designer flows, Scripted REST APIs, UI Builder or Service Portal, and ATF tests. |
-| Pure codebase scope boundary | Include static code/configuration extraction, target table/access-control normalization and platform primitive replacement (server scripts, flows, UI). Translate every module and run automated dual-execution parity on the target application branch. Exclude ServiceNow instance provisioning and licensing, security authorization and penetration testing, user acceptance gates, live cutovers and hosting. |
+| Target technical stack | Extensions of platform case and task tables, unlike the benchmark's stand-alone tables (ADR-002). Script Includes, Business Rules, Flow Designer flows, Scripted REST APIs, UI Builder or Service Portal, and ATF tests. |
+| Pure codebase scope boundary | Included: static code and configuration extraction, target table and access-control normalization, and platform primitive replacement (server scripts, flows, user interface). Also included: full module translation and automated dual-execution parity on the target application branch. Excluded: ServiceNow instance provisioning and licensing, security authorization and penetration testing, user acceptance gates, live cutovers and hosting. |
 | Rate and velocity basis | Calendar offsets follow assumed autonomous build throughput, automated platform build and parity closure, and automated harness execution. The benchmark records no elapsed time. |
 
 ## Traditional delivery roadmap
@@ -612,7 +612,7 @@ Three bottlenecks dominate:
 | P1 Discovery and target platform design | to be verified (*elapsed months: to be verified*) | to be verified | System catalog and platform approach, M-01 |
 | P2 Core platform foundation and Complaints app | to be verified (*elapsed months: to be verified*) | ~850 plus fixed work to be verified | Foundation, proof slice and complete Complaints code, M-02 and M-03 |
 | P3 Domain waves and later modules | to be verified (*elapsed months: to be verified*) | ~5,850 plus fixed work to be verified | Domain translation; roles, integrations, notifications and reporting (caller clearance, passing AC-13 checks, promotion exit); data tooling and test reconciliation, M-04 to M-06 |
-| P4 Automated parity and data tooling | to be verified (*elapsed months: to be verified*) | to be verified | Verify data tooling, pass whole-system parity (M-07) and confirm codebase cutover readiness (M-08) |
+| P4 Automated parity and data tooling | to be verified (*elapsed months: to be verified*) | to be verified | Data tooling verification; passing whole-system parity (M-07); confirmed codebase cutover readiness (M-08) |
 | **Total** | **to be verified** (*elapsed months: to be verified*) | **~6,700 plus fixed work to be verified** | **First project M-03: to be verified; cutover readiness M-08: to be verified** |
 
 **Data and content phase.** Each module enters separately after its code phase passes, with that release on test and passing ATF. The data release must meet its own promotion exit (Implementation plan, Implementation sequencing). Exit requires accepted tooling and a report reconciling record, field and attachment counts and checksums on test data. Attachment checks need repository content; live migration and cutover are excluded.
@@ -630,9 +630,9 @@ Benchmark extrapolation projects codebase speed without non-code gates; changed-
 | Codebase phase | Timeline | Person-hours | Autonomous codebase execution and verification |
 | --- | --- | ---: | --- |
 | P1 Discovery and target platform design | to be verified, before changed-code work (*elapsed months: to be verified*) | to be verified | System catalog and target approach, M-01 |
-| P2 Core platform foundation and Complaints app | Day 0 to Day 15 (Weeks 0 to 2.1), conditional on the serial gate runs fitting (*0.5 months for changed code*); foundation duration to be verified | ~50 plus fixed work to be verified | Translate Complaints and close its three gates in order, M-02 and M-03 |
-| P3 Domain waves and later modules | Nominal wave translation only: Weeks 2.1 to 6.4, with work on Days 16 to 45 (*1.0 months*). Actual wave span and full P3 finish: to be verified. | ~350 plus fixed work to be verified | Translate waves; close roles, integrations, notifications and reporting (caller clearance, passing AC-13 checks, promotion exit); build tooling and reconcile test data, M-04 to M-06 |
-| P4 Automated parity and data tooling | to be verified (*elapsed months: to be verified*) | to be verified | Verify data tooling, pass whole-system parity (M-07) and confirm codebase cutover readiness (M-08) |
+| P2 Core platform foundation and Complaints app | Day 0 to Day 15 (Weeks 0 to 2.1), conditional on the serial gate runs fitting (*0.5 months for changed code*); foundation duration to be verified | ~50 plus fixed work to be verified | Complaints translation and closure of all three gates in order, M-02 and M-03 |
+| P3 Domain waves and later modules | Nominal wave translation only: Weeks 2.1 to 6.4, with work on Days 16 to 45 (*1.0 months*). Actual wave span and full P3 finish: to be verified. | ~350 plus fixed work to be verified | Wave translation and completed changes to roles, integrations, notifications and reporting (caller clearance, passing AC-13 checks, promotion exit). Data tooling and test-data reconciliation, M-04 to M-06 |
+| P4 Automated parity and data tooling | to be verified (*elapsed months: to be verified*) | to be verified | Data tooling verification; passing whole-system parity (M-07); confirmed codebase cutover readiness (M-08) |
 | **Total** | **to be verified** (*elapsed months: to be verified*) | **~400 plus fixed work to be verified** | **M-03: conditional Day 15 upper bound; M-08: to be verified; ~6,300 person-hours saved (94%) on sized work only** |
 
 **Data and content phase.** Each module enters separately after its code phase passes, with that release on test and passing ATF. The data release must meet its own promotion exit (Implementation plan, Implementation sequencing). Exit requires accepted tooling and a report reconciling record, field and attachment counts and checksums on test data. Attachments need repository content; the schedule excludes live migration and cutover.
@@ -681,12 +681,12 @@ Only With Blitzy shows conditional offsets; actual finishes are to be verified. 
 
 | ID | Step | Codebase workstream | With Blitzy | Without Blitzy | Technical codebase exit criterion |
 | --- | --- | --- | --- | --- | --- |
-| M-01 | Before step 1; no computed step | Discovery and target platform design | to be verified | to be verified | Record the platform approach and catalog the current system. |
+| M-01 | Before step 1; no computed step | Discovery and target platform design | to be verified | to be verified | Recorded platform approach and current-system catalog. |
 | M-02 | 1 | Foundation application and PS-01 | Day 15 (Week 2.1), from the start of changed-code work; first-slice upper bound only if all three serial gates fit Days 11 to 15 | to be verified | The foundation release reaches test, and all PS-01 cases reach their intended classes. |
-| **M-03** | **1** | **Complaints** | **Day 15 (Week 2.1), from the start of changed-code work; first-slice upper bound only if all three serial gates fit Days 11 to 15** | **to be verified** | **First project complete: pass all three gates in order with recorded per-item read parity, T2/T3 before-and-after state comparisons and role-based access checks.** |
+| **M-03** | **1** | **Complaints** | **Day 15 (Week 2.1), from the start of changed-code work; first-slice upper bound only if all three serial gates fit Days 11 to 15** | **to be verified** | **First project complete: all three gates pass in order, with recorded per-item read parity, T2/T3 before-and-after state comparisons and role-based access checks.** |
 | M-04 | 3 | Domain waves 1 to 4 | Day 45 (Week 6.4, Month 1.5 cumulative), from the start of changed-code work; planning offset subject to M-03 and the wave gates | to be verified | Every module in each wave passes its recorded cases. |
 | M-05 | 3 | Cross-cutting: roles, integrations, notifications and reporting | to be verified | to be verified | No ArkCase callers of replaced interfaces; passing tests for all four workstreams (AC-13). |
-| M-06 | 3 | Data and content tooling | to be verified | to be verified | Accept tooling and reconcile record, field and attachment counts and checksums on test data. |
+| M-06 | 3 | Data and content tooling | to be verified | to be verified | Accepted tooling and reconciled record, field and attachment counts and checksums on test data. |
 | M-07 | 4 | Whole-system parity | to be verified | to be verified | Whole-system parity cases pass after M-04, M-05 and M-06. |
 | **M-08** | **4** | **Codebase cutover readiness** | **to be verified** | **to be verified** | **The codebase is ready for cutover after M-07; live transfer and retirement follow separately.** |
 
@@ -856,15 +856,15 @@ Cross-module calls use typed Scripted REST and subflows, not shared state. Only 
 
 | Interface | Contract | Provided by | Required by (consumers) |
 | --- | --- | --- | --- |
-| List (BL-001) | `GET /complaints` Optional query parameters: integers `start` (0), `n` (10; page sends 32); Boolean `activeOnly` (true); Strings `s`, `filters`, `searchQuery` (empty). Apply active-status exclusions only when `activeOnly` is true and `filters` is blank. Return 200 with `response.numFound`, `response.start`, `response.docs`, even if empty. | `ComplaintApi` | `ParityHarness`, `ComplaintWorkspace` |
-| Detail (BL-002) | `GET /complaints/{complaint_id}` Required ServiceNow complaint ID in the path. Return 200 with the access-filtered complaint and relations; 404 if absent. | `ComplaintApi` | `ParityHarness`, `ComplaintWorkspace` |
-| Lookup by number (BL-003) | `GET /complaints/by-number/{number}` Required path String `number`. Return 200 with one complaint; 404 if absent. | `ComplaintApi` | `ParityHarness`, `ComplaintWorkspace` |
-| By user (BL-004) | `GET /complaints/by-user/{user}` Required path String `user`. Return 200: assigned complaints except `CLOSED`, newest created first, unpaged. | `ComplaintApi` | `ParityHarness`, `ComplaintWorkspace` |
-| By assigned user (BL-004) | `GET /complaints/assigned` Required query String `user`; optional integers `start` (0), `n` (5). Return 200: one page, earliest due date first. | `ComplaintApi` | `ParityHarness`, `ComplaintWorkspace` |
-| Save (BL-018 and BL-019) | `POST /complaints` Required complaint body; omitted ID creates, supplied ID updates. Return 200 with the saved complaint; 404 for unknown ID. | `ComplaintApi` | `ParityHarness`, `ComplaintWorkspace` |
-| Start review (BL-036) | `POST /complaints/{complaint_id}/review` Require path ID and accept approvers. The approver binding is not stated in the plan (see “Approver format”). Look up the complaint; return 400 for missing, zero or unresolved ID. Dispatch review only on acceptance. Return 200 with the persisted complaint. | `ComplaintApi` | `ParityHarness`, `ComplaintWorkspace` |
+| List (BL-001) | `GET /complaints` Optional query parameters: integers `start` (0), `n` (10; page sends 32); Boolean `activeOnly` (true); Strings `s`, `filters`, `searchQuery` (empty). Active-status exclusions apply only when `activeOnly` is true and `filters` is blank. 200 with `response.numFound`, `response.start`, `response.docs`, even if empty. | `ComplaintApi` | `ParityHarness`, `ComplaintWorkspace` |
+| Detail (BL-002) | `GET /complaints/{complaint_id}` Required ServiceNow complaint ID in the path. 200 with the access-filtered complaint and relations; 404 if absent. | `ComplaintApi` | `ParityHarness`, `ComplaintWorkspace` |
+| Lookup by number (BL-003) | `GET /complaints/by-number/{number}` Required path String `number`. 200 with one complaint; 404 if absent. | `ComplaintApi` | `ParityHarness`, `ComplaintWorkspace` |
+| By user (BL-004) | `GET /complaints/by-user/{user}` Required path String `user`. 200 with assigned complaints except `CLOSED`, newest created first, unpaged. | `ComplaintApi` | `ParityHarness`, `ComplaintWorkspace` |
+| By assigned user (BL-004) | `GET /complaints/assigned` Required query String `user`; optional integers `start` (0), `n` (5). 200 with one page, earliest due date first. | `ComplaintApi` | `ParityHarness`, `ComplaintWorkspace` |
+| Save (BL-018 and BL-019) | `POST /complaints` Required complaint body; omitted ID creates, supplied ID updates. 200 with the saved complaint; 404 for unknown ID. | `ComplaintApi` | `ParityHarness`, `ComplaintWorkspace` |
+| Start review (BL-036) | `POST /complaints/{complaint_id}/review` Required path ID; approvers accepted. The approver binding is not stated in the plan (see “Approver format”). The API looks up the complaint; a missing, zero or unresolved ID yields 400. The API dispatches review only on acceptance. 200 with the persisted complaint. | `ComplaintApi` | `ParityHarness`, `ComplaintWorkspace` |
 | Close (BL-038) | `POST /complaints/{complaint_id}/close-requests` The path ID and body are required. The path complaint governs authorization and mutation. The body schema and String mode binding are not stated in the plan (“Close-request body” and “Close mode binding”). The API returns 400 for missing or invalid bodies or mismatched body and path IDs. It returns 409 only for non-edit closes on complaints already in `IN APPROVAL` or `CLOSED`. It refuses unresolved path complaints in any mode. The response status and body are not stated in the plan (“Close refusal parity”). Every refusal precedes any write, including saving the external referral association. On acceptance, the API saves any applicable association before saving the close request and returns 200 with the result. | `ComplaintApi` | `ParityHarness`, `ComplaintWorkspace` |
-| Scanned batch (BL-043) | `POST /intake-batches` Require a batch body. Its format and partial-failure behavior are not stated in the plan (see “Batch format” and “Partial failure”). Return 200 with created complaints. | `ComplaintApi` | `ComplaintChannels` capture adapter |
+| Scanned batch (BL-043) | `POST /intake-batches` Required batch body. Its format and partial-failure behavior are not stated in the plan (see “Batch format” and “Partial failure”). 200 with created complaints. | `ComplaintApi` | `ComplaintChannels` capture adapter |
 
 **Access, proposed.** Staff use platform sessions. The harness and intake adapter use OAuth, a standard for granting limited access through tokens. The dedicated intake principal has create-only access, limited to `POST /intake-batches`. `ComplaintAccess` checks scoped roles and permissions: explicit create for inserts, record write for updates. Detail serialization omits denied related records and restricted fields. Preconditions for capture, portal, MID Server or mail: verified callers or trusted ingress and authorization for each operation.
 
@@ -888,9 +888,9 @@ Benchmark role shares do not size Complaints.
 
 | Engineering role (with Blitzy) | Person-hours | Codebase responsibility across weeks 1 to 2.1 |
 | --- | ---: | --- |
-| Platform engineer | to be verified | Build and promote the application, maintain bridge contracts and evaluate ATF and harness differences. |
-| Security administrator | to be verified | Verify scoped roles, record access and audit settings on test. |
-| Product owner | to be verified | Specify cases, review intended differences and assess exit evidence. |
+| Platform engineer | to be verified | Application build and promotion, bridge contract maintenance and evaluation of ATF and harness differences. |
+| Security administrator | to be verified | Verification of scoped roles, record access and audit settings on test. |
+| Product owner | to be verified | Case specification, review of intended differences and assessment of exit evidence. |
 | **Total** | **~50 sized plus fixed work to be verified** | **M-01 to M-03: M-01 precedes changed-code work; M-03 has a conditional Week 2.1 upper bound. Without Blitzy: ~850 sized person-hours plus fixed work to be verified; elapsed months and finish to be verified.** |
 
 ### Architecture decision records
@@ -899,12 +899,12 @@ Each record identifies a design choice, its alternatives and its technical conse
 
 | ADR | Decision | Considered alternatives | Technical consequence |
 | --- | --- | --- | --- |
-| ADR-001 Anchor project | Start with Complaints. | Case files first; shared modules first. Rejected because neither is a small, complete case type with reads, writes, workflow and interfaces. | One sample exercises all tiers. |
-| ADR-002 Product or custom app | Extend the platform customer service case table in a scoped application; use task records for review work. | Stand-alone tables as in the benchmark; public-sector case product. Rejected because one rebuilds platform behavior and the other requires an entitlement not established here. | Assignment, approval and activity history use platform behavior. |
-| ADR-003 Native flows and scripts | Use platform flows and server scripts. | Line-by-line Java translation; external process engine. Rejected because both preserve the old structure and impede platform upgrades. | Each rule requires at least one platform artifact and one test. Branches that need separate implementation or verification add their own. |
-| ADR-004 Access, data and content | Use scoped roles, record access rules and platform attachments. | Copy ArkCase access tables; keep content in the external repository indefinitely. Rejected because one duplicates security and the other prevents retirement. | One access model governs records, fields and documents. |
-| ADR-005 Bridge and sync | Use a MID Server, typed subflows and two-way change events while ArkCase still serves a module. | Direct database sharing; move every module together. Rejected because one bypasses rules and the other removes the rollback path. | Later modules move without changing Complaints. An in-process ArkCase call is not itself a reachable interface today. Where no callable interface exists, add an adapter or use a replacement. |
-| ADR-006 Parity harness | Use automated dual-system replay. | Manual comparison; unit tests alone. Rejected because one is not repeatable and the other does not compare with ArkCase. | Each case yields a field-level difference report. |
+| ADR-001 Anchor project | Complaints comes first. | Case files first; shared modules first. Rejected because neither is a small, complete case type with reads, writes, workflow and interfaces. | One sample exercises all tiers. |
+| ADR-002 Product or custom app | A scoped application with a complaint table extending the platform customer service case table; task records for review. | Stand-alone tables as in the benchmark; public-sector case product. Rejected because one rebuilds platform behavior and the other requires an entitlement not established here. | Assignment, approval and activity history use platform behavior. |
+| ADR-003 Native flows and scripts | Platform flows and server scripts. | Line-by-line Java translation; external process engine. Rejected because both preserve the old structure and impede platform upgrades. | Each rule requires at least one platform artifact and one test. Branches that need separate implementation or verification add their own. |
+| ADR-004 Access, data and content | Scoped roles, record access rules and platform attachments. | Copying ArkCase access tables; keeping content in the external repository indefinitely. Rejected because one duplicates security and the other prevents retirement. | One access model governs records, fields and documents. |
+| ADR-005 Bridge and sync | A MID Server, typed subflows and two-way change events while ArkCase still serves a module. | Direct database sharing; moving all modules together. Rejected because one bypasses rules and the other removes the rollback path. | Later modules move without changing Complaints. An in-process ArkCase call is not itself a reachable interface today. Links without a callable interface require an adapter or a replacement. |
+| ADR-006 Parity harness | Automated dual-system replay. | Manual comparison; unit tests alone. Rejected because one is not repeatable and the other does not compare with ArkCase. | Each case yields a field-level difference report. |
 
 ## Migration strategy
 
@@ -961,21 +961,21 @@ The planned parity harness replays the same recorded request against comparable 
 
 | Mark | Planned check |
 | --- | --- |
-| Comparable test fixtures | Seed equivalent case, task, audit and content records in both systems. |
-| Recorded request definition | Define each write or workflow transition, its inputs, intended outcome and observable completion condition. |
-| REST replay harness | Send the same recorded request inputs to each system. |
-| ServiceNow before replay | Capture target state on test. |
-| ArkCase before replay | Capture the baseline state. |
-| ServiceNow request replay | Execute the corresponding target request on the paired fixture and record its immediate response. |
-| ArkCase request replay | Execute the baseline request on the fixture and record its immediate response. |
-| Post-state checkpoint | Wait for each system to reach the recorded transition's completion condition before taking its after-state snapshot. |
-| ServiceNow after replay | Capture the target after-state on test at the same logical checkpoint. |
-| ArkCase after replay | Capture the baseline after-state at the checkpoint. |
-| Field-by-field comparison | Compare immediate responses separately from before-and-after case, task, audit log and content state. Compare after-state fields only between comparable snapshots. |
-| Field-level difference report | Report incomplete effects and timeouts separately from field differences. Record accepted differences separately. |
-| Automated Test Framework (ATF) | Run server and user interface cases on test only. |
-| Role-based access and accessibility | Check roles and accessibility for every confirmed case type. |
-| Gate evidence review | Attach test and comparison evidence to the applicable exit. |
+| Comparable test fixtures | Both systems use equivalent case, task, audit and content records as seed data. |
+| Recorded request definition | Each definition identifies the write or workflow transition, its inputs, intended outcome and observable completion condition. |
+| REST replay harness | The harness sends the same recorded request inputs to each system. |
+| ServiceNow before replay | Snapshot of target state on test. |
+| ArkCase before replay | Snapshot of baseline state. |
+| ServiceNow request replay | The harness runs the corresponding target request on the paired fixture and records its immediate response. |
+| ArkCase request replay | The harness runs the baseline request on the fixture and records its immediate response. |
+| Post-state checkpoint | The harness waits for each system to meet the recorded transition's completion condition before capturing its after-state snapshot. |
+| ServiceNow after replay | Snapshot of target after-state on test at the same logical checkpoint. |
+| ArkCase after replay | Snapshot of baseline after-state at the checkpoint. |
+| Field-by-field comparison | The harness compares immediate responses separately from before-and-after case, task, audit log and content state. After-state fields are compared only between comparable snapshots. |
+| Field-level difference report | The report lists incomplete effects and timeouts separately from field differences. Accepted differences have their own entries. |
+| Automated Test Framework (ATF) | Server and user interface cases run on test only. |
+| Role-based access and accessibility | Role and accessibility checks cover every confirmed case type. |
+| Gate evidence review | The applicable exit includes test and comparison evidence. |
 
 Read cases and their intended classes are listed in Requirements and acceptance, Functional parity matrix. A read must leave complaint state unchanged.
 
@@ -1023,19 +1023,19 @@ Each locator starts at the directory for the path root before the first slash. T
 
 | Figure | Basis | Tag |
 | --- | --- | --- |
-| Source files by domain and module | Sum files and lines by domain and segment from the module size inventory. Show Complaints separately and name the two largest other modules by files in each domain. | VERIFIED |
-| Complaints backlog items by group | Count distinct backlog IDs by group. | VERIFIED |
-| Modules by size class | Apply file and line thresholds to the module size rows; count each module once. | INFERRED |
-| Complaints work packages by size class | Score sample items by tier, then group distinct packages by class. | INFERRED |
-| ArkCase work breakdown by sample, wave and package | Join the module scope roster to the domain order; rank by lines and files and group sample packages by tier. | INFERRED |
-| Strongest static links among the 15 modules with the most inbound references | Sum incoming weights over the full graph; rank the modules, then select the ten strongest displayed pairs. | VERIFIED |
-| Planned phases from proof slice to ArkCase retirement | Draw dependencies from the entry and exit gates in Implementation plan, Implementation sequencing. | INFERRED |
+| Source files by domain and module | File and line totals by domain and segment come from the module size inventory. The figure separates Complaints and names the two largest other modules by file count in each domain. | VERIFIED |
+| Complaints backlog items by group | Counts of distinct backlog IDs by group. | VERIFIED |
+| Modules by size class | File and line thresholds classify the module size rows; each module counts once. | INFERRED |
+| Complaints work packages by size class | Tier scores for sample items, with distinct packages grouped by class. | INFERRED |
+| ArkCase work breakdown by sample, wave and package | The method joins the module scope roster to the domain order. Modules rank by lines and files, and sample packages are grouped by tier. | INFERRED |
+| Strongest static links among the 15 modules with the most inbound references | The figure ranks modules by summed incoming weights across the full graph, then shows the ten strongest pairs among the displayed modules. | VERIFIED |
+| Planned phases from proof slice to ArkCase retirement | Dependencies follow the entry and exit gates in Implementation plan, Implementation sequencing. | INFERRED |
 | Phases and milestones by sequence step | The grid follows the allocation in Implementation plan, Implementation sequencing and includes the four Complaints milestones. | INFERRED |
 | Program milestones by sequence step | The grid in Implementation plan, Blitzy delivery roadmap follows the allocation in Implementation plan, Implementation sequencing. It omits the four Complaints milestones. | INFERRED |
-| Milestone finish comparison | Place only conditional changed-code offsets on the common axis, keeping unsized rows unlabeled by a bar. | INFERRED |
-| Paired workstream figure in Implementation plan, Blitzy delivery roadmap | Compare displayed paired amounts; reconcile rounded waves to P3 and keep unknowns outside sums. | INFERRED |
-| Cutover and rollback gates for one case type | Draw the ownership and rollback conditions in Implementation plan, Migration strategy. | INFERRED |
-| Planned write and workflow parity method | Draw the paired fixture, replay, comparison and acceptance flow in Implementation plan, Master test strategy. | INFERRED |
+| Milestone finish comparison | Only conditional changed-code offsets appear on the common axis; unsized rows have no bars. | INFERRED |
+| Paired workstream figure in Implementation plan, Blitzy delivery roadmap | The figure compares displayed amounts in pairs; rounded waves reconcile to P3, and sums exclude unknowns. | INFERRED |
+| Cutover and rollback gates for one case type | Ownership and rollback conditions from Implementation plan, Migration strategy. | INFERRED |
+| Planned write and workflow parity method | The figure shows the paired fixture, replay, comparison and acceptance flow in Implementation plan, Master test strategy. | INFERRED |
 
 | Benchmark item | Tag | Points to |
 | --- | --- | --- |
