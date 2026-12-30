@@ -1,16 +1,19 @@
-workstream,without_blitzy_hours,with_blitzy_hours,sized
-"Complaints, all three passes",~850,~50,"yes, 1 slice"
-Proof slice,to be verified,to be verified,no; part of the Complaints row
-"Complaints, first pass",to be verified,to be verified,no; part of the Complaints row
-"Complaints, remainder",to be verified,to be verified,no; part of the Complaints row
-Wave 1,~850,~50,"yes, 1 equivalent"
-Wave 2,"~1,650",~100,"yes, 2 equivalents"
-Wave 3,"~1,650",~100,"yes, 2 equivalents"
-Wave 4,"~1,650",~100,"yes, 2 equivalents"
-"Rounding, wave rows to the P3 row",~50,0,reconciling line
-Interfaces,to be verified,to be verified,no; waits for callers per interface
-Recording and expert input,to be verified,to be verified,no; waits for customer access
-Technical governance,to be verified,to be verified,no; waits for a phase basis
-Automated parity review,to be verified,to be verified,no; waits for a phase basis
-Data tooling,to be verified,to be verified,no; waits for content volumes
-Total,"~6,700 plus fixed work to be verified",~400 plus fixed work to be verified,sized rows only
+workstream,without_blitzy_hours,with_blitzy_hours,sized,without_blitzy_hours_low,without_blitzy_hours_high,with_blitzy_hours_low,with_blitzy_hours_high
+"Complaints, all three passes",~850,~50,"yes, 1 slice",850,850,50,50
+Proof slice,to be verified,to be verified,no; part of the Complaints row,to be verified,to be verified,to be verified,to be verified
+"Complaints, first pass",to be verified,to be verified,no; part of the Complaints row,to be verified,to be verified,to be verified,to be verified
+"Complaints, remainder",to be verified,to be verified,no; part of the Complaints row,to be verified,to be verified,to be verified,to be verified
+Wave 1,~850,~50,"yes, 1 equivalent",850,850,50,50
+Wave 2,"~1,650",~100,"yes, 2 equivalents",1650,1650,100,100
+Wave 3,"~1,650",~100,"yes, 2 equivalents",1650,1650,100,100
+Wave 4,"~1,650",~100,"yes, 2 equivalents",1650,1650,100,100
+"Rounding, wave rows to the P3 row",~50,0,"reconciling line; exact translation total Without Blitzy: 6,664",50,50,0,0
+Interfaces,~480 to 800,~120 to 200,"yes, planning assumption; least certain: callers per interface not stated",480,800,120,200
+Recording and expert input,~460 to 780,~120 to 240,"yes, planning assumption",460,780,120,240
+Technical governance,"~660 to 1,110",~165 to 310,"yes, planning assumption",660,1110,165,310
+Automated parity review,"~840 to 1,450",~225 to 430,"yes, planning assumption",840,1450,225,430
+Data tooling,~560 to 960,~140 to 260,"yes, planning assumption; least certain: content volumes not stated",560,960,140,260
+Total,"~9,700 to 11,800","~1,170 to 1,840",sum of displayed rows,9700,11800,1170,1840
+Architecture review,~220 to 370,~55 to 103,"yes, one third of technical governance, rounded",220,370,55,103
+Security review,~220 to 370,~55 to 103,"yes, one third of technical governance, rounded",220,370,55,103
+Release review,~220 to 370,~55 to 103,"yes, one third of technical governance, rounded",220,370,55,103

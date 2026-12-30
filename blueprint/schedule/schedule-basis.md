@@ -44,7 +44,7 @@ For the Pentaho/Solr aggregates, the dashboard plugin exposes dashboard configur
 | `servicenow-case-management-poc/README.md:852–858` | Six named modules and a reference to Pentaho/Solr aggregates for dashboards and reports. |
 | `servicenow-case-management-poc/tables/x_casemgmt_case.xml:168`, `x_casemgmt_case_task.xml:218`, `x_casemgmt_case_party.xml:222` | The three benchmark tables extend no platform table: each `super_class` element is empty. |
 
-The target differs by design: `x_arkcase_complaint` is proposed to extend the platform customer service case table, which extends task (ADR-002). The model uses **833 and 50 person-hours per slice** for Without and With Blitzy, respectively. Those rates are inferred from the benchmark record; they are not measured approach-specific rates. The assumed calendar is **2 + 8 + 5 = 15 days**, four parallel wave pipelines and **21 days per nominal step**. The record supplies no measured elapsed duration, observed pipeline throughput or phase basis.
+The target differs by design: `x_arkcase_complaint` is proposed to extend the platform customer service case table, which extends task (ADR-002). The model uses **833 and 50 person-hours per slice** for Without and With Blitzy, respectively. Those rates are inferred from the benchmark record; they are not measured approach-specific rates. The assumed calendar is **2 + 8 + 5 = 15 days**, four parallel wave pipelines and **21 days per nominal step**. The benchmark record supplies neither measured elapsed time nor observed pipeline throughput. The phase sizing below uses planning assumptions, not benchmark measurements.
 
 ## Slice arithmetic and reconciliation
 
@@ -67,165 +67,176 @@ For each wave's joined lines `L`, calculate the exact share `7 × L / 631,467`. 
 
 **Planning-read reconciliation.** The frozen estate, back end and Wave 3 each have two fewer files and 2,232 fewer nonblank lines than the planning reads after excluding two third-party Java files. Wave membership and slice allocations are unchanged. The frozen graph counts 340 cross-domain references inside Wave 1 after the sample is set aside. The planning read of 425 also included 85 between the sample and Wave 1. See the `Complaints backlog` record under “Source size and mechanism totals” in the analysis method; BL-001 and BL-002 remain the two selected T1 items. Reference and backlog counts do not enter the slice calculations.
 
-**Display arithmetic.** Show the recorded benchmark inputs of 833, 783 and 50 unrounded as ~833, ~783 and ~50. Round an independently extrapolated row to the nearest 50 below 10,000, or to the nearest 100 from 10,000, and prefix `~`. In [phase-sizing.csv](data/phase-sizing.csv), sum exact `translation_hours` and the displayed sized amounts in `person_hours` separately by approach. Subtract displayed With from Without for the saving; divide by displayed Without and round to a whole percent. Unknown fixed effort is not part of either total or its savings percentage.
+**Display arithmetic.** Keep the recorded benchmark inputs as ~833, ~783 and ~50. Exact translation is slice equivalents × hours per slice and is stored in `translation_hours` for P2 and P3. Round extrapolated translation independently to the nearest 50 below 10,000 or 100 from 10,000. P2 displays ~850 and ~50; P3 displays ~5,850 and ~350. Translation is not ranged.
 
-| Approach | Exact sum of sized phase products | Exact total rounded independently | Sum of displayed phase rows | Displayed sum minus exact total |
+| Approach | Exact translation sum | Exact total rounded independently | Sum of displayed translation rows | Displayed sum minus exact total |
 | --- | ---: | ---: | ---: | ---: |
 | Without Blitzy | 6,664 | ~6,650 | ~6,700 | +36 |
 | With Blitzy | 400 | ~400 | ~400 | 0 |
 
-The Without Blitzy displayed total is 50 above the independently rounded aggregate. The benchmark comparison uses the recorded ~783 completed hours as the saving per slice. Full Complaints gives `1 × 783 = 783`, rounded to ~800; this equals P2's displayed `850 − 50 = 800`, so the gap is zero. If scope changes and these two display calculations diverge, use the P2 displayed saving for both first-project uses and record the gap.
+The Without Blitzy displayed translation sum is 50 above the independently rounded aggregate. The recorded benchmark saving is ~783 per slice. Full Complaints gives `1 × 783 = 783`, rounded to ~800, equal to P2's displayed translation difference `850 − 50 = 800`. If the scope changes and those calculations diverge, use P2's displayed translation difference for the package saving and record the gap. Neither figure is the saving on P1 and P2 combined.
 
 ## Without Blitzy phase sizing
 
-The [phase ledger](data/phase-sizing.csv) has one row per phase and approach. Multiply 833 by the sized slice count in P2 and P3 only. No phase basis supports the fixed work or any Without Blitzy timeline. An unsized phase has no translation product, not zero effort.
+The [phase ledger](data/phase-sizing.csv) records one row per phase, approach and case (low or high). Weekly capacity is team × 40 engineer hours per week; the Without Blitzy P3 team works in parallel pods. At each endpoint, add fixed hours to displayed translation hours to get phase person-hours. P1 and P4 have no translation allocation; all their hours are fixed. Total effort adds the displayed phase rows without further rounding.
 
-| Phase | Slice equivalents | Exact translation hours | Displayed engineering effort | Fixed hours | Start, finish and elapsed time |
-| --- | ---: | ---: | --- | --- | --- |
-| P1 Discovery and target platform design | 0 | not sized | to be verified | to be verified | to be verified |
-| P2 Core platform foundation and Complaints app | 1 | 833 | ~850 plus fixed work to be verified | to be verified | to be verified |
-| P3 Domain waves and later modules | 7 | 5,831 | ~5,850 plus fixed work to be verified | to be verified | to be verified |
-| P4 Automated parity and data tooling | 0 | not sized | to be verified | to be verified | to be verified |
-| **Total** | **8** | **6,664** | **~6,700 plus fixed work to be verified** | **to be verified** | **to be verified** |
+**Fixed-work basis.** Discovery, setup, the parity harness and cutover readiness still need people under both approaches, so fixed work does not compress like translation. Blitzy produces the catalog, harness and recorded cases; people review and accept them. Its fixed effort is about 26% to 28% of the integrator's overall, from about a fifth in P1 to about two-fifths in P2 (38% to 43%). P1 and P4 scale with the estate of 143 modules and 646,571 lines (about 647,000). Without Blitzy, the high-to-low ratios are 1.67 to 1.75; With Blitzy, they are 1.67 to 2.00. P3 has the largest absolute spread (800 Without Blitzy hours). The benchmark's open 50 hours across three human roles show that review and acceptance remain when translation is automated.
+
+**Calendar and rounding.** Without Blitzy, divide displayed phase hours by weekly capacity. The phases run in sequence from notice to proceed, including discovery and foundation work. Each start equals the preceding finish, and each finish adds the phase duration. Sum unrounded durations; round half up once for display, to one decimal. Use weeks when the range's high end is below 13 weeks. Otherwise divide both bounds by 52 ÷ 12 weeks per month (about 4.33) and show months. Ledger `weeks` and `months` show phase spans to nine decimal places; `start` and `finish` show the case endpoints from notice to proceed. Do not use rounded ledger spans or displayed durations as inputs to another sum.
+
+| Phase | Slice equivalents | Displayed translation hours | Fixed hours (estimate) | Team | Weekly capacity (hours) | Person-hours (estimate) | Timeline (estimate) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| P1 Discovery and target platform design | 0 | 0 | ~600 to 1,000 | 3 | 120 | ~600 to 1,000 | 5.0 to 8.3 weeks (*cumulative: 5.0 to 8.3 weeks*) |
+| P2 Core platform foundation and Complaints app | 1 | ~850 | ~400 to 700 | 5 | 200 | ~1,250 to 1,550 | 6.3 to 7.8 weeks (*cumulative: 2.6 to 3.7 months*) |
+| P3 Domain waves and later modules | 7 | ~5,850 | ~1,200 to 2,000 | 10 | 400 | ~7,050 to 7,850 | 4.1 to 4.5 months (*cumulative: 6.7 to 8.2 months*) |
+| P4 Automated parity and data tooling | 0 | 0 | ~800 to 1,400 | 6 | 240 | ~800 to 1,400 | 3.3 to 5.8 weeks (*cumulative: 7.4 to 9.6 months*) |
+| **Total** | **8** | **~6,700** | **~3,000 to 5,100** | — | — | **~9,700 to 11,800** | **7.4 to 9.6 months** |
 
 ## With Blitzy phase sizing and cycles
 
-Apply 50 per sized slice in P2 and P3. Day 0 is the start of **changed-code work**. P1 and the pre-PS-01 foundation are outside this clock. The foundation includes environment setup, platform case and task tables, access roles and recorded current behavior. The duration of each prerequisite and the finish from notice to proceed are **to be verified**. Keep all first-project slice hours in P2, including its initial reverse engineering.
+Translation runs inside the benchmark calendar with fixed work alongside it. For each case use the longer of the benchmark span in weeks and fixed hours ÷ weekly capacity. Divide calendar days by seven: P2 has one 15-day run, P3 has two 15-day cycles, and P1 and P4 have no benchmark span. The P2 fixed range includes the pre-PS-01 foundation: environment setup, platform case and task tables, access roles and recorded current behavior.
 
-| Phase | Slice equivalents | Exact translation hours | Displayed engineering effort | Fixed hours | Changed-code calendar |
-| --- | ---: | ---: | --- | --- | --- |
-| P1 Discovery and target platform design | 0 | not sized | to be verified | to be verified | to be verified; before Day 0 |
-| P2 Core platform foundation and Complaints app | 1 | 50 | ~50 plus fixed work to be verified | to be verified | Day 0 to Day 15 (Weeks 0 to 2.1), conditional; pre-slice duration to be verified |
-| P3 Domain waves and later modules | 7 | 350 | ~350 plus fixed work to be verified | to be verified | Nominal wave translation only: Day 15 boundary to Day 45 (Weeks 2.1 to 6.4), 30 days (1.0 months), conditional on M-03 and timely wave entries and exits; actual wave span, M-04 finish and full P3 finish to be verified |
-| P4 Automated parity and data tooling | 0 | not sized | to be verified | to be verified | to be verified; nominal step 4 only |
-| **Total** | **8** | **400** | **~400 plus fixed work to be verified** | **to be verified** | **to be verified** |
+| Phase | Slice equivalents | Displayed translation hours | Fixed hours (estimate) | Team | Weekly capacity (hours) | Person-hours (estimate) | Timeline (estimate) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| P1 Discovery and target platform design | 0 | 0 | ~120 to 240 | 3 | 120 | ~120 to 240 | 1.0 to 2.0 weeks (*cumulative: 1.0 to 2.0 weeks*) |
+| P2 Core platform foundation and Complaints app | 1 | ~50 | ~150 to 300 | 3 | 120 | ~200 to 350 | 2.1 to 2.5 weeks (*cumulative: 3.1 to 4.5 weeks*) |
+| P3 Domain waves and later modules | 7 | ~350 | ~300 to 500 | 3 | 120 | ~650 to 850 | 4.3 weeks (*cumulative: 7.4 to 8.8 weeks*) |
+| P4 Automated parity and data tooling | 0 | 0 | ~200 to 400 | 3 | 120 | ~200 to 400 | 1.7 to 3.3 weeks (*cumulative: 9.1 to 12.1 weeks*) |
+| **Total** | **8** | **~400** | **~770 to 1,440** | — | — | **~1,170 to 1,840** | **9.1 to 12.1 weeks** |
 
-P2 consumes work Days 1 to 15. If measured Complaints scope needs more slices, pipeline the stages and add eight days per additional slice, the length of the longest stage. Recheck the gate calendar before using any recalculated finish.
+In P2, the 15-day calendar sets the low endpoint and the fixed work sets the high. P3 collapses to 4.3 weeks because two 15-day cycles exceed fixed work at both ends (2.5 to 4.2 weeks). If measured Complaints scope needs more slices, pipeline the stages and add eight days per extra slice, then recheck the gate calendar.
 
-The phase ledger's P3 offsets and 1.0 months describe 30 nominal days of wave translation only: two 15-day cycles, with work on Days 16 to 45. Day 16 work requires the M-03 release on test with passing ATF by the Day 15 boundary. Each wave enters in order only when a pipeline is free and a bridge or replacement is ready for each open link. Plan a link of unresolved kind as a bridge until its kind is confirmed. Day 45 is the nominal M-04 finish only if every wave enters and exits on schedule. It does not date M-05, M-06 or the full P3 finish.
-
-| Work | Planned workdays | Pipeline allocation | Steps touched |
+| Work | Benchmark span | Pipeline allocation | Steps touched |
 | --- | --- | --- | --- |
-| Complaints, all three passes | 1 to 15 | First-project slice, with serial gates | 1 |
-| Cycle 1 | 16 to 30 | Wave 1: 1; Wave 2: 2; Wave 3: 1 | 1 to 2 |
-| Cycle 2 | 31 to 45 | Wave 3: 1; Wave 4: 2; one free | 2 to 3 |
-| Cross-cutting and test data tooling/reconciliation | to be verified | Not sized | 1 to 3, conditional |
-| Whole-system parity and cutover readiness | to be verified | Not sized | 4, conditional |
+| Complaints, all three passes | 15 days | First-project slice, with serial gates | 1 |
+| Cycle 1 | 15 days | Wave 1: 1; Wave 2: 2; Wave 3: 1 | 1 to 2 |
+| Cycle 2 | 15 days | Wave 3: 1; Wave 4: 2; one free | 2 to 3 |
+| Cross-cutting and test data tooling/reconciliation | Inside P3 | No separate pipeline allocation | 1 to 3, conditional |
+| Whole-system parity and cutover readiness | Inside P4 | No separate pipeline allocation | 4, conditional |
 
-**Conversion and chart spans.** Divide days by 7 for weeks or by 30.4 for months. Show weeks below three months, months to one decimal otherwise, and the quarter from Month 12 (`ceil(month / 3)`). Day 15 is Week 2.1 (0.5 months); the nominal 30-day P3 wave span is 1.0 months. Day 45 is Week 6.4 (Month 1.5 cumulative), the conditional M-04 label. On 21-day steps, Waves 1 and 2 touch steps 1 to 2, Wave 3 touches 1 to 3, and Wave 4 touches 2 to 3. The sequencing chart uses step numbers only; its roadmap counterpart gives the step length. The four-step grid is nominal and does not compute a P4 finish or live retirement date.
+Wave work follows M-03 and its passing test ATF result. Each wave enters in order with a free pipeline and a bridge or replacement ready for each open link. Plan an unresolved link as a bridge until its kind is confirmed. In the nominal grid, Waves 1 and 2 touch steps 1 to 2, Wave 3 touches 1 to 3, and Wave 4 touches 2 to 3. The sequencing chart uses step numbers only; its roadmap counterpart gives the step length. The nominal grid does not date live retirement.
 
 ## Milestone finishes and cumulative savings
 
 **Promotion gate.** Follow development, test, then production. An exit needs promotion to test, a passing Automated Test Framework (ATF) run on test, and readiness for production promotion. Later entries cite the preceding test release and ATF result. ATF never runs on production. The initial entry instead requires all three instances, ATF enabled on test, and an empty application promoted along the path. Production approval and customer acceptance are not timed codebase dependencies.
 
-**First slice.** M-01 and S-01 precede step 1; S-01 records current Complaints behavior. Days 3 to 10 may write code for all three passes. A pass enters only when its gate permits promotion to test. Days 11 to 15 contain three serial test ATF and harness gate runs: S-02/M-02 for PS-01; S-03 for the remaining reads; then S-04/M-03 for writes, workflows and interfaces, with a role-based access check. No run length or individual gate finish is measured. If the runs do not fit, preserve their order, move dependent finishes, and mark any finish that cannot be supported by sequencing **to be verified**.
+**First slice.** M-01 and S-01 precede step 1; S-01 records current Complaints behavior. Days 3 to 10 may write code for all three passes. A pass enters only when its gate permits promotion to test. The With Blitzy P2 estimate assumes three serial test ATF and harness runs fit Days 11 to 15: S-02/M-02 for PS-01, S-03 for the remaining reads, then S-04/M-03 for writes, workflows and interfaces, with a role-based access check. If the runs overrun, retain their order and move the dependent finishes.
 
-The [milestone ledger](data/milestone-finishes.csv) supplies the step, paired finish and criterion rows. Only M-02, M-03 and M-04 have conditional or planned offsets. The cumulative savings below come from paired displayed phase rows, not from allocating effort to individual gates.
+The [milestone ledger](data/milestone-finishes.csv) records the steps, finishes from notice to proceed and detailed exit criteria. Each estimate uses the end of its phase, not a separate allocation to the gate. For cumulative hours saved, subtract With Blitzy from Without Blitzy using low against low and high against high.
 
-| Milestone | Canonical step | With Blitzy changed-code finish | Without Blitzy finish | Exit basis | Cumulative saving on sized hours |
-| --- | --- | --- | --- | --- | --- |
-| M-01 | Before step 1; no computed step | to be verified | to be verified | Platform approach recorded and current system cataloged. | to be verified |
-| M-02 | 1 | Day 15 (Week 2.1), first-slice upper bound only if all three serial gates fit Days 11 to 15 | to be verified | Foundation application on test; PS-01 cases reach expected classes. | to be verified |
-| M-03 | 1 | Day 15 (Week 2.1), first-slice upper bound only if all three serial gates fit Days 11 to 15 | to be verified | First project complete: all three passes close in order and role checks pass. | ~800 |
-| M-04 | 3 | Day 45 (Week 6.4, Month 1.5), nominal if M-03 and the wave entry and exit gates fit the plan; actual finish to be verified | to be verified | Each wave module passes its recorded cases; a bridge or replacement is ready for each open link at entry. | ~6,300 |
-| M-05 | 3 | to be verified | to be verified | Start each caller-driven interface after its first in-scope caller passes its code gate on test with a passing ATF result. Start each inbound-only binding after the consuming module's code release reaches test and has a passing ATF result there. The FOIA module consumes IF-685; the privacy module consumes IF-688. Require recorded passing test evidence for the planned changes to roles, integrations, notifications and reporting. Require a caller list showing that no caller of a replaced interface remains on ArkCase. Exit after promotion from development to test, passing ATF on test and readiness to promote to production. | ~6,300 on sized work, plus work to be verified |
-| M-06 | 3 | to be verified | to be verified | Enter per module after its code phase passes, with that release on test and its passing ATF result on test. Require accepted tooling and reconciliation of record, field and attachment counts and checksums on test data. No live transfer or change of system of record. | ~6,300 on sized work, plus work to be verified |
-| M-07 | 4 | to be verified | to be verified | Whole-system parity passes after M-04, M-05 and M-06. | ~6,300 on sized work, plus work to be verified |
-| M-08 | 4 | to be verified | to be verified | Codebase ready for cutover after M-07. Live transfer and retirement by case type follow outside the schedule. | ~6,300 on sized work, plus work to be verified |
+| Milestone | Canonical step | With Blitzy finish (estimate) | Without Blitzy finish (estimate) | Exit basis | Cumulative hours saved (estimate) |
+| --- | --- | --- | --- | --- | ---: |
+| M-01 | Before step 1; no computed step | 1.0 to 2.0 weeks | 5.0 to 8.3 weeks | Platform approach recorded and current system cataloged. | ~480 to 760 |
+| M-02 | 1 | 3.1 to 4.5 weeks | 2.6 to 3.7 months | Foundation application on test; PS-01 cases reach expected classes. | ~1,530 to 1,960 |
+| M-03 | 1 | 3.1 to 4.5 weeks | 2.6 to 3.7 months | First project complete: all three passes close in order and role checks pass. | ~1,530 to 1,960 |
+| M-04 | 3 | 7.4 to 8.8 weeks | 6.7 to 8.2 months | Each wave module passes its recorded cases; a bridge or replacement is ready for each open link at entry. | ~7,930 to 8,960 |
+| M-05 | 3 | 7.4 to 8.8 weeks | 6.7 to 8.2 months | Start each caller-driven interface after its first in-scope caller passes its code gate on test with a passing ATF result. Start each inbound-only binding after the consuming module's code release reaches test and has a passing ATF result there. The FOIA module consumes IF-685; the privacy module consumes IF-688. Require recorded passing test evidence for the planned changes to roles, integrations, notifications and reporting. Require a caller list showing that no caller of a replaced interface remains on ArkCase. Exit after promotion from development to test, passing ATF on test and readiness to promote to production. | ~7,930 to 8,960 |
+| M-06 | 3 | 7.4 to 8.8 weeks | 6.7 to 8.2 months | Enter per module after its code phase passes, with that release on test and its passing ATF result on test. Require accepted tooling and reconciliation of record, field and attachment counts and checksums on test data. No live transfer or change of system of record. | ~7,930 to 8,960 |
+| M-07 | 4 | 9.1 to 12.1 weeks | 7.4 to 9.6 months | Whole-system parity passes after M-04, M-05 and M-06. | ~8,530 to 9,960 |
+| M-08 | 4 | 9.1 to 12.1 weeks | 7.4 to 9.6 months | Codebase ready for cutover after M-07. Live transfer and retirement by case type follow outside the schedule. | ~8,530 to 9,960 |
 
-M-02 and M-03 share a planning ceiling, not a finish date or a simultaneous exit. M-04's offset is `15 + 2 × 15 = 45` days; it does not size M-05 or M-06. M-05 to M-08 remain in their steps by order only. Keep the same M IDs and steps in both charts, the milestone catalog and the paired comparison. Only the sequencing view adds S-01 to S-04; S-01 stays outside the grid.
+Shared phase-end estimates do not imply simultaneous gate exits. M-02 and M-03 use the end of P2; M-04 to M-06 use the end of P3; and M-07 and M-08 use the end of P4. Keep the same M IDs and steps in both charts, the milestone catalog and the paired comparison. Only the sequencing view adds S-01 to S-04; S-01 stays outside the grid.
 
 **Milestone-to-effort crosswalk.** Match the milestone ID in the milestone ledger to its phase in the phase ledger. Use the exact workstream ledger labels below to identify the effort scope; a match does not assign hours to the gate.
 
 | Milestone | Phase | Workstream ledger labels | Effort treatment |
 | --- | --- | --- | --- |
-| M-01 | P1 | None dedicated | Discovery and design are unsized. |
-| M-02 | P2 | `Proof slice` | Unsized child. Do not assign the Complaints parent hours to this gate; the pre-slice foundation is also unsized. |
-| No program milestone | P2 | `Complaints, first pass` | Unsized child for the remaining read-only functions. |
-| M-03 | P2 | `Complaints, all three passes`; `Complaints, remainder` | The parent covers all sized Complaints translation, not just the remainder. The remainder is an unsized child. |
-| M-04 | P3 | `Wave 1`; `Wave 2`; `Wave 3`; `Wave 4`; `Rounding, wave rows to the P3 row` | The four waves cover all sized P3 translation. Use the rounding row only to reconcile their displayed sum to P3; it is not labor. |
-| M-05 | P3 | `Interfaces` | Partial and unsized. The row does not size the full cross-cutting scope, which also includes roles, notifications and reporting. |
-| M-06 | P3 | `Data tooling` | Partial and unsized. No dedicated row sizes test-data reconciliation. |
-| M-07 | P4 | None dedicated | Whole-system parity effort is to be verified; cumulative savings do not size it. |
-| M-08 | P4 | None dedicated | Cutover-readiness effort is to be verified; cumulative savings do not size it. |
+| M-01 | P1 | `Recording and expert input`; `Technical governance` | P1 fixed effort covers discovery and design; only the P1 share of each workstream belongs here. |
+| M-02 | P2 | `Proof slice` | The pass has no separate hours. Foundation effort is included in P2 fixed work. |
+| No program milestone | P2 | `Complaints, first pass` | The remaining read-only pass has no separate hours. |
+| M-03 | P2 | `Complaints, all three passes`; `Complaints, remainder` | The parent is translation for all passes. The remainder has no separate hours. |
+| M-04 | P3 | `Wave 1`; `Wave 2`; `Wave 3`; `Wave 4`; `Rounding, wave rows to the P3 row` | The waves cover P3 translation. The rounding line reconciles the displayed sum to P3; it is not labor. |
+| M-05 | P3 | `Interfaces` | The P3 interface allocation contributes to cross-cutting work; it is not the whole scope of roles, notifications and reporting. |
+| M-06 | P3 | `Data tooling` | The P3 tooling share contributes to readiness. It does not isolate test-data reconciliation or time a live transfer. |
+| M-07 | P4 | `Automated parity review` | The P4 allocation contributes to whole-system parity, without assigning hours to the gate. |
+| M-08 | P4 | `Data tooling`; `Automated parity review` | P4 fixed work includes cutover readiness. It is not an additional workstream or a live cutover estimate. |
 
-The three Complaints child rows sit under the sized parent. They have no separate effort allocation and do not enter the sums. `Recording and expert input`, `Technical governance` and `Automated parity review` are separately unsized, with no basis to assign them exclusively to a phase or milestone. `Total` rolls up sized P2 and P3 work. Neither that row nor cumulative milestone savings represent additional labor or savings to add to their components.
+The three Complaints child rows remain part of the translation-only parent and do not enter the sums. The fixed workstream rows pool the allocated shares across phases. `Total` rolls up all four phases. Neither that row nor cumulative savings add labor or savings to their components.
 
 ## Exact and displayed workstream arithmetic
 
-The [workstream ledger](data/workstream-hours.csv) holds displayed values. Exact products below apply only to independently sized work; unsized rows do not enter the sums. Do not split the Complaints parent across its three passes. Their item counts do not measure effort.
+For each approach and case, multiply each phase's fixed hours by its allocation percentages and sum by workstream. Divide technical governance equally among architecture, security and release review; round each review half up to a whole hour for display.
 
-| Workstream | Exact Without | Exact With | Displayed Without | Displayed With | Displayed saving | Sizing basis |
-| --- | ---: | ---: | ---: | ---: | ---: | --- |
-| Complaints, all three passes | 833 | 50 | ~850 | ~50 | ~800 | 1 slice |
-| Proof slice | to be verified | to be verified | to be verified | to be verified | to be verified | Part of Complaints; no separate effort basis |
-| Complaints, first pass | to be verified | to be verified | to be verified | to be verified | to be verified | Part of Complaints; no separate effort basis |
-| Complaints, remainder | to be verified | to be verified | to be verified | to be verified | to be verified | Part of Complaints; no separate effort basis |
-| Wave 1 | 833 | 50 | ~850 | ~50 | ~800 | 1 equivalent |
-| Wave 2 | 1,666 | 100 | ~1,650 | ~100 | ~1,550 | 2 equivalents |
-| Wave 3 | 1,666 | 100 | ~1,650 | ~100 | ~1,550 | 2 equivalents |
-| Wave 4 | 1,666 | 100 | ~1,650 | ~100 | ~1,550 | 2 equivalents |
-| Rounding, wave rows to the P3 row | 0 | 0 | ~50 | 0 | ~50 | P3 display less sum of displayed wave rows |
-| Interfaces | to be verified | to be verified | to be verified | to be verified | to be verified | Caller-driven work waits per interface for the first in-scope caller to pass its code gate on test. Inbound-only bindings IF-685 and IF-688 wait for the consuming module's code release on test and a passing ATF result there. |
-| Recording and expert input | to be verified | to be verified | to be verified | to be verified | to be verified | Waits for customer access |
-| Technical governance | to be verified | to be verified | to be verified | to be verified | to be verified | Waits for phase basis for architecture, security and release reviews |
-| Automated parity review | to be verified | to be verified | to be verified | to be verified | to be verified | Waits for a phase basis |
-| Data tooling | to be verified | to be verified | to be verified | to be verified | to be verified | Waits for content volumes |
-| **Total** | **6,664** | **400** | **~6,700 plus fixed work to be verified** | **~400 plus fixed work to be verified** | **~6,300 on sized hours only** | **Sized rows only; fixed work to be verified** |
+| Phase | Fixed-hour allocation |
+| --- | --- |
+| P1 | 50% recording and expert input; 50% technical governance |
+| P2 | 40% recording and expert input; 30% automated parity review; 30% technical governance |
+| P3 | 40% interfaces; 20% data tooling; 20% automated parity review; 20% technical governance |
+| P4 | 40% data tooling; 60% automated parity review |
 
-**Exact P3 check:** `833 + 3 × 1,666 = 5,831`; `50 + 3 × 100 = 350`. **Display check:** `5,850 − (850 + 3 × 1,650) = 50`; `350 − (50 + 3 × 100) = 0`. The zero is a known rounding difference, not an estimate of fixed work. Adding the corrected wave sum and the Complaints parent gives the displayed totals, with no unsized rows in the sums.
+The [workstream ledger](data/workstream-hours.csv) holds the displayed values and endpoints. Subtract With Blitzy from Without Blitzy using low against low and high against high. The Complaints parent carries translation only; item counts do not measure effort for any of its three passes.
 
-| Comparison | Displayed difference | Percentage basis | Displayed percentage |
-| --- | ---: | ---: | ---: |
-| Recorded benchmark inputs | ~783 | 783 / 833 | 94% |
-| P2 and full Complaints | ~800 | 800 / 850 | 94% |
-| P3 sized translation | ~5,500 | 5,500 / 5,850 | 94% |
-| Total sized translation | ~6,300 | 6,300 / 6,700 | 94% |
+| Workstream | Without Blitzy (estimate) | With Blitzy (estimate) | Saved (estimate) | Basis |
+| --- | ---: | ---: | ---: | --- |
+| Complaints, all three passes | ~850 | ~50 | ~800 | yes, 1 slice |
+| Proof slice | to be verified | to be verified | to be verified | no; part of the Complaints row |
+| Complaints, first pass | to be verified | to be verified | to be verified | no; part of the Complaints row |
+| Complaints, remainder | to be verified | to be verified | to be verified | no; part of the Complaints row |
+| Wave 1 | ~850 | ~50 | ~800 | yes, 1 equivalent |
+| Wave 2 | ~1,650 | ~100 | ~1,550 | yes, 2 equivalents |
+| Wave 3 | ~1,650 | ~100 | ~1,550 | yes, 2 equivalents |
+| Wave 4 | ~1,650 | ~100 | ~1,550 | yes, 2 equivalents |
+| Rounding, wave rows to the P3 row | ~50 | 0 | ~50 | reconciling line; exact translation total Without Blitzy: 6,664 |
+| Interfaces | ~480 to 800 | ~120 to 200 | ~360 to 600 | yes, planning assumption; least certain: callers per interface not stated |
+| Recording and expert input | ~460 to 780 | ~120 to 240 | ~340 to 540 | yes, planning assumption |
+| Technical governance | ~660 to 1,110 | ~165 to 310 | ~495 to 800 | yes, planning assumption |
+| Automated parity review | ~840 to 1,450 | ~225 to 430 | ~615 to 1,020 | yes, planning assumption |
+| Data tooling | ~560 to 960 | ~140 to 260 | ~420 to 700 | yes, planning assumption; least certain: content volumes not stated |
+| **Total** | **~9,700 to 11,800** | **~1,170 to 1,840** | **~8,530 to 9,960** | sum of displayed rows |
+| Architecture review | ~220 to 370 | ~55 to 103 | ~165 to 267 | yes, one third of technical governance, rounded |
+| Security review | ~220 to 370 | ~55 to 103 | ~165 to 267 | yes, one third of technical governance, rounded |
+| Release review | ~220 to 370 | ~55 to 103 | ~165 to 267 | yes, one third of technical governance, rounded |
 
-These are savings on sized work only. A time saving or time-compression percentage is **to be verified** while either approach's comparable finish is unsized.
+**Exact P3 check:** `833 + 3 × 1,666 = 5,831`; `50 + 3 × 100 = 350`. **Display check:** `5,850 − (850 + 3 × 1,650) = 50`; `350 − (50 + 3 × 100) = 0`. The zero is a calculated rounding difference, not missing work. The five fixed workstreams sum to ~3,000 to 5,100 Without Blitzy and ~770 to 1,440 With Blitzy. Add these to the Complaints parent and the corrected wave sum. The three Complaints children and the three review details do not enter Total. The With Blitzy high-end reviews add to 309 after rounding, but technical governance retains its 310 hours.
+
+**Savings.** Pair low against low and high against high. Divide each hours difference by the displayed Without Blitzy hours for that case. For time, subtract the unrounded finishes in weeks, then apply the duration-unit rule. Divide each unrounded time difference by the corresponding Without Blitzy finish, and round percentages to whole numbers.
+
+| Comparison | Without Blitzy hours | With Blitzy hours | Hours saved | Hours reduction | Time saved | Time reduction |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| Recorded benchmark slice, translation hours only | ~833 | ~50 | ~783 | 94% | — | — |
+| First project (M-03) | ~1,850 to 2,550 | ~320 to 590 | ~1,530 to 1,960 | 83% to 77% | 8.1 to 11.6 weeks | 72% at both ends |
+| Full estate (M-08) | ~9,700 to 11,800 | ~1,170 to 1,840 | ~8,530 to 9,960 | 88% to 84% | 5.3 to 6.8 months | 72% to 71% |
+
+The displayed differences behind about 8,500 to 10,000 hours saved are 8,530 and 9,960. The program's hours reduction is lower than on translation alone because fixed work compresses less.
 
 ## First-project slice and pod arithmetic
 
-**Benchmark slice execution:** The [benchmark ledger](data/benchmark.csv) uses recorded completed work (`benchmark_recorded_completed_hours`, ~783) as the saving per slice in the benchmark comparison. For Complaints translation, use the inferred rates `without_blitzy_hours_per_slice` (833, from `benchmark_recorded_total_hours`) and `with_blitzy_hours_per_slice` (50, from `benchmark_recorded_open_hours`). One slice covers all Complaints source lines; the extrapolated package saving is ~800 sized hours, not a role or pass estimate.
+**Benchmark slice execution.** The [benchmark ledger](data/benchmark.csv) holds the recorded per-slice saving (`benchmark_recorded_completed_hours`, ~783) and the inferred translation rates of 833 and 50. One slice covers all Complaints source lines; its ~800 estimated translation hours saved do not measure any role or individual pass.
 
 | Assumed stage | Benchmark `name` key | Days | Length | Codebase work |
 | --- | --- | --- | ---: | --- |
 | Reverse engineering | `benchmark_reverse_engineering_days` | 1 to 2 | 2 days | Package the Complaints baseline already recorded before step 1, including its case definitions, with the frozen rule, workflow and interface inventory. S-01 remains a prior prerequisite; this stage adds no recording work. |
 | Target code completion | `benchmark_target_code_completion_days` | 3 to 10 | 8 days | Complete tables, rules, flows, access controls, REST resources and pages; coding does not enter a later pass. |
 | Platform build and parity closure | `benchmark_platform_build_and_parity_days` | 11 to 15 | 5 days | Close PS-01, remaining reads and then write/workflow/interface gates with ATF and harness replay; include the bridge in the final pass. |
-| **Total** | `benchmark_planning_days` | **1 to 15** | **15 days** | **First-slice planning span; gate-run fit is to be verified.** |
+| **Total** | `benchmark_planning_days` | **1 to 15** | **15 days** | **First-slice planning span.** |
 
-| Verification pod role | Benchmark `name` key | Benchmark open-work hours | Complaints role hours |
-| --- | --- | ---: | --- |
-| Platform engineer | `benchmark_open_platform_engineer_hours` | 20 | to be verified |
-| Security administrator | `benchmark_open_security_administrator_hours` | 16 | to be verified |
-| Product owner | `benchmark_open_product_owner_hours` | 14 | to be verified |
-| **Total** | `benchmark_recorded_open_hours` | **50 (recorded)** | **~50 sized plus fixed work to be verified** |
+With Blitzy, P1 and P2 carry ~270 to 540 fixed hours. The benchmark open-work split of 20, 16 and 14 hours yields the 40%, 32% and 28% ratio; it is not a measure of Complaints. Apply each share to both fixed-work endpoints and round half up to whole hours. Add the single P2 translation figure separately.
 
-The role hours calculated from issue ETAs sum to `20 + 16 + 14 = 50`, matching the remaining hours recorded on line 27 of the Guide. They do not size Complaints work by role or establish staffing. Use the With Blitzy P1 and P2 rows of [phase-sizing.csv](data/phase-sizing.csv) for the Complaints pod total. P1 contributes no sized product and remains unsized; P2 contributes `1 × 50 = 50`. The same Without Blitzy scope has ~850 sized hours plus fixed work to be verified, and its duration is to be verified. The pod spans the plan through the conditional M-03 Week 2.1 offset; M-01 work is outside the changed-code clock and has no computed finish.
+| Verification pod component | Benchmark open-work hours | Share of P1 and P2 fixed work | With Blitzy person-hours (estimate) |
+| --- | ---: | ---: | ---: |
+| Platform engineer | 20 | 40% | ~108 to 216 |
+| Security administrator | 16 | 32% | ~86 to 173 |
+| Product owner | 14 | 28% | ~76 to 151 |
+| Complaints translation | — | — | ~50 |
+| **Total** | **50** | **100%** | **~320 to 590** |
+
+The pod total equals P1 and P2 person-hours in the [phase ledger](data/phase-sizing.csv). Its M-03 finish is 3.1 to 4.5 weeks from notice to proceed. The same Without Blitzy scope is ~1,850 to 2,550 hours and finishes in 2.6 to 3.7 months.
 
 ## Questions for human judgment
 
 | Missing input or decision | Dependent values and handling |
 | --- | --- |
-| Benchmark elapsed duration (`benchmark_elapsed_days`) | The assumed 2/8/5 calendar days give P2 its 15-day changed-code span. Day 15 is an upper bound for M-02 and M-03 only if all three serial test ATF and harness gates fit Days 11 to 15 in order. The same 15 days per wave cycle underpin the 30-day P3 wave span and the Day 45 M-04 offset. Benchmark elapsed time, actual gate days and unsupported dependent finishes are to be verified. |
-| Benchmark proxy coverage (`benchmark_scope_coverage`) | The measured 97,421 lines are the denominator for the one Complaints slice and the seven remaining equivalents allocated by wave. Using six named and two proxy modules to represent one comparable benchmark slice for both approaches is inferred. Coverage is to be verified; the calculated equivalents do not establish comparable scope. |
-| Transferability of benchmark labor rates | The inferred `without_blitzy_hours_per_slice` (833) and `with_blitzy_hours_per_slice` (50) support sized P2/P3, workstream and estate translation effort, displayed and cumulative sized savings, and the pod's ~50 sized hours. Actual rates, effort and savings are to be verified; the recorded hours are not measurements of either approach on Complaints or the remaining estate. |
-| Effective pipeline capacity (`parallel_pipelines`) | Four assumed concurrent pipelines let seven equivalents fit the two planned 15-day wave cycles. The P3 wave span and Day 45 M-04 offset also require M-03 on test with passing ATF by Day 15, a free pipeline in wave order, a bridge or replacement ready for each open link at entry, and timely wave exits. Effective capacity and actual wave timing are to be verified. |
-| Phase basis for both approaches | All fixed hours, full effort totals and any full-effort savings remain to be verified. Includes governance and parity review; does not replace the sized translation figures. |
-| Without Blitzy calendar basis | All phase spans, milestones M-01 through M-08, comparable time savings and time-compression percentages are to be verified. |
-| P1 duration and pre-PS-01 foundation duration, including recording S-01 | Both spans, M-01's finish and all notice-to-proceed finishes are to be verified. They are prerequisites, not Day 0 work and not zero. |
-| Lengths and fit of three serial test ATF and harness runs | Individual gate finishes are to be verified. The record does not establish that S-02/M-02, S-03 and S-04/M-03 fit Days 11 to 15. Preserve order; unsupported conflicting finishes, including dependent wave offsets, are to be verified. |
-| Wave-entry bridge or replacement readiness for each open link, including in-process links that need a target interface | Readiness at each planned wave entry is to be verified. A late bridge or replacement can move the P3 wave span and M-04, M-07 and M-08 finishes even if M-03 fits Day 15. The actual wave span and those finishes are to be verified. |
-| Complaints pass and role effort splits | The three pass rows and all role hours are to be verified. Keep the measured scope and sized parent total separate from these unmeasured splits. |
-| Caller code-gate readiness, replacement of remaining ArkCase callers and cross-cutting timing basis | Without a cross-cutting timing basis, per-interface effort and the M-05, full P3, M-07 and M-08 finishes are to be verified. See the M-05 row under Milestone finishes and cumulative savings for the requirements. |
-| Customer access | Recording/expert-input effort is to be verified; it depends on access to people and source behavior. |
-| Content volumes, deployed schema and customer configuration | Effort for data tooling and reconciliation is to be verified, as are the M-06, full P3, M-07 and M-08 finishes. M-06 requires accepted tooling and reconciliation of record, field and attachment counts and checksums on test data. The declaration union cannot establish deployment or attachment volumes. |
-| P4 basis and readiness work | P4 span, M-07 and M-08 finishes and finish from notice to proceed are to be verified. Test readiness does not date live transfer or retirement. |
-| Staffing | to be verified. No staffing estimate follows from four pipelines or the benchmark's role hours; leave all phase-ledger `fte` cells blank. |
+| Benchmark elapsed duration (`benchmark_elapsed_days`) | to be verified. The 15-day benchmark calendar is a planning input for P2 and each P3 cycle, not a measurement. |
+| Benchmark proxy coverage (`benchmark_scope_coverage`) | Confirm that the six named modules and two proxies are comparable in scope to the benchmark. Their measured 97,421 lines determine the equivalents but do not establish coverage. |
+| Transferability of benchmark labor rates | Check whether the inferred 833 and 50 person-hours per slice apply to Complaints and the remaining estate. They underpin the translation component, not the fixed-work estimates. |
+| Effective pipeline capacity (`parallel_pipelines`) | Confirm four concurrent pipelines and timely wave gates after the M-03 release on test and its passing ATF result. This supports the two P3 cycles. |
+| Lengths and fit of three serial test ATF and harness runs | The length of each gate run, individual gate finishes and whether all three runs fit the last stage are to be verified. |
+| Wave-entry bridge or replacement readiness for each open link, including in-process links that need a target interface | Confirm readiness at each planned wave entry. A late bridge or replacement can move the P3 milestones and the dependent P4 finishes. |
+| Complaints pass effort split | The three pass allocations are to be verified. Use the translation-only parent without treating an unknown split as zero. |
+| Validate the supplied phase basis, capacity, team assumption and workstream split | Check the estimated fixed effort, usable weekly capacity, team sizes and allocations under both approaches before treating the ranges as commitments. |
 
-M-04 marks completion of all four waves, not full P3, which also waits for M-05 and M-06. M-07 waits for all three milestones, and M-08 waits for M-07.
+M-04 marks completion of all four waves; P3 also needs M-05 and M-06. M-07 waits for all three milestones, and M-08 waits for M-07.
 
-**Sequencing decision.** Implementation sequencing governs milestone IDs, steps, gate requirements, and gate order. Day 15 is a changed-code upper bound for M-02 and M-03 only if all three gate runs fit the final stage. If they overrun, their finishes and dependent finishes move without changing gate order. The nominal wave span and M-04 offset depend on M-03 closing by Day 15 and on timely wave entry and exit gates. Unsupported finishes remain **to be verified**.
+**Sequencing decision.** Steps begin after M-01. Each nominal step is about 3 weeks, so steps 1 to 4 cover about 12 weeks. With Blitzy, the low ends of M-07 and M-08 fall 8.1 weeks after M-01, inside the nominal span of step 3. Their high ends fall in step 4. Keep step 4 by gate order and retain the estimated finishes. Implementation sequencing continues to govern IDs, steps and gate order.
 
-**Forward handoff.** The [benchmark ledger](data/benchmark.csv) supplies sizing inputs. The [phase ledger](data/phase-sizing.csv) supplies phase sizing and nominal changed-code offsets only. The [milestone ledger](data/milestone-finishes.csv) supplies the finish comparison, where modeled offsets remain conditional. The [workstream ledger](data/workstream-hours.csv) supplies the paired-hours chart. The milestone-to-effort crosswalk identifies partial coverage and unsized work and prevents double counting between component and rollup rows.
+**Forward handoff.** The [benchmark ledger](data/benchmark.csv) separates benchmark evidence from planning assumptions. The [phase ledger](data/phase-sizing.csv) supplies duration and cumulative finishes from notice to proceed for both cases. The [milestone ledger](data/milestone-finishes.csv) supplies the catalog and finish comparison. The [workstream ledger](data/workstream-hours.csv) supplies the paired-hours breakdown and chart. Use the milestone-to-effort crosswalk to avoid double counting. The schedule inputs remain internal to the calculation record.

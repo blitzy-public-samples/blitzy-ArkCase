@@ -1,8 +1,8 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "title": {
-    "text": "Milestone finish comparison",
-    "subtitle": "Dashed bars show planning offsets, not measured finishes.",
+    "text": "Milestone finish comparison (estimates)",
+    "subtitle": "Bars show the high end · Without Blitzy (dashed) · With Blitzy (solid)",
     "anchor": "start"
   },
   "background": "white",
@@ -11,27 +11,27 @@
   "height": {"step": 31},
   "data": {
     "values": [
-      {"milestone_id": "M-01", "step": "Before step 1; no computed step", "approach": "Without Blitzy", "offset_days": null, "finish": "to be verified"},
-      {"milestone_id": "M-01", "step": "Before step 1; no computed step", "approach": "With Blitzy", "offset_days": null, "finish": "to be verified"},
-      {"milestone_id": "M-02", "step": "1", "approach": "Without Blitzy", "offset_days": null, "finish": "to be verified"},
-      {"milestone_id": "M-02", "step": "1", "approach": "With Blitzy", "offset_days": 15, "finish": "Day 15 (Week 2.1), from the start of changed-code work; first-slice upper bound only if all three serial gates fit Days 11 to 15"},
-      {"milestone_id": "M-03", "step": "1", "approach": "Without Blitzy", "offset_days": null, "finish": "to be verified"},
-      {"milestone_id": "M-03", "step": "1", "approach": "With Blitzy", "offset_days": 15, "finish": "Day 15 (Week 2.1), from the start of changed-code work; first-slice upper bound only if all three serial gates fit Days 11 to 15"},
-      {"milestone_id": "M-04", "step": "3", "approach": "Without Blitzy", "offset_days": null, "finish": "to be verified"},
-      {"milestone_id": "M-04", "step": "3", "approach": "With Blitzy", "offset_days": 45, "finish": "Day 45 (Week 6.4, Month 1.5 cumulative), from the start of changed-code work; planning offset subject to M-03 and the wave gates"},
-      {"milestone_id": "M-05", "step": "3", "approach": "Without Blitzy", "offset_days": null, "finish": "to be verified"},
-      {"milestone_id": "M-05", "step": "3", "approach": "With Blitzy", "offset_days": null, "finish": "to be verified"},
-      {"milestone_id": "M-06", "step": "3", "approach": "Without Blitzy", "offset_days": null, "finish": "to be verified"},
-      {"milestone_id": "M-06", "step": "3", "approach": "With Blitzy", "offset_days": null, "finish": "to be verified"},
-      {"milestone_id": "M-07", "step": "4", "approach": "Without Blitzy", "offset_days": null, "finish": "to be verified"},
-      {"milestone_id": "M-07", "step": "4", "approach": "With Blitzy", "offset_days": null, "finish": "to be verified"},
-      {"milestone_id": "M-08", "step": "4", "approach": "Without Blitzy", "offset_days": null, "finish": "to be verified"},
-      {"milestone_id": "M-08", "step": "4", "approach": "With Blitzy", "offset_days": null, "finish": "to be verified"}
+      {"milestone_id": "M-01", "step": "Before step 1; no computed step", "approach": "Without Blitzy", "finish_low": 5.0, "finish_high": 8.3, "finish_unit": "weeks", "finish": "5.0 to 8.3 weeks"},
+      {"milestone_id": "M-01", "step": "Before step 1; no computed step", "approach": "With Blitzy", "finish_low": 1.0, "finish_high": 2.0, "finish_unit": "weeks", "finish": "1.0 to 2.0 weeks"},
+      {"milestone_id": "M-02", "step": "1", "approach": "Without Blitzy", "finish_low": 2.6, "finish_high": 3.7, "finish_unit": "months", "finish": "2.6 to 3.7 months"},
+      {"milestone_id": "M-02", "step": "1", "approach": "With Blitzy", "finish_low": 3.1, "finish_high": 4.5, "finish_unit": "weeks", "finish": "3.1 to 4.5 weeks"},
+      {"milestone_id": "M-03", "step": "1", "approach": "Without Blitzy", "finish_low": 2.6, "finish_high": 3.7, "finish_unit": "months", "finish": "2.6 to 3.7 months"},
+      {"milestone_id": "M-03", "step": "1", "approach": "With Blitzy", "finish_low": 3.1, "finish_high": 4.5, "finish_unit": "weeks", "finish": "3.1 to 4.5 weeks"},
+      {"milestone_id": "M-04", "step": "3", "approach": "Without Blitzy", "finish_low": 6.7, "finish_high": 8.2, "finish_unit": "months", "finish": "6.7 to 8.2 months"},
+      {"milestone_id": "M-04", "step": "3", "approach": "With Blitzy", "finish_low": 7.4, "finish_high": 8.8, "finish_unit": "weeks", "finish": "7.4 to 8.8 weeks"},
+      {"milestone_id": "M-05", "step": "3", "approach": "Without Blitzy", "finish_low": 6.7, "finish_high": 8.2, "finish_unit": "months", "finish": "6.7 to 8.2 months"},
+      {"milestone_id": "M-05", "step": "3", "approach": "With Blitzy", "finish_low": 7.4, "finish_high": 8.8, "finish_unit": "weeks", "finish": "7.4 to 8.8 weeks"},
+      {"milestone_id": "M-06", "step": "3", "approach": "Without Blitzy", "finish_low": 6.7, "finish_high": 8.2, "finish_unit": "months", "finish": "6.7 to 8.2 months"},
+      {"milestone_id": "M-06", "step": "3", "approach": "With Blitzy", "finish_low": 7.4, "finish_high": 8.8, "finish_unit": "weeks", "finish": "7.4 to 8.8 weeks"},
+      {"milestone_id": "M-07", "step": "4", "approach": "Without Blitzy", "finish_low": 7.4, "finish_high": 9.6, "finish_unit": "months", "finish": "7.4 to 9.6 months"},
+      {"milestone_id": "M-07", "step": "4", "approach": "With Blitzy", "finish_low": 9.1, "finish_high": 12.1, "finish_unit": "weeks", "finish": "9.1 to 12.1 weeks"},
+      {"milestone_id": "M-08", "step": "4", "approach": "Without Blitzy", "finish_low": 7.4, "finish_high": 9.6, "finish_unit": "months", "finish": "7.4 to 9.6 months"},
+      {"milestone_id": "M-08", "step": "4", "approach": "With Blitzy", "finish_low": 9.1, "finish_high": 12.1, "finish_unit": "weeks", "finish": "9.1 to 12.1 weeks"}
     ]
   },
   "transform": [
     {"calculate": "datum.milestone_id + ', ' + datum.approach", "as": "row_label"},
-    {"calculate": "replace(datum.finish, /(?=.{59})(.{1,58}) /g, '$1\\n')", "as": "wrapped_finish"}
+    {"calculate": "datum.finish_unit === 'weeks' ? datum.finish_high / (52 / 12) : datum.finish_high", "as": "finish_months"}
   ],
   "encoding": {
     "y": {
@@ -66,19 +66,16 @@
       }
     },
     {
-      "transform": [
-        {"filter": "isValid(datum.offset_days) && datum.offset_days > 0"},
-        {"calculate": "'Day ' + datum.offset_days", "as": "bar_label"}
-      ],
       "encoding": {
         "x": {
-          "field": "offset_days",
+          "field": "finish_months",
           "type": "quantitative",
-          "scale": {"domain": [0, 91.2], "nice": false},
+          "scale": {"domain": [0, 12], "nice": false},
           "axis": {
-            "title": "Quarters from start of changed-code work",
-            "values": [0, 30.4, 60.8, 91.2],
-            "labelExpr": "datum.value === 0 ? 'Start' : datum.value === 30.4 ? 'Month 1' : datum.value === 60.8 ? 'Month 2' : 'Quarter 1'",
+            "title": "Quarters from notice to proceed (estimate)",
+            "values": [0, 3, 6, 9, 12],
+            "labelExpr": "datum.value === 0 ? 'Start' : 'Quarter ' + (datum.value / 3)",
+            "labelFlush": false,
             "labelOverlap": false,
             "grid": true
           }
@@ -86,9 +83,10 @@
       },
       "layer": [
         {
-          "mark": {"type": "bar", "size": 12, "fill": "transparent", "strokeWidth": 2, "strokeDash": [4, 2]},
+          "mark": {"type": "bar", "size": 12, "fill": "transparent", "strokeWidth": 2},
           "encoding": {
             "x2": {"datum": 0},
+            "strokeDash": {"condition": {"test": "datum.approach === 'Without Blitzy'", "value": [4, 2]}, "value": [1, 0]},
             "stroke": {
               "field": "approach",
               "type": "nominal",
@@ -99,7 +97,7 @@
               {"field": "milestone_id", "type": "nominal", "title": "Milestone"},
               {"field": "step", "type": "nominal", "title": "Step"},
               {"field": "approach", "type": "nominal", "title": "Approach"},
-              {"field": "finish", "type": "nominal", "title": "Finish"}
+              {"field": "finish", "type": "nominal", "title": "Finish (estimate)"}
             ]
           }
         },
@@ -115,25 +113,17 @@
           }
         },
         {
-          "mark": {"type": "text", "align": "left", "baseline": "middle", "dx": 8, "fontSize": 12, "fontWeight": "bold"},
-          "encoding": {"text": {"field": "bar_label"}}
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "middle",
+            "dx": 8,
+            "fontSize": 12,
+            "fontWeight": {"expr": "datum.milestone_id === 'M-03' || datum.milestone_id === 'M-08' ? 'bold' : 'normal'"}
+          },
+          "encoding": {"text": {"field": "finish", "type": "nominal"}}
         }
       ]
-    },
-    {
-      "mark": {
-        "type": "text",
-        "align": "left",
-        "baseline": "middle",
-        "lineBreak": "\n",
-        "lineHeight": 13,
-        "fontSize": 12,
-        "fontWeight": {"expr": "datum.milestone_id === 'M-03' || datum.milestone_id === 'M-08' ? 'bold' : 'normal'"}
-      },
-      "encoding": {
-        "x": {"value": 293},
-        "text": {"field": "wrapped_finish", "type": "nominal"}
-      }
     }
   ],
   "config": {

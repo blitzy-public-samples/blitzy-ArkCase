@@ -1,9 +1,17 @@
-phase,approach,start,finish,months,fixed_hours,slice_equivalents,hours_per_slice,translation_hours,person_hours,fte,milestones
-P1,Without Blitzy,to be verified,to be verified,to be verified,to be verified,0,not sized,not sized,to be verified,,M-01
-P1,With Blitzy,to be verified,to be verified,to be verified,to be verified,0,not sized,not sized,to be verified,,M-01
-P2,Without Blitzy,to be verified,to be verified,to be verified,to be verified,1,833,833,~850 plus fixed work to be verified,,M-02;M-03
-P2,With Blitzy,"Day 0 (Week 0), start of changed-code work","Day 15 (Week 2.1), changed-code upper bound if all three gate runs fit Days 11 to 15",0.5,to be verified,1,50,50,~50 plus fixed work to be verified,,M-02;M-03
-P3,Without Blitzy,to be verified,to be verified,to be verified,to be verified,7,833,5831,"~5,850 plus fixed work to be verified",,M-04;M-05;M-06
-P3,With Blitzy,"Day 15 (Week 2.1), nominal changed-code boundary before wave work on Day 16; entry requires the M-03 release on test with passing ATF, a free pipeline in wave order, and a bridge or replacement ready for each open link","Day 45 (Week 6.4), nominal changed-code offset after 30 days of wave translation only, conditional on M-03 closing by Day 15 and timely wave entries and exits; actual wave span, M-04 finish and full P3 finish to be verified",1.0,to be verified,7,50,350,~350 plus fixed work to be verified,,M-04;M-05;M-06
-P4,Without Blitzy,to be verified,to be verified,to be verified,to be verified,0,not sized,not sized,to be verified,,M-07;M-08
-P4,With Blitzy,to be verified,to be verified,to be verified,to be verified,0,not sized,not sized,to be verified,,M-07;M-08
+phase,approach,start,finish,months,fixed_hours,slice_equivalents,hours_per_slice,translation_hours,person_hours,fte,milestones,case,team,weekly_capacity_hours,weeks,duration_display
+P1,Without Blitzy,0.0 weeks,5.0 weeks,1.153846154,600,0,not sized,not sized,600,,M-01,low,3,120,5.000000000,5.0 to 8.3 weeks
+P1,Without Blitzy,0.0 weeks,8.3 weeks,1.923076923,1000,0,not sized,not sized,1000,,M-01,high,3,120,8.333333333,5.0 to 8.3 weeks
+P1,With Blitzy,0.0 weeks,1.0 weeks,0.230769231,120,0,not sized,not sized,120,,M-01,low,3,120,1.000000000,1.0 to 2.0 weeks
+P1,With Blitzy,0.0 weeks,2.0 weeks,0.461538462,240,0,not sized,not sized,240,,M-01,high,3,120,2.000000000,1.0 to 2.0 weeks
+P2,Without Blitzy,5.0 weeks,2.6 months,1.442307692,400,1,833,833,1250,,M-02;M-03,low,5,200,6.250000000,6.3 to 7.8 weeks
+P2,Without Blitzy,8.3 weeks,3.7 months,1.788461538,700,1,833,833,1550,,M-02;M-03,high,5,200,7.750000000,6.3 to 7.8 weeks
+P2,With Blitzy,1.0 weeks,3.1 weeks,0.494505495,150,1,50,50,200,,M-02;M-03,low,3,120,2.142857143,2.1 to 2.5 weeks
+P2,With Blitzy,2.0 weeks,4.5 weeks,0.576923077,300,1,50,50,350,,M-02;M-03,high,3,120,2.500000000,2.1 to 2.5 weeks
+P3,Without Blitzy,2.6 months,6.7 months,4.067307692,1200,7,833,5831,7050,,M-04;M-05;M-06,low,10,400,17.625000000,4.1 to 4.5 months
+P3,Without Blitzy,3.7 months,8.2 months,4.528846154,2000,7,833,5831,7850,,M-04;M-05;M-06,high,10,400,19.625000000,4.1 to 4.5 months
+P3,With Blitzy,3.1 weeks,7.4 weeks,0.989010989,300,7,50,350,650,,M-04;M-05;M-06,low,3,120,4.285714286,4.3 weeks
+P3,With Blitzy,4.5 weeks,8.8 weeks,0.989010989,500,7,50,350,850,,M-04;M-05;M-06,high,3,120,4.285714286,4.3 weeks
+P4,Without Blitzy,6.7 months,7.4 months,0.769230769,800,0,not sized,not sized,800,,M-07;M-08,low,6,240,3.333333333,3.3 to 5.8 weeks
+P4,Without Blitzy,8.2 months,9.6 months,1.346153846,1400,0,not sized,not sized,1400,,M-07;M-08,high,6,240,5.833333333,3.3 to 5.8 weeks
+P4,With Blitzy,7.4 weeks,9.1 weeks,0.384615385,200,0,not sized,not sized,200,,M-07;M-08,low,3,120,1.666666667,1.7 to 3.3 weeks
+P4,With Blitzy,8.8 weeks,12.1 weeks,0.769230769,400,0,not sized,not sized,400,,M-07;M-08,high,3,120,3.333333333,1.7 to 3.3 weeks

@@ -50,12 +50,51 @@ benchmark_target_code_completion_days,8,calendar days,ASSUMED: AAP 0.6.1 assigns
 benchmark_platform_build_and_parity_days,5,calendar days,ASSUMED: AAP 0.6.1 assigns the last stage to platform build and parity closure
 benchmark_planning_days,15,calendar days per slice,ASSUMED: AAP 0.6.1; sum of the three assumed stages and not a measured duration
 parallel_pipelines,4,parallel pipelines,ASSUMED: AAP 0.6.1; model capacity and not an observed quantity
-sequence_step_days,21,calendar days per nominal step,ASSUMED: AAP 0.3.4 and 0.6.1; starts from changed-code work and is not a measured finish
+sequence_step_days,21,calendar days per nominal step,ASSUMED: AAP 0.3.4 and 0.6.1; not a measured finish
 calendar_days_per_week,7,calendar days per week,ASSUMED: AAP 0.6.2 calendar conversion
-calendar_days_per_month,30.4,calendar days per month,ASSUMED: AAP 0.6.2 calendar conversion
 benchmark_elapsed_days,to be verified,calendar days,UNAVAILABLE: AAP 0.6.1 reports no recorded elapsed duration; the planning duration does not supply it
-phase_basis,to be verified,phase sizing basis,UNAVAILABLE: AAP 0.6.1 supplies no phase basis for fixed hours or Without Blitzy durations
-fixed_hours,to be verified,person-hours by phase and approach,UNAVAILABLE: AAP 0.6.1-0.6.2; no phase basis for either approach
-staffing,to be verified,staffing quantity,UNAVAILABLE: AAP 0.6.1; no staffing quantity supplied; benchmark role hours are not staffing
 complaints_gate_run_days,to be verified,calendar days per gate run,UNAVAILABLE: AAP 0.3.4; no timing for the three serial test gates or evidence that they fit in the final stage
-preslice_foundation_days,to be verified,calendar days,UNAVAILABLE: AAP 0.6.2; foundation duration is unsized and outside the changed-code clock
+hours_per_engineer_week,40,engineer hours per engineer per week,PLANNING ASSUMPTION: weekly engineer capacity
+weeks_per_month,52/12,weeks per month,PLANNING ASSUMPTION: calendar conversion using 52 weeks and 12 months
+preslice_foundation_phase,P2,schedule phase,PLANNING ASSUMPTION: foundation work is included in P2 fixed effort and inside the notice-to-proceed clock
+p1_without_blitzy_team,3,engineers,PLANNING ASSUMPTION: P1 Without Blitzy team
+p1_with_blitzy_team,3,engineers,PLANNING ASSUMPTION: P1 With Blitzy team
+p2_without_blitzy_team,5,engineers,PLANNING ASSUMPTION: P2 Without Blitzy team
+p2_with_blitzy_team,3,engineers,PLANNING ASSUMPTION: P2 With Blitzy team
+p3_without_blitzy_team,10,engineers,PLANNING ASSUMPTION: P3 Without Blitzy team in parallel pods
+p3_with_blitzy_team,3,engineers,PLANNING ASSUMPTION: P3 With Blitzy team
+p4_without_blitzy_team,6,engineers,PLANNING ASSUMPTION: P4 Without Blitzy team
+p4_with_blitzy_team,3,engineers,PLANNING ASSUMPTION: P4 With Blitzy team
+p1_without_blitzy_fixed_hours_low,600,person-hours,PLANNING ASSUMPTION: P1 Without Blitzy low fixed effort
+p1_without_blitzy_fixed_hours_high,1000,person-hours,PLANNING ASSUMPTION: P1 Without Blitzy high fixed effort
+p1_with_blitzy_fixed_hours_low,120,person-hours,PLANNING ASSUMPTION: P1 With Blitzy low fixed effort
+p1_with_blitzy_fixed_hours_high,240,person-hours,PLANNING ASSUMPTION: P1 With Blitzy high fixed effort
+p2_without_blitzy_fixed_hours_low,400,person-hours,PLANNING ASSUMPTION: P2 Without Blitzy low fixed effort
+p2_without_blitzy_fixed_hours_high,700,person-hours,PLANNING ASSUMPTION: P2 Without Blitzy high fixed effort
+p2_with_blitzy_fixed_hours_low,150,person-hours,PLANNING ASSUMPTION: P2 With Blitzy low fixed effort
+p2_with_blitzy_fixed_hours_high,300,person-hours,PLANNING ASSUMPTION: P2 With Blitzy high fixed effort
+p3_without_blitzy_fixed_hours_low,1200,person-hours,PLANNING ASSUMPTION: P3 Without Blitzy low fixed effort
+p3_without_blitzy_fixed_hours_high,2000,person-hours,PLANNING ASSUMPTION: P3 Without Blitzy high fixed effort
+p3_with_blitzy_fixed_hours_low,300,person-hours,PLANNING ASSUMPTION: P3 With Blitzy low fixed effort
+p3_with_blitzy_fixed_hours_high,500,person-hours,PLANNING ASSUMPTION: P3 With Blitzy high fixed effort
+p4_without_blitzy_fixed_hours_low,800,person-hours,PLANNING ASSUMPTION: P4 Without Blitzy low fixed effort
+p4_without_blitzy_fixed_hours_high,1400,person-hours,PLANNING ASSUMPTION: P4 Without Blitzy high fixed effort
+p4_with_blitzy_fixed_hours_low,200,person-hours,PLANNING ASSUMPTION: P4 With Blitzy low fixed effort
+p4_with_blitzy_fixed_hours_high,400,person-hours,PLANNING ASSUMPTION: P4 With Blitzy high fixed effort
+p1_recording_and_expert_input_share,50,percent of phase fixed hours,PLANNING ASSUMPTION: P1 workstream split
+p1_technical_governance_share,50,percent of phase fixed hours,PLANNING ASSUMPTION: P1 workstream split
+p2_recording_and_expert_input_share,40,percent of phase fixed hours,PLANNING ASSUMPTION: P2 workstream split
+p2_automated_parity_review_share,30,percent of phase fixed hours,PLANNING ASSUMPTION: P2 workstream split
+p2_technical_governance_share,30,percent of phase fixed hours,PLANNING ASSUMPTION: P2 workstream split
+p3_interfaces_share,40,percent of phase fixed hours,PLANNING ASSUMPTION: P3 workstream split
+p3_data_tooling_share,20,percent of phase fixed hours,PLANNING ASSUMPTION: P3 workstream split
+p3_automated_parity_review_share,20,percent of phase fixed hours,PLANNING ASSUMPTION: P3 workstream split
+p3_technical_governance_share,20,percent of phase fixed hours,PLANNING ASSUMPTION: P3 workstream split
+p4_data_tooling_share,40,percent of phase fixed hours,PLANNING ASSUMPTION: P4 workstream split
+p4_automated_parity_review_share,60,percent of phase fixed hours,PLANNING ASSUMPTION: P4 workstream split
+technical_governance_architecture_review_share,1/3,fraction of technical governance hours,PLANNING ASSUMPTION: equal review split
+technical_governance_security_review_share,1/3,fraction of technical governance hours,PLANNING ASSUMPTION: equal review split
+technical_governance_release_review_share,1/3,fraction of technical governance hours,PLANNING ASSUMPTION: equal review split
+pod_platform_engineer_share,40,percent of With Blitzy P1 and P2 fixed hours,PLANNING ASSUMPTION: benchmark open-work ratio (20 of 50) and not a Complaints measurement
+pod_security_administrator_share,32,percent of With Blitzy P1 and P2 fixed hours,PLANNING ASSUMPTION: benchmark open-work ratio (16 of 50) and not a Complaints measurement
+pod_product_owner_share,28,percent of With Blitzy P1 and P2 fixed hours,PLANNING ASSUMPTION: benchmark open-work ratio (14 of 50) and not a Complaints measurement
