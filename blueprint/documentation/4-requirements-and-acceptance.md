@@ -10,7 +10,7 @@ The requirements define which behavior to keep, what may change, and what eviden
 
 **Traceable obligations.** The Complaints rules and backlog connect to named ServiceNow artifacts, planned tests and acceptance criteria.
 
-**Read-only proof.** For the complaint list (BL-001) and detail (BL-002), PS-01 proposes comparing recorded and replayed requests, responses and resulting case state field by field. See Functional parity matrix.
+**Read-only proof.** For the complaint list (BL-001) and detail (BL-002), PS-01 proposes comparing recorded and replayed requests, responses and resulting case state field by field. The planned proof-slice cases appear in Functional parity matrix.
 
 **Explicit differences.** The planned cases separate equivalent behavior from platform replacements and intentional contract changes.
 
@@ -229,7 +229,7 @@ Each path shows the requirement with the most distinct planned tests, counting u
 | Backlog-only functional requirement | `not applicable` means no future-state rule applies. The backlog item still has a requirement, artifact, test and criterion. | FR-070 links the complaint list (BL-001) to proof-slice exit (AC-04). | 15 |
 | Non-functional requirement | The agreed non-functional target determines acceptance. An unknown association or target reads `not stated in the plan`. | NFR-05 links cleanup and separate Delete-queue checks to retention acceptance (AC-33). | 7 |
 
-A rejected read and a successful read both need evidence. Writes and transitions instead compare before-and-after state, including case, task, audit and content effects as applicable. See Implementation plan, Master test strategy for the comparison method.
+A rejected read and a successful read both need evidence. Writes and transitions instead compare before-and-after state, including case, task, audit and content effects as applicable. The comparison method for writes and transitions is in Implementation plan, Master test strategy.
 
 ## Acceptance criteria you sign off on
 
@@ -280,7 +280,7 @@ Acceptance requires evidence for the technical gate and a separate approval reco
 | AC-37 met | Live transfer accepted / ServiceNow owns all records / AC-37 met? | Retire ArkCase for this case type |
 | Every confirmed type retired | Retire ArkCase for this case type | Shut down ArkCase |
 
-The [acceptance register](data/4-acceptance-criteria.csv) has 38 criteria, ordered below by release gate and decision. See Implementation plan, Implementation sequencing for gate order, milestone identifiers and promotion prerequisites.
+The [acceptance register](data/4-acceptance-criteria.csv) has 38 criteria, ordered below by release gate and decision. Gate order, milestone identifiers and promotion prerequisites are in Implementation plan, Implementation sequencing.
 
 | Gate or decision | Criteria | Evidence required |
 | --- | --- | --- |
@@ -317,7 +317,7 @@ The [acceptance register](data/4-acceptance-criteria.csv) has 38 criteria, order
 | Privacy requests | Active privacy profile and confirmed type | AC-26 | Not stated in the plan | AC-27 |
 | Other case types | Individually confirmed by the customer | AC-28 | Not stated in the plan | AC-29 |
 
-Each accessibility report identifies the assessed interface and shows results against the agreed checks for its confirmed type. Role evidence records intended and observed access to actions and data for allowed and denied identities. Test readiness does not transfer live records. See Implementation plan, Migration strategy for ownership during coexistence, live reconciliation and rollback.
+Each accessibility report identifies the assessed interface and shows results against the agreed checks for its confirmed type. Role evidence records intended and observed access to actions and data for allowed and denied identities. Test readiness does not transfer live records. Rules for ownership during coexistence, live reconciliation and rollback are in Implementation plan, Migration strategy.
 
 ## Evidence appendix
 
@@ -403,7 +403,7 @@ The [repository analysis method](../analysis/method.md) identifies the source co
 | PC-008 | Does the customer accept table-backed list freshness instead of the indexed response? |
 | PC-014, PC-024 | Does the customer accept platform authentication for signed-out detail and list requests? |
 | PC-013 | The effective ArkCase response is not stated in the plan. What status, full response and case state does the controlled baseline record? |
-| FR-050, FR-070 | Target error bodies are not stated in the plan. Which media type and body does the target contract require? See Implementation plan, Phase 1 project scope. |
+| FR-050, FR-070 | Target error bodies are not stated in the plan. Which media type and body does the target contract require? The proposed error contract is in Implementation plan, Phase 1 project scope. |
 | AC-16 | The deployed case inventory is not stated in the plan. Which lookup keys and profile-conditioned types does the customer confirm? |
 | AC-09, AC-17 | Effective roles and record policies are not stated in the plan. Which access expectations apply to each confirmed type? |
 | NFR-01 | Performance targets are not stated in the plan. What workload and response limits govern acceptance? |

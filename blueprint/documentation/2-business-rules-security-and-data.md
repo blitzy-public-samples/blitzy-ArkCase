@@ -14,7 +14,7 @@ The catalog identifies which behaviors to keep, which controls to map, and which
 
 **Complaints decisions.** Business rule and workflow entries distinguish the current rules and process branches. Future-state business rules identifies the proposed replacements and their conditions.
 
-**Proposed read-only check.** PS-01's field-by-field comparison covers [complaint list (BL-001) and detail (BL-002)](../analysis/sample-plan.csv) requests, responses and resulting case state: ArkCase recordings versus ServiceNow replays. See Requirements and acceptance, Functional parity matrix.
+**Proposed read-only check.** PS-01's field-by-field comparison covers [complaint list (BL-001) and detail (BL-002)](../analysis/sample-plan.csv) requests, responses and resulting case state: ArkCase recordings versus ServiceNow replays. The planned cases are in Requirements and acceptance, Functional parity matrix.
 
 **Evidence limits.** Claims rest only on one commit's statically read source and configuration, not a running system, live data or customer environment; process sign-off remains open.
 
@@ -66,7 +66,7 @@ The [current-rule catalog](data/2-business-rules.csv) contains 380 rows, one con
 
 **Staff actions.** Only compose confirmation requests templated or plain email. Buckslip is an ordered approval list. Staff read future and past tasks, select history and check start or withdrawal eligibility. Start follows a successful update; withdrawal requires a task ID. Saving edits updates routing.
 
-**Review request.** Null or zero IDs return 400; other IDs return the submitted complaint without lookup. Both publish a review request marked successful. See the WF-001 dispatch decision for the process binding. Once running, review assigns one parallel task per approver with the task settings in FBR-18. All tasks must finish; review does not decide closure.
+**Review request.** Null or zero IDs return 400; other IDs return the submitted complaint without lookup. Both publish a review request marked successful. The WF-001 dispatch decision addresses the process binding. Once running, review assigns one parallel task per approver with the task settings in FBR-18. All tasks must finish; review does not decide closure.
 
 **Frevvo close submission.** Invalid forms or missing complaints return false. Non-edits for IN APPROVAL or CLOSED complaints return true without further action. Edits reuse a found request and replace participants; otherwise ArkCase saves a new request. It copies supplied disposition, date, case number and referral contact, agency and method. It logs creation or modification by mode. Eligible non-edits save the complaint as IN APPROVAL and publish an update. ArkCase saves attachments, publishes the form event and returns true.
 
@@ -86,7 +86,7 @@ The [current-rule catalog](data/2-business-rules.csv) contains 380 rows, one con
 
 **Related events.** New subscriptions publish creation. Constraint recovery returns an existing subscription without publishing or fails if none matches. Other caught failures publish failure. Deletion publishes success if it removes rows, failure otherwise. Person saves publish creation or update with the prior difference when available. Duplicate associations are refused; saves and removals publish NEW, UPDATE or DELETE. Invoice creation publishes after rules and the second save. Ad hoc task creation and task deletion publish success events, or failed events for caught task exceptions.
 
-**Notifications and audit.** Status, priority and participant changes save notifications for non-portal participants. Subjects are empty without templates. Unrelated events and participant changes without a complaint produce none. BR-063 covers invoice mail. Saving or requesting mail does not establish delivery. See Audit controls for BR-071 to BR-074 and BR-356.
+**Notifications and audit.** Status, priority and participant changes save notifications for non-portal participants. Subjects are empty without templates. Unrelated events and participant changes without a complaint produce none. BR-063 covers invoice mail. Saving or requesting mail does not establish delivery. The behavior in BR-071 to BR-074 and BR-356 falls under Audit controls.
 
 **Native save events.** A null ID selects insert. An update snapshots the prior complaint. The controller stamps the modifier and modification time before the save attempt. The index later selects persisted records by modification time. Successful saves publish created or updated only after any required XML update. The response returns the submitted approvers, which the complaint does not persist. Only caught pipeline or transaction exceptions publish a failed created or updated event and produce HTTP 400.
 
@@ -323,7 +323,7 @@ The [role and group breakdown](data/2-roles-by-domain.csv) uses the [module-to-d
 | Search list visibility | Separate options control allow and deny filters. With document control off, the enabled allow filter skips FILE, FOLDER and CONTAINER but applies to an unspecified type. It admits protected records with direct user or group grants, public or unprotected records, and records without a protection flag. Parent user or group grants also qualify. An enabled deny filter excludes direct and parent denies for users and groups. | Query rules cover these settings and conditions once policy is confirmed. Record rules still govern direct reads. |
 | Returned participant information | An aspect adds participants to the returned record. This presentation step does not grant access. | Presentation logic displays participant information only after the read passes authorization. |
 
-**Authentication.** ArkCase defaults to Lightweight Directory Access Protocol (LDAP). A system property can select another profile. The deployed profile and effective access policy are not stated in the plan. Staff use proposed single sign-on (SSO), separately from directory import. See Target design, Target-state architecture.
+**Authentication.** ArkCase defaults to Lightweight Directory Access Protocol (LDAP). A system property can select another profile. The deployed profile and effective access policy are not stated in the plan. Staff use proposed single sign-on (SSO), separately from directory import. The proposed SSO placement is in Target design, Target-state architecture.
 
 **Sensitive and personal data.** Person (ENT-026), organization (ENT-023) and postal address (ENT-002) records hold or reference personal data. The design uses separate field access rules for classified fields and platform encryption for classified personal data.
 

@@ -60,11 +60,11 @@ Design intent: one ServiceNow scope, the application boundary for records and lo
 
 The ServiceNow target verifies callers and authorizes each operation before enabling portal, capture or MID Server integrations.
 
-The [module inventory](../analysis/size-by-module.csv) lists 13 capability domains and the separate roll-up in `x_arkcase`. See Implementation plan, Defined scope of delivery, for estate size and module order.
+The [module inventory](../analysis/size-by-module.csv) lists 13 capability domains and the separate roll-up in `x_arkcase`. Implementation plan, Defined scope of delivery, lists estate size and module order.
 
-Development, test and production instances are proposed, with no availability commitment. See Implementation plan, Implementation sequencing, for release order.
+Development, test and production instances are proposed, with no availability commitment. Release order is in Implementation plan, Implementation sequencing.
 
-`x_arkcase_complaint` would extend customer service case, which extends task. Reviews use tasks. See ADR-002 in Implementation plan, Phase 1 project scope.
+`x_arkcase_complaint` would extend customer service case, which extends task. Reviews use tasks. ADR-002 explains this choice (Implementation plan, Phase 1 project scope).
 
 Release limits for transaction duration, result size, flow execution, attachment size, storage, integration volumes and cross-scope access are not stated in the plan.
 
@@ -112,7 +112,7 @@ These transitions show design intent.
 | Hold retirement / ServiceNow owns all records | AC-37 unmet. |
 | ArkCase retired for this case type | Service ends for this type. |
 
-See Implementation plan, Migration strategy, and Implementation plan, Blitzy delivery roadmap (M-08). ArkCase shuts down after the last type retires.
+Implementation plan, Migration strategy, covers cutover; Implementation plan, Blitzy delivery roadmap (M-08), defines readiness. ArkCase shuts down after the last type retires.
 
 ## High-level design
 
@@ -143,7 +143,7 @@ The target separates user entry, case behavior, platform services and private in
 
 ### Complaints
 
-Early reads use recorded fixtures (prepared sample records). Later components handle writes, flows and bridges. See the [Complaints backlog](../analysis/sample-plan.csv).
+Early reads use recorded fixtures (prepared sample records). Later components handle writes, flows and bridges. The [Complaints backlog](../analysis/sample-plan.csv) lists this work.
 
 ![Proposed Complaints components and the PS-01 read path][chart-3-complaints-components]
 
@@ -162,7 +162,7 @@ Early reads use recorded fixtures (prepared sample records). Later components ha
 | ComplaintRules | Runs later record-triggered rules and calls ComplaintChannels' calendar subflow. |
 | ComplaintFlows | Coordinates review, closure, disposition and document work. |
 | ComplaintChannels | Handles scoped mail, adapter batch intake and calendar via MID Server. |
-| ArkCaseBridge | Typed calls reach ArkCase's callable interfaces via MID Server. Separately, gated change events pass both ways between ArkCaseBridge and ArkCase via MID Server. See BL-049 for reverse-read and event-delivery prerequisites. |
+| ArkCaseBridge | Typed calls reach ArkCase's callable interfaces via MID Server. Separately, gated change events pass both ways between ArkCaseBridge and ArkCase via MID Server. BL-049 covers reverse-read and event-delivery prerequisites. |
 | Platform case and task tables | Inherited case structure and review tasks. |
 | Customer network | Private access for bridge and calendar. |
 | MID Server | Private bridge and calendar connection. |
@@ -188,7 +188,7 @@ The [interface inventory](../analysis/interfaces.csv) lists complaint detail (IF
 | ComplaintAccess | Checks the minimum read role and record read rule before ComplaintService reads. |
 | ComplaintService | Reads the complaint table and uses recorded fixtures for related data. A live response omits related records and fields that ComplaintAccess denies. |
 | ServiceNow replay capture | Captures the replayed request, response and case state before and after the read. |
-| Planned PS-01 comparison | Normalizes corresponding returned complaint and related-record IDs through the same typed map before comparing fields. See Requirements and acceptance, Functional parity matrix. |
+| Planned PS-01 comparison | Normalizes corresponding returned complaint and related-record IDs through the same typed map before comparing fields. Requirements and acceptance, Functional parity matrix, specifies the comparison. |
 | PC-012: Intended difference | ArkCase returns 500 for a missing complaint; the planned ServiceNow response is 404. This is not a replay result. |
 
 Contracts and decision records: Implementation plan, Phase 1 project scope.
@@ -402,7 +402,7 @@ Each handler and its aliases share a row. Responses carry values unless noted. W
 
 **Unnumbered browser actions.** BL-045 uses the invoice-created event, not the unregistered `PUT /api/latest/plugin/billing/invoices/document`. Subfolder search lacks a registered handler (BL-010). Google Maps address handoff (BL-008) requires customer privacy approval; retention remains open.
 
-See Evidence appendix, Citations, for routes and ownership.
+Evidence appendix, Citations, gives routes and ownership.
 
 **Other ArkCase modules.** The [143-row module interface inventory](data/3-interfaces-by-module.csv) gives ownership. Domains rank by inbound static references, highest first. The two Complaints owners are excluded, not shared owners.
 
@@ -492,7 +492,7 @@ Module phase, wave and fit assignments are design intent. A fit class describes 
 
 The [143-row module phase inventory](data/3-modules-by-phase.csv) lists every module in the [module size inventory](../analysis/size-by-module.csv). The figure follows the domain order in Implementation plan, Defined scope of delivery.
 
-See Implementation plan, Defined scope of delivery, for module totals by phase. As design intent, each module takes its domain's fit class. Outside Complaints there is no function tier or parity verdict.
+Implementation plan, Defined scope of delivery, lists module totals by phase. As design intent, each module takes its domain's fit class. Outside Complaints there is no function tier or parity verdict.
 
 ### Complaints
 
@@ -561,7 +561,7 @@ Fit is not parity. Prefer customer-accepted platform behavior. The [65-row Compl
 
 | Item | ArkCase function | Proposed ServiceNow gap closure | Fit |
 | --- | --- | --- | --- |
-| BL-035 | Save, status and association events. Only two native save exceptions publish failure and return 400. See Publication branches. | Preserve those platform events and the false flag on completed folder recycle. Keep BL-023, BL-025 and BL-026 writes separate. Intended difference: every failed native save publishes failure and returns an error (FBR-29). | custom |
+| BL-035 | Save, status and association events. Only two native save exceptions publish failure and return 400. Outcomes appear under Publication branches. | Preserve those platform events and the false flag on completed folder recycle. Keep BL-023, BL-025 and BL-026 writes separate. Intended difference: every failed native save publishes failure and returns an error (FBR-29). | custom |
 | BL-048 | Hosted Frevvo complaint and close forms submit XML and attachments; a configured tree callback opens document forms. | Native workspace forms replace hosted pages and callback without a Frevvo XML copy. | configure |
 | BL-046 | Complaint mail and mentions | Platform email actions and notifications | configure |
 | BL-056 | Create, update or delete Exchange events | ComplaintChannels calendar actions and MID Server manage events, not folders (BL-044) | custom |
@@ -587,7 +587,7 @@ Fit is not parity. Prefer customer-accepted platform behavior. The [65-row Compl
 | BL-030 | Defaults, numbering and creator rules | ComplaintRules, FBR-01 to FBR-03, FBR-05, FBR-06 and FBR-30 to FBR-32 | custom |
 | BL-033 | Generate the complaint PDF outside Frevvo | ComplaintFlows generates and attaches the ordinary complaint document | custom |
 | BL-039 | Native dispatches after save, PDF and status. Frevvo dispatches after file storage. Eligible requests use WF-008, which updates only the PDF. Exact `CLOSE_COMPLAINT_REQUEST` and `APPROVE` close the request and complaint. | After status application, `review_close_request` resolves the exact saved PDF rendition by its persisted attachment reference. It also resolves the author and any supplied candidate owning groups from the saved request. Missing or mismatched required context blocks dispatch. Preserve native guards, PDF-only updates and exact `APPROVE`; eligible `CLOSED` requests bypass review (BL-040). | custom |
-| BL-049 | In-process Java case save, not REST. | Adoption requires callable typed interfaces replacing fixtures and authorized ArkCase reads of ServiceNow-owned records. See Implementation plan, Migration strategy. Two-way events require a delivery agreement. | custom |
+| BL-049 | In-process Java case save, not REST. | Adoption requires callable typed interfaces replacing fixtures and authorized ArkCase reads of ServiceNow-owned records. Implementation plan, Migration strategy, specifies adoption prerequisites. Two-way events require a delivery agreement. | custom |
 | BL-059 | After validation and save, native flushes and generates the close PDF before status and dispatch. Frevvo stores submitted files instead (BL-025). | Attach the close PDF after BL-060, before BL-065 and BL-039. Failure stops dispatch. | custom |
 | BL-064 | The configured invoice rule runs between saves, before publication. | Use a custom step between BL-053 saves. Rule contents are not stated in the plan. | custom |
 | BL-065 | Native copies request status after validation, save and PDF, even on edit. After request save, Frevvo saves eligible non-edit complaints as IN APPROVAL. Then it stores form files (BL-025) and publishes its form event (BL-039). | Apply saved status before dispatch. BL-035 owns the update event; edits skip review dispatch. | custom |

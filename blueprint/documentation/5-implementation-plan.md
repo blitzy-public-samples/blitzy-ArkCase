@@ -518,7 +518,7 @@ Each gate connects a release to the evidence needed for the next decision. The p
 
 | Mark | Planned gate or work |
 | --- | --- |
-| Proof-slice prerequisites | Record the platform approach and current Complaints behavior. Prepare the instances, test ATF and empty application. |
+| Proof-slice prerequisites | The proof slice requires a record of the platform approach and current Complaints behavior. It also requires the instances, ATF on test and the empty application to be ready. |
 | Proof slice (PS-01) | S-02 and M-02 close after the planned read cases reach their intended classes. |
 | Complaints, first pass | S-03 closes after the remaining read cases. |
 | Complaints, remainder | S-04 and M-03 close after the write, workflow, interface and role checks. |
@@ -527,7 +527,7 @@ Each gate connects a release to the evidence needed for the next decision. The p
 | Data | M-06 requires accepted tooling, test reconciliation and the promotion exit gate. No live records move. |
 | Whole-system parity | M-07 requires M-04, M-05 and M-06. |
 | Ready for cutover | M-08 follows whole-system parity. |
-| Live retirement per case type | After M-08, require accepted live transfer (AC-36). AC-37 then requires every module the case type runs on ServiceNow and, for Complaints, native records declaration and editing evidence. Live retirement details are in Implementation plan, Migration strategy. |
+| Live retirement per case type | After M-08, live retirement requires acceptance of the live transfer (AC-36). AC-37 then requires every module the case type runs on ServiceNow and, for Complaints, native records declaration and editing evidence. Live retirement details are in Implementation plan, Migration strategy. |
 
 **Promotion path.** The scoped application moves from development to test to production. ATF runs on test, never on production. Each exit requires promotion to test, a passing ATF run there and readiness for production promotion. Each later entry cites its prerequisite release on test and that release's passing ATF result.
 
@@ -537,13 +537,13 @@ Production approval and customer sign-off are acceptance records, not dependenci
 
 | Phase | Entry gate | Exit gate | Closing evidence |
 | --- | --- | --- | --- |
-| Proof slice | M-01 and S-01 complete; three instances available; ATF enabled on test; empty application promoted along the path. No earlier ATF result applies. | Every selected case reaches its intended class; meet the promotion exit gate. | Recorded and replayed responses and case state, compared field by field. |
-| Complaints, first pass | S-02 release on test and passing ATF. | Every remaining T1 item's recorded cases pass; meet the promotion exit gate. | Parity report per item. |
-| Complaints, remainder | S-03 release on test and passing ATF; agreement on the write and workflow parity method. | T2 and T3 state comparisons and the role-based check pass; meet the promotion exit gate. | Before and after state and role test evidence. |
-| Domain waves 1 to 4 | M-03 release on test and passing ATF. Start waves in order, when a pipeline is free and a bridge or replacement is ready for each open link. | Every module in the wave passes its recorded cases; meet the promotion exit gate. | Parity report per module. |
-| Cross-cutting | Enter per interface after its first caller's code release reaches test and passes ATF. Complaints supplies the program's first caller. IF-685 and IF-688 are inbound Java Message Service (JMS) bindings. The FOIA module consumes IF-685; entry requires that module's code release on test and a passing ATF result there. The privacy module consumes IF-688; entry requires that module's code release on test and a passing ATF result there. | Complete changes to roles, integrations, notifications and reporting. No caller of a replaced interface remains on ArkCase. Tests pass for all four workstreams; meet the promotion exit gate. | Caller register with no open entry across the six interface types in Target design, Target integration architecture. For AC-13, record expected and observed results for each check. Check role access and the integration result through the replacement. Check notification triggers, recipients and the queued artifact. Check report access and output. |
-| Data | Each module enters after its code phase passes, with that release on test and passing ATF. Implementation plan, Migration strategy, defines the data scope and destinations. | Tooling accepted and record, field and attachment counts and checksums reconcile on test data; meet the data release's promotion exit gate. | Reconciliation report per module. No live data moves or changes ownership. |
-| Retirement of ArkCase | For parity, M-04, M-05 and M-06 releases on test with passing ATF. Readiness requires M-07 on test with passing ATF. | Whole-system parity passes and the codebase reaches cutover readiness; apply the promotion exit gate to each. Live retirement follows separately under AC-36 and AC-37. | Whole-system parity report and readiness decision; later, per-type live acceptance and retirement records in Implementation plan, Migration strategy. |
+| Proof slice | M-01 and S-01 complete; three instances available; ATF enabled on test; empty application promoted along the path. No earlier ATF result applies. | Exit requires every selected case to reach its intended class and the release to meet the promotion exit gate. | Recorded and replayed responses and case state, compared field by field. |
+| Complaints, first pass | S-02 release on test and passing ATF. | Exit requires every remaining T1 item's recorded cases to pass and the release to meet the promotion exit gate. | Parity report per item. |
+| Complaints, remainder | S-03 release on test and passing ATF; agreement on the write and workflow parity method. | Exit requires passing T2 and T3 state comparisons, a passing role-based check and a release that meets the promotion exit gate. | Before and after state and role test evidence. |
+| Domain waves 1 to 4 | M-03 release on test and passing ATF. Each wave starts in order when a pipeline is free and a bridge or replacement is ready for each open link. | Exit requires every module in the wave to pass its recorded cases and the release to meet the promotion exit gate. | Parity report per module. |
+| Cross-cutting | Each interface enters after its first caller's code release reaches test and passes ATF. Complaints supplies the program's first caller. IF-685 and IF-688 are inbound Java Message Service (JMS) bindings. The FOIA module consumes IF-685; entry requires that module's code release on test and a passing ATF result there. The privacy module consumes IF-688; entry requires that module's code release on test and a passing ATF result there. | Exit requires completed changes to roles, integrations, notifications and reporting. No caller of a replaced interface remains on ArkCase. Tests must pass for all four workstreams, and the release must meet the promotion exit gate. | Caller register with no open entry across the six interface types in Target design, Target integration architecture. AC-13 evidence records expected and observed results for each check. The checks cover role access and the integration result through the replacement. Notification checks cover triggers, recipients and the queued artifact. Reporting checks cover access and output. |
+| Data | Each module enters after its code phase passes, with that release on test and passing ATF. Implementation plan, Migration strategy, defines the data scope and destinations. | Exit requires accepted tooling and reconciliation of record, field and attachment counts and checksums on test data. The data release must meet its promotion exit gate. | Reconciliation report per module. No live data moves or changes ownership. |
+| Retirement of ArkCase | For parity, M-04, M-05 and M-06 releases on test with passing ATF. Readiness requires M-07 on test with passing ATF. | Whole-system parity passes and the codebase reaches cutover readiness. Each stage must meet the promotion exit gate. Live retirement follows separately under AC-36 and AC-37. | Whole-system parity report and readiness decision; later, per-type live acceptance and retirement records in Implementation plan, Migration strategy. |
 
 **Order and merge.** Case management leads because it contains Complaints. The delivery team then selects the unplaced domain with the fewest outgoing references to other unplaced domains. The lowest feature ID breaks ties. The Shared platform roll-up counts as one unit and ranks last in a tie. Within each domain, modules with the highest inbound reference totals go first. Only the customer changes this order. The [module dependency inventory](../analysis/module-dependencies.csv) supplies reference counts, and the [module size inventory](../analysis/size-by-module.csv) supplies line counts.
 
@@ -916,22 +916,22 @@ The data phase proves readiness on test before live ownership can change. Cutove
 
 | Mark | Decision or state |
 | --- | --- |
-| Adoption gate | Require the full AC-17 acceptance record for the case type, including the test rollback rehearsal. Bridge prerequisites are in the “Adoption” paragraph of Implementation plan, Migration strategy. AC-17 is defined in Requirements and acceptance, Acceptance criteria you sign off on. |
+| Adoption gate | Adoption requires the full AC-17 acceptance record for the case type, including the test rollback rehearsal. Bridge prerequisites are in the “Adoption” paragraph of Implementation plan, Migration strategy. AC-17 is defined in Requirements and acceptance, Acceptance criteria you sign off on. |
 | Hold adoption | If any adoption condition is unmet, ArkCase still owns all records for the type. |
 | Coexistence | Each system can read records the other owns. The authorized reverse read, identifier mapping and delivery are addressed in Implementation plan, Provided and required interface contracts, and Implementation plan, Evidence appendix. |
 | New records | After adoption, ServiceNow is the system of record for new records. |
 | Earlier records | ArkCase remains the system of record until successful live transfer and acceptance. |
 | M-06: Test readiness | Accepted tooling and reconciled test data; no live transfer or ownership change. |
-| Live transfer after M-08 | After every module the case type runs is on ServiceNow, transfer its earlier records, subject to the live acceptance gate. |
-| Live acceptance gate (AC-36) | Reconcile live record, field and attachment counts and checksums. Verify that the live delta loads back into ArkCase and reconciles, then obtain customer acceptance. |
+| Live transfer after M-08 | The case type's earlier records transfer only after every module it runs is on ServiceNow. The live acceptance gate governs the transfer. |
+| Live acceptance gate (AC-36) | The gate requires reconciliation of live record, field and attachment counts and checksums. It also requires proof that the live delta loads back into ArkCase and reconciles. The customer accepts the transfer only after these checks pass. |
 | Hold transfer | If AC-36 is unmet, both systems stay active and each keeps the records it owns. |
 | Live transfer accepted / ServiceNow owns all records | Once AC-36 is met and transfer is complete, ServiceNow owns both new and earlier records. |
-| AC-37 met? | Check that every module the case type runs is on ServiceNow. For Complaints, require passing native records declaration and editing checks with the bridge unavailable. |
-| Hold retirement / ServiceNow owns all records | If AC-37 is unmet, recheck only AC-37. Do not reopen the accepted transfer or change record ownership. |
+| AC-37 met? | The retirement gate requires every module the case type runs to be on ServiceNow. For Complaints, it requires passing native records declaration and editing checks with the bridge unavailable. |
+| Hold retirement / ServiceNow owns all records | If AC-37 is unmet, rechecks cover AC-37 alone. The accepted transfer is not reopened, and record ownership does not change. |
 | ArkCase retired for this case type | ArkCase service ends for that case type only when AC-37 is met. |
-| Rollback check | Verify that every change since adoption loads back into ArkCase and reconciles. |
+| Rollback check | The rollback check verifies that every change since adoption loads back into ArkCase and reconciles. |
 | Roll back to ArkCase | Only a reconciled restore and completed handoff return both record cohorts to ArkCase and end ServiceNow writes for the type. |
-| Hold rollback | If proof or restore fails, keep the existing ownership split. Retry only after fresh proof. |
+| Hold rollback | If proof or restore fails, the existing ownership split stays in place. A retry requires fresh proof. |
 
 **Data readiness.** On test, the tooling moves each module's ArkCase records into ServiceNow tables and repository content into platform attachments. A module enters after its code phase passes, with that release on test and passing ATF. The data release must meet the promotion exit gate in Implementation plan, Implementation sequencing. Exit also requires accepted tooling and a report reconciling record, field and attachment counts and checksums on test data. Attachment comparison requires repository bytes and the corresponding version metadata. M-06 closes readiness for the estate; no live records move or change ownership.
 
@@ -945,11 +945,11 @@ The data phase proves readiness on test before live ownership can change. Cutove
 
 | ID | Risk | Affected modules | Mitigation | Phase that handles it |
 | --- | --- | --- | --- | --- |
-| R-01 | Workflow parity is not established. Review and closure use different conditions and side effects. | Complaints, case files and modules with workflow definitions. | Replay recorded transitions; compare resulting records, tasks, audit and content. | Complaints, remainder; domain waves. |
-| R-02 | Repository content size and storage limits are not stated in the plan. | Content management and modules with attachments. | Verify storage prerequisites and reconcile attachment counts and checksums. | Data. |
-| R-03 | Platform transaction, result, flow, attachment, integration and cross-scope limits may affect parity. | Scoped application and external interfaces. | Confirm the release limits; verify paging, flow and integration behavior within them. | Proof slice, domain waves and cross-cutting. |
-| R-04 | An in-process dependency may have no existing interface for the bridge. | Complaints and case files; other pairs in the coexistence roster. | Provide a typed interface or a replacement before the dependent wave enters. ADR-005 records the rationale for the bridge design. | Complaints, remainder; domain waves. |
-| R-05 | Deployed roles and object policies are not stated in the plan. | Access administration and every confirmed case type. | Confirm deployed policy and check role-based access against each type's acceptance cases. | Complaints, remainder; cross-cutting. |
+| R-01 | Workflow parity is not established. Review and closure use different conditions and side effects. | Complaints, case files and modules with workflow definitions. | Parity tests replay recorded transitions and compare the resulting records, tasks, audit and content. | Complaints, remainder; domain waves. |
+| R-02 | Repository content size and storage limits are not stated in the plan. | Content management and modules with attachments. | The data phase verifies storage prerequisites and reconciles attachment counts and checksums. | Data. |
+| R-03 | Platform transaction, result, flow, attachment, integration and cross-scope limits may affect parity. | Scoped application and external interfaces. | Platform checks confirm the release limits and verify paging, flow and integration behavior within them. | Proof slice, domain waves and cross-cutting. |
+| R-04 | An in-process dependency may have no existing interface for the bridge. | Complaints and case files; other pairs in the coexistence roster. | The dependent wave requires a typed interface or a replacement before entry. ADR-005 records the rationale for the bridge design. | Complaints, remainder; domain waves. |
+| R-05 | Deployed roles and object policies are not stated in the plan. | Access administration and every confirmed case type. | The mitigation requires confirmation of deployed policy and role-based access checks against each type's acceptance cases. | Complaints, remainder; cross-cutting. |
 
 ## Master test strategy
 
