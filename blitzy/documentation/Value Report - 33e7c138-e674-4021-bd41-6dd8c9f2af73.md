@@ -1,11 +1,11 @@
 # 1. Value Delivered
 
-You can now evaluate a plan to move all of ArkCase to ServiceNow in stages, starting with a proposed trial that lets staff view complaints without changing records. With an AI coding assistant, one of your engineers would have spent 11.3 working weeks starting each piece of work, steering it and checking the result. Your engineers were free for other work while Blitzy prepared the blueprint.
+You can now compare two schedules for moving all of ArkCase to ServiceNow, with a proposed first test that compares how the two systems list and display complaints without changing records. Building and checking that blueprint in-house with an AI coding assistant would have tied up one engineer for 11.8 working weeks. With Blitzy, your engineers were free for other work while the blueprint was being built.
 
 ```mermaid
 %%{init: {"theme": "base", "fontFamily": "Inter, Segoe UI, Helvetica, Arial, sans-serif", "layout": "dagre", "htmlLabels": true, "flowchart": {"theme": "base", "look": "classic", "htmlLabels": true, "padding": 3, "nodeSpacing": 16, "rankSpacing": 22, "diagramPadding": 2, "wrappingWidth": 200}, "themeVariables": {"fontSize": "15px", "primaryColor": "#F4F1FE", "primaryTextColor": "#333333", "primaryBorderColor": "#F4F1FE", "lineColor": "#5B39F3"}, "themeCSS": ".nodeLabel { display: block; box-sizing: border-box; width: 172px; padding: 10px 0 } .nodeLabel b { display: block; font-size: 28px; line-height: 34px; font-weight: 600; color: #5B39F3 }"}}%%
 flowchart LR
-    tile0["<b>452</b>engineer-hours"] ~~~ tile1["<b>$45,200</b>cost avoided"] ~~~ tile2["<b>33 hours</b>Blitzy run time"]
+    tile0["<b>471</b>engineer-hours"] ~~~ tile1["<b>$47,100</b>cost avoided"] ~~~ tile2["<b>40 hours</b>Blitzy run time"]
 ```
 
 **Who the work holds, and for how long.** One block is one engineer for one calendar week.
@@ -18,74 +18,72 @@ gantt
     tickInterval 1week
     weekday monday
     todayMarker off
-    section Blitzy, 1.4 days
-    none of your engineers :active, 2001-01-01, 33.5h
-    section 10 engineers, 7.9 days
-    held :2001-01-01, 168h; held :2001-01-08, 21.5h; held :2001-01-01, 168h; held :2001-01-08, 21.5h; held :2001-01-01, 168h; held :2001-01-08, 21.5h; held :2001-01-01, 168h; held :2001-01-08, 21.5h; held :2001-01-01, 168h; held :2001-01-08, 21.5h; held :2001-01-01, 168h; held :2001-01-08, 21.5h; held :2001-01-01, 168h; held :2001-01-08, 21.5h; held :2001-01-01, 168h; held :2001-01-08, 21.5h; held :2001-01-01, 168h; held :2001-01-08, 21.5h; held :2001-01-01, 168h; held :2001-01-08, 21.5h
-    section 5 engineers, 15.8 days
-    held :2001-01-01, 168h; held :2001-01-08, 168h; held :2001-01-15, 43.1h; held :2001-01-01, 168h; held :2001-01-08, 168h; held :2001-01-15, 43.1h; held :2001-01-01, 168h; held :2001-01-08, 168h; held :2001-01-15, 43.1h; held :2001-01-01, 168h; held :2001-01-08, 168h; held :2001-01-15, 43.1h; held :2001-01-01, 168h; held :2001-01-08, 168h; held :2001-01-15, 43.1h
-    section 2 engineers, 39.6 days
-    held :2001-01-01, 168h; held :2001-01-08, 168h; held :2001-01-15, 168h; held :2001-01-22, 168h; held :2001-01-29, 168h; held :2001-02-05, 110.3h; held :2001-01-01, 168h; held :2001-01-08, 168h; held :2001-01-15, 168h; held :2001-01-22, 168h; held :2001-01-29, 168h; held :2001-02-05, 110.3h
+    section Blitzy, 1.7 days
+    none of your engineers :active, 2001-01-01, 40.7h
+    section 10 engineers, 8.2 days
+    held :2001-01-01, 168h; held :2001-01-08, 28.7h; held :2001-01-01, 168h; held :2001-01-08, 28.7h; held :2001-01-01, 168h; held :2001-01-08, 28.7h; held :2001-01-01, 168h; held :2001-01-08, 28.7h; held :2001-01-01, 168h; held :2001-01-08, 28.7h; held :2001-01-01, 168h; held :2001-01-08, 28.7h; held :2001-01-01, 168h; held :2001-01-08, 28.7h; held :2001-01-01, 168h; held :2001-01-08, 28.7h; held :2001-01-01, 168h; held :2001-01-08, 28.7h; held :2001-01-01, 168h; held :2001-01-08, 28.7h
+    section 5 engineers, 16.5 days
+    held :2001-01-01, 168h; held :2001-01-08, 168h; held :2001-01-15, 59.9h; held :2001-01-01, 168h; held :2001-01-08, 168h; held :2001-01-15, 59.9h; held :2001-01-01, 168h; held :2001-01-08, 168h; held :2001-01-15, 59.9h; held :2001-01-01, 168h; held :2001-01-08, 168h; held :2001-01-15, 59.9h; held :2001-01-01, 168h; held :2001-01-08, 168h; held :2001-01-15, 59.9h
+    section 2 engineers, 41.2 days
+    held :2001-01-01, 168h; held :2001-01-08, 168h; held :2001-01-15, 168h; held :2001-01-22, 168h; held :2001-01-29, 168h; held :2001-02-05, 148.7h; held :2001-01-01, 168h; held :2001-01-08, 168h; held :2001-01-15, 168h; held :2001-01-22, 168h; held :2001-01-29, 168h; held :2001-02-05, 148.7h
 ```
 
-When other work is waiting, you can bring a plan to your migration discussions without first reassigning an engineer to map the existing system and gather the evidence.
+An engineer using a coding assistant starts each piece of work, steers it, and checks the result. With Blitzy, your team approves the plan up front and reviews the proposed branch changes afterward, so other priorities do not have to wait for an engineer to finish the blueprint.
 
 # 2. What You Can Do Now
 
-Your teams can agree on what to preserve, where to start and what evidence to ask for before the migration advances. They can do that from the same blueprint instead of reconstructing ArkCase behavior for each decision.
+Your business and engineering teams can review the same migration plan, from what ArkCase does today to what they would test before switching a case type to ServiceNow.
 
 **Completed hours by capability.**
 
 ```mermaid
 %%{init: {"theme": "base", "fontFamily": "Inter, Segoe UI, Helvetica, Arial, sans-serif", "xyChart": {"width": 600, "height": 190, "showDataLabel": true, "showDataLabelOutsideBar": true, "plotReservedSpacePercent": 45, "xAxis": {"labelFontSize": 15, "labelPadding": 8, "showTick": false, "axisLineWidth": 1}, "yAxis": {"showLabel": false, "showTick": false, "showTitle": false, "showAxisLine": false}}, "themeVariables": {"xyChart": {"backgroundColor": "#FFFFFF", "plotColorPalette": "#5B39F3", "xAxisLabelColor": "#333333", "xAxisLineColor": "#C9C2E8", "dataLabelColor": "#333333"}}, "themeCSS": ".left-axis text { font-size-adjust: 0.52 } .bar-plot-0 text { font-size: 15px; font-weight: 600 } .bar-plot-0 rect { rx: 2px }"}}%%
 xychart-beta horizontal
-    x-axis ["Sequence the migration", "Plan how both systems coexist", "Identify rules and data to preserve", "Define what counts as a match", "Choose where to start"]
-    y-axis 0 --> 183
-    bar [152, 104, 84, 60, 52]
+    x-axis ["Compare migration roadmaps", "Plan how both systems coexist", "Trace rules, access, and data", "Define what counts as a match", "Scope the first migration proof"]
+    y-axis 0 --> 197
+    bar [164, 104, 84, 60, 59]
 ```
 
 | Capability | What it gives you | Hours | Value |
 |---|---|---:|---:|
-| Sequence the migration | Delivery leads can work through what moves together, what evidence supports each release and how to check that records and attachments reconcile before retiring ArkCase for a case type. They can compare scheduling approaches against a shared benchmark without treating the estimates as promised dates. | 152 | $15,200 |
-| Plan how both systems coexist | Architects can see where a ServiceNow replacement is proposed and where work still relies on ArkCase during the transition. That gives them a common basis for planning which connections to keep or replace at each stage. | 104 | $10,400 |
-| Identify rules and data to preserve | Operations, security and data teams can review how Complaints works today, from workflow and access to case records and documents. They can compare those rules with what the proposed design keeps or changes. | 84 | $8,400 |
-| Define what counts as a match | Product owners and testers can trace requirements to planned checks and sign-off criteria. They can distinguish behavior that should match ArkCase from differences the design intends to introduce. | 60 | $6,000 |
-| Choose where to start | Your team can use the ArkCase inventory and the detailed Complaints example to review a manageable starting point: the proposed read-only complaint list and detail views. | 52 | $5,200 |
-
-The Project Guide covers what remains.
+| Compare migration roadmaps | Your program leads can compare two estimates for the same scope from the point the project is authorized to start. They can see what can run in parallel and how the plan sequences verification, switching systems, and retiring ArkCase by case type. | 164 | $16,400 |
+| Plan how both systems coexist | Your architects can distinguish what ServiceNow could provide as standard, what needs configuration or custom work, and which connections to ArkCase the transition would rely on. | 104 | $10,400 |
+| Trace rules, access, and data | Your business, security, and data owners can see how current Complaints rules and workflows map to proposed ServiceNow behavior. They can consult the access and data inventories rather than reconstructing them from source. | 84 | $8,400 |
+| Define what counts as a match | Your business and test owners can trace Complaints requirements to planned tests and acceptance criteria. That makes it easier to distinguish behavior the design aims to preserve from deliberate differences and to agree on the evidence to ask for. | 60 | $6,000 |
+| Scope the first migration proof | Your engineers can start from a source-based inventory of ArkCase modules, interfaces, and dependencies. They can use it to review why the proposed first test focuses on listing complaints and viewing their details. | 59 | $5,900 |
 
 # 3. What Is On Your Branch
 
-Your maintainers can keep the blueprint current without reconstructing the analysis behind it. They own editable documents and matching PDFs, along with the source data, diagram definitions and schedule calculations that let them check and update the plan.
+You own a migration blueprint your maintainers can revise without rebuilding the analysis. Your team can read it in the repository or as PDFs and use the supporting inventories, figure sources, and schedule calculations to trace the plan back to its evidence and assumptions.
 
-The delivery totals **9,113 billed lines**. Billing counts code, comments and removed lines, but not blank lines. The billed text here is documentation and its supporting material, not changes to the application.
+The delivery totals 9,147 billed lines. The billing label “Code” includes the document text, figure definitions, and supporting data. Code, comments, and removed lines count toward billing; blank lines do not.
 
 | Category | Files | Code | Comments | Removed | Blank |
 |---|---|---|---|---|---|
-| Documentation | 55 | 9,113 | 0 | 0 | 790 |
+| Documentation | 53 | 9,147 | 0 | 0 | 799 |
+
+See the Project Guide for publication status and next steps.
 
 # 4. How It Was Proven
 
-You can review the blueprint knowing its inventories, figures and schedule calculations were checked against their supporting records. The completed hours already include the testing, review and corrections your engineers would otherwise have done.
+You can review the migration plan knowing its inventories, figures, acceptance criteria, and schedule calculations have already been checked for consistency. The Project Guide records 29 of 33 grouped documentation checks passing. Those checks confirmed, for example, that the schedule totals can be recalculated and the printed figures match their source graphics. The checks cover the blueprint and its supporting evidence, not a running migration.
 
 **How the work was checked.**
 
 ```mermaid
 %%{init: {"theme": "base", "fontFamily": "Inter, Segoe UI, Helvetica, Arial, sans-serif", "layout": "dagre", "htmlLabels": true, "flowchart": {"theme": "base", "look": "classic", "htmlLabels": true, "padding": 3, "nodeSpacing": 16, "rankSpacing": 22, "diagramPadding": 2, "wrappingWidth": 200}, "themeVariables": {"fontSize": "15px", "primaryColor": "#F4F1FE", "primaryTextColor": "#333333", "primaryBorderColor": "#F4F1FE", "lineColor": "#5B39F3"}, "themeCSS": ".nodeLabel { display: block; box-sizing: border-box; width: 120px; padding: 10px 0 } .nodeLabel b { display: block; font-size: 28px; line-height: 34px; font-weight: 600; color: #5B39F3 }"}}%%
 flowchart LR
-    tile0["<b>69</b>reviews"] --> tile1["<b>17</b>test runs"] --> tile2["<b>457</b>issues found"] --> tile3["<b>32</b>tests passing"]
+    tile0["<b>79</b>reviews"] --> tile1["<b>24</b>test runs"] --> tile2["<b>485</b>issues found"] --> tile3["<b>29</b>tests passing"]
 ```
 
-The 69 reviews compared the delivered blueprint and its supporting material with the plan and your project’s rules. The 17 test runs checked what readers see in the documents and whether it agrees with the supporting data. Of the 457 issues found, each was corrected before delivery unless the Project Guide records it as remaining work or a divergence.
-
-The documentation passed 32 checks. They confirmed that key counts and links from requirements to planned checks agree with the supporting records, printed figures match their source images, and schedule calculations can be reproduced. That evidence applies to the blueprint, not to a running system.
+The 79 reviews checked the delivered material against the plan and your project’s rules. The 24 test runs exercised the documentation package, checking the published material against its supporting data and calculations. This work found 485 issues. The issues not listed as remaining or divergent in the Project Guide were corrected before delivery. The completed hours include the testing, review, and corrections your engineers would otherwise have had to do.
 
 # 5. How We Calculated This
 
-- **Completed effort.** The Project Guide’s 452 engineer-hours are what an engineer using an AI coding assistant would need for the completed blueprint, including testing, review and corrections.
-- **Engineering cost avoided.** The $45,200 is 452 engineer-hours at $100 an hour, before the price of Blitzy. Use your own hourly rate to estimate the cost against your budget.
-- **Working time.** One engineer works 8 hours a day, 40 hours a week and 2,080 hours a year. Working time excludes weekends; calendar days include them.
-- **Team time.** The comparison divides the work evenly among the engineers, each working 8 hours a day on 5 of every 7 calendar days. This favors the teams because it excludes the time spent handing work from one engineer to another.
-- **Your team’s time.** Blitzy ties up no engineer while it works. The report does not count your team’s time approving the plan beforehand or reviewing the proposed branch changes, called a pull request, afterward.
-- **Blitzy’s run time.** The 33 hours count clock time spent working, not waiting. Blitzy works around the clock, so 24 active clock hours count as one calendar day.
-- **Billed lines.** The line figures cover the work billed at commit `eedb387d1cc051a819a8d4ec8636647c29a6b7f9`. The current Project Guide and Value Report are each billed once; their lines are not in these figures.
+- **Engineer-hours.** The Project Guide estimates 471 hours for an engineer using an AI coding assistant to do the completed work, including testing, review, and corrections.
+- **Cost avoided.** Each hour is valued at $100, giving $47,100 in avoided engineering cost before the price of Blitzy. To use your own rate, multiply the completed hours by that rate.
+- **Working time.** One engineer works 8 hours a day, 40 hours a week, and 2,080 hours a year. Working time excludes weekends; calendar days include them.
+- **Team comparison.** Each team divides the work evenly, and each engineer works 8 hours a day on 5 of every 7 calendar days. This favors the teams because it does not count time spent handing work from one engineer to another.
+- **Your team’s time.** Blitzy ties up no engineer while it works. The comparison does not count your team’s time approving the plan beforehand or reviewing the pull request, the proposed changes to your branch, afterward.
+- **Blitzy run time.** The 40 hours count the clock time Blitzy spent working, not the time it waited. Blitzy works around the clock, so 24 of those hours equal one calendar day.
+- **Billed lines.** The line counts cover the delivery billed at commit `6334c42f62823043cc1d1ac27467f8a7f72237cd`. The bill also charges for the current Project Guide and Value Report once each; their lines are not included in these figures.
