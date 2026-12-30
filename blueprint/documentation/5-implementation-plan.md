@@ -595,7 +595,7 @@ Planning estimates compare Without Blitzy and With Blitzy schedules and person-h
 | Pure codebase scope boundary | Included: static code and configuration extraction, target table and access-control normalization, and platform primitive replacement (server scripts, flows, user interface). Also included: full module translation and automated dual-execution parity on the target application branch. Excluded: ServiceNow instance provisioning and licensing, security authorization and penetration testing, user acceptance gates, live cutovers and hosting. |
 | Rate and velocity basis | The benchmark calendar reflects autonomous build throughput, automated platform build and parity closure, and automated harness execution. The benchmark records no elapsed time. |
 
-**Basis note.** Fixed work does not scale with code size and compresses less than translation. Fixed hours and durations are planning estimates. Weekly capacity is team size times 40 hours per engineer. Team sizes (P1 to P4): 3, 5, 10, 6 Without Blitzy; 3 each With Blitzy. Without Blitzy divides displayed phase hours (fixed and translation) by weekly capacity. With Blitzy takes the longer of the benchmark calendar and fixed hours divided by weekly capacity. Translation runs inside the calendar alongside fixed work. P2 uses 15 days; P3's two 15-day cycles set both ends; P1 and P4 have no benchmark window. Phases run sequentially. Use 7 days per week and 4.33 weeks per month; show months when the high end reaches 13 weeks.
+**Basis note.** Fixed work does not scale with code size and compresses less than translation. Fixed hours and durations are planning estimates. Capacity is 40 hours per engineer per week. Teams for P1 to P4 are 3, 5, 10 and 6 Without Blitzy, and 3 in each phase With Blitzy. Translation runs inside the benchmark calendar, with fixed work alongside it.
 
 ## Traditional delivery roadmap
 
@@ -793,7 +793,7 @@ Estimated savings total ~8,530 to 9,960 person-hours.
 
 **Sized work note.** Codebase engineering only. Complaints' three passes share one translation estimate. Totals count governance once, excluding its detail rows. Savings compare low against low and high against high.
 
-| Workstream | Without Blitzy (esti​mate) | With Blitzy (esti​mate) | Saved (esti​mate) | Basis |
+| Workstream | Without Blitzy (estimate) | With Blitzy (estimate) | Saved (estimate) | Basis |
 | --- | ---: | ---: | ---: | --- |
 | Complaints, all three passes | ~850 | ~50 | ~800 | yes, 1 slice |
 | Proof slice | to be verified | to be verified | to be verified | no; part of the Complaints row |
