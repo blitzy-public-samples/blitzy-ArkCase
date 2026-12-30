@@ -516,7 +516,7 @@ Fit is not parity. The plan favors customer-accepted platform behavior. The [65-
 
 | Item | ArkCase function | Proposed ServiceNow gap closure | Fit |
 | --- | --- | --- | --- |
-| BL-010 | Folder listings, file duplicates, file and folder participants, active letter templates, document languages and types, email policy and ZyLAB review settings. Stream individual files; request ZIPs and retrieve them on completion. | Access-checked attachment and ZIP transfers; corresponding configuration for templates, file options, email controls and review availability. | configure |
+| BL-010 | Folder listings, file duplicates, file and folder participants, active letter templates, document languages and types, email policy and ZyLAB review settings. ArkCase streams individual files, requests ZIPs and retrieves completed archives. | Access-checked attachment and ZIP transfers; corresponding configuration for templates, file options, email controls and review availability. | configure |
 | BL-017 | Approval tasks, eligibility and approvers | Platform task and routing status views | configure |
 | BL-009 | Participants, eligible groups and user profile for actions | Workspace participant, directory and profile reads | configure |
 | BL-050 | Calendar, events and event attachments | Read-only workspace calendar view with related data | configure |
@@ -541,8 +541,8 @@ Fit is not parity. The plan favors customer-accepted platform behavior. The [65-
 
 | Item | ArkCase function | Proposed ServiceNow gap closure | Fit |
 | --- | --- | --- | --- |
-| BL-025 | Save file and folder participants. Copy, link, move and recycle content, including selected duplicates; merge upload chunks. Check-in under lock allows notes; cancel unlocks. Frevvo stores attachments and XML with saved IDs. Close edits with container and folder IDs update XML and PDF. | The target retains document actions, locks and notes, with protected attachments and close PDFs but no hosted XML. | configure |
-| BL-026 | Add, edit by existing note ID or remove notes; maintain tags and references. | Distinct add, edit and remove actions, plus platform tags and scoped links | configure |
+| BL-025 | ArkCase saves file and folder participants. It copies, links, moves and recycles content (including selected duplicates) and merges upload chunks. Check-in under lock allows notes; cancel unlocks. Frevvo stores attachments and XML with saved IDs. Close edits with container and folder IDs update XML and PDF. | The target retains document actions, locks and notes, with protected attachments and close PDFs but no hosted XML. | configure |
+| BL-026 | ArkCase adds or removes notes, edits by existing ID and maintains tags and references. | Distinct add, edit and remove actions, plus platform tags and scoped links | configure |
 | BL-019 | REST and Frevvo update by ID, taking a prior snapshot. Saves take no record lock. | Native workspace editing with a record lock; lock response needs confirmation | configure |
 | BL-022 | Subscribe or unsubscribe; clear stored events when a row is removed | Platform follow and unfollow with cleanup; BL-035 publishes outcomes | out of the box |
 | BL-023 | IF-207 saves multipart person data and optional pictures read by file ID. Both referral IDs trigger a person-organization link before close save. | Pictures are protected person attachments; the default picture is retained. Retrieval checks person and attachment access. Saving the referral link requires both referral IDs and precedes the close-request save. Disposition stays in BL-040. | configure |
@@ -554,7 +554,7 @@ Fit is not parity. The plan favors customer-accepted platform behavior. The [65-
 | BL-024 | Save participants, assignee and group | Participant editing through ComplaintService | configure |
 | BL-028 | Persist a billing item | Related billing record write apart from the event | configure |
 | BL-029 | Generate a letter using the template selected in BL-010 | Letter generation and storage as a complaint attachment; BL-035 publication. | custom |
-| BL-053 | Gather and save the complaint billing items on the invoice. | The T2 write retains the item set. BL-064 runs before BL-035 publication. | configure |
+| BL-053 | ArkCase gathers and saves complaint billing items on invoices. | The T2 write retains the item set. BL-064 runs before BL-035 publication. | configure |
 | BL-060 | Native saves after validation and before PDF, status and dispatch. Frevvo saves after BL-038; edits replace prior participants or save a new request. | ComplaintService saves after BL-038, before BL-059. Status, audit and dispatch stay separate. | configure |
 
 **T3: Rules, workflows and interfaces.**
@@ -566,7 +566,7 @@ Fit is not parity. The plan favors customer-accepted platform behavior. The [65-
 | BL-046 | Complaint mail and mentions | Platform email actions and notifications | configure |
 | BL-056 | Create, update or delete Exchange events | ComplaintChannels calendar actions and MID Server manage events, not folders (BL-044) | custom |
 | BL-032 | Action roles, object rules and participant fallback. The enabled batch pages changed complaints, reapplies assignment and access rules, and saves each complaint. | Full role, record, field, query and attachment access. An explicitly enabled job reconciles changed complaints separately from queries and indexing. | configure |
-| BL-034 | Save snapshots apart from comparisons. Audit each by-user result, detail view and completed download. Frevvo logs complaint creation and close-request creation or edit. Replace values for keys containing `password`, regardless of case. | Distinct history, audit, log and masking effects, including configured value patterns | out of the box |
+| BL-034 | ArkCase saves snapshots separately from comparisons. It audits each by-user result, detail view and completed download. Frevvo logs complaint creation and close-request creation or edit. Audit replaces values for keys containing `password` (case-insensitive). | Distinct history, audit, log and masking effects, including configured value patterns | out of the box |
 | BL-037 | Buckslip start, withdraw and reorder | ComplaintFlows routes platform approvals | custom |
 | BL-045 | Invoice creation event renders the saved invoice; mail queues a notification with the resolved PDF attached. | The PDF uses the saved invoice after BL-035. The comparison checks persisted items and invoice number against the PDF and across systems. Mail queueing stays separate. | custom |
 | BL-041 | IF-677 feeds IF-672. Enabled filing requires a matching subject number; failure can prevent receipt. | The existing-complaint action keeps these gates, original email files, configured attachments and optional PDF conversion. Receipt requires email filing. | configure |
