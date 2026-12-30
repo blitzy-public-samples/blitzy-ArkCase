@@ -30,7 +30,7 @@ The next technical decision is whether the proposed write and workflow replay me
 
 🟧 Complaints modules · 🟦 Named other modules · ⬜ Remaining modules · each square represents about 100 source files; each nonzero segment rounds up.
 
-| Domain or roll-up | Source files by segment | Source files |
+| Domain or roll-up | Source files by segment | Files |
 | --- | --- | ---: |
 | Case management | 🟧🟧🟧🟦🟦🟦⬜⬜ | 118 + 10 + 162 + 25 + 101 = **416** |
 | External request integration | 🟦🟦 | 46 + 7 = **53** |
@@ -39,13 +39,30 @@ The next technical decision is whether the proposed write and workflow replay me
 | Operational visibility | 🟦🟦⬜ | 76 + 33 + 40 = **149** |
 | Case support | 🟦 | **77** |
 | Reference data | 🟦🟦🟦⬜ | 144 + 35 + 51 = **230** |
-| Shared platform (roll-up) | 🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ | 1,428 + 71 + 799 = **2,298** |
+| Shared platform (roll-up) | 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦⬜⬜⬜⬜⬜⬜⬜⬜ | 1,428 + 71 + 799 = **2,298** |
 | Access administration | 🟦🟦🟦🟦⬜⬜⬜ | 174 + 119 + 248 = **541** |
 | Content management | 🟦🟦🟦🟦⬜⬜⬜⬜⬜ | 288 + 61 + 423 = **772** |
 | Work management | 🟦🟦⬜⬜ | 90 + 53 + 144 = **287** |
 | Privacy/SAR extension | 🟦🟦🟦🟦 | **356** |
 | Financial support | 🟦🟦⬜ | 49 + 46 + 55 = **150** |
 | U.S. Government FOIA extension | 🟦🟦🟦🟦🟦🟦 | 460 + 32 = **492** |
+
+**Segments by domain.** Each number gives the square count for its module or group, in bar order from left to right.
+
+- **Case management:** 2 × `acm-complaint-plugin`, 1 × `acm-form-close-complaint`, 2 × `acm-case-file-plugin`, 1 × `acm-object-association-plugin`, 2 × Other modules (11).
+- **External request integration:** 1 × `acm-service-portal-gateway`, 1 × `acm-service-message-broker`.
+- **Discovery:** 1 × `acm-service-search`.
+- **Oversight:** 1 × `acm-service-audit`, 1 × `acm-service-object-history`, 1 × Other modules (3).
+- **Operational visibility:** 1 × `acm-dashboard-plugin`, 1 × `acm-report-plugin`, 1 × Other modules (5).
+- **Case support:** 1 × `acm-consultation-plugin`.
+- **Reference data:** 2 × `acm-person-plugin`, 1 × `acm-service-tag`, 1 × Other modules (3).
+- **Shared platform (roll-up):** 15 × `arkcase`, 1 × `acm-service-notification`, 8 × Other modules (53).
+- **Access administration:** 2 × `acm-service-users`, 2 × `acm-admin-plugin`, 3 × Other modules (9).
+- **Content management:** 3 × `acm-service-ecm`, 1 × `acm-service-media-engine`, 5 × Other modules (22).
+- **Work management:** 1 × `acm-task-plugin`, 1 × `acm-service-ms-outlook-integration`, 2 × Other modules (6).
+- **Privacy/SAR extension:** 4 × `acm-privacy`.
+- **Financial support:** 1 × `acm-service-timesheet`, 1 × `acm-service-costsheet`, 1 × Other modules (4).
+- **U.S. Government FOIA extension:** 5 × `acm-foia`, 1 × `acm-service-exemption`.
 
 *Source files by domain and module*
 
@@ -138,7 +155,7 @@ The domain-order table assigns every module to the sample or a domain wave. Cros
 | Wave 3 | 35 | 1,313 | 151,213 |
 | Wave 4 | 17 | 1,285 | 167,855 |
 
-The [module scope roster](data/5-module-scope.csv) has 143 rows. The 20 largest modules below rank by nonblank lines, then source files. Inbound references order delivery only within a domain; see Implementation plan, Implementation sequencing.
+The [module scope roster](data/5-module-scope.csv) has 143 rows. The 20 largest modules below rank by nonblank lines, then source files. Inbound references order delivery only within a domain (Implementation plan, Implementation sequencing).
 
 | Rank | Module | Wave or sample | Lines | Source files |
 | ---: | --- | --- | ---: | ---: |
@@ -479,7 +496,7 @@ The largest coexistence link is `acm-case-file-plugin` to `acm-core-api` (76 ref
 | `acm-service-ecm` | 33 |
 | `acm-person-plugin` | 33 |
 
-A bridge carries runtime behavior to a module still served by ArkCase. A replacement rewrites references that invoke no behavior. A confirm link is planned as a bridge until its kind is resolved. An in-process call such as the complaint disposition's case save needs an interface before the bridge can use it. An architecture decision record (ADR) captures a design choice and its rationale; see ADR-005.
+A bridge carries runtime behavior to a module still served by ArkCase. A replacement rewrites references that invoke no behavior. A confirm link is planned as a bridge until its kind is resolved. An in-process call such as the complaint disposition's case save needs an interface before the bridge can use it. An architecture decision record (ADR) captures a design choice and its rationale, as in ADR-005.
 
 | Platform prerequisite | Needed for | Status |
 | --- | --- | --- |
@@ -536,7 +553,7 @@ M-01 and S-01 are prerequisites before step 1 with no computed step.
 
 🟦 Phase span · 🟨 Conditional phase span · 🔶 Milestone.
 
-| Phase | Step 1 | Step 2 | Step 3 | Step 4 | Milestones |
+| Phase / step | 1 | 2 | 3 | 4 | Milestone IDs |
 | --- | :---: | :---: | :---: | :---: | --- |
 | Proof slice | 🔶 |  |  |  | M-02, S-02 (step 1) |
 | Complaints, first pass | 🔶 |  |  |  | S-03 (step 1) |
@@ -630,7 +647,7 @@ M-01 is a prerequisite before step 1 with no computed step.
 
 🟦 Phase span · 🟨 Conditional phase span · 🔶 Program milestone · nominal changed-code grid: each step ≈ 3 weeks; steps 1 to 4 ≈ 2.8 months.
 
-| Phase | Step 1 | Step 2 | Step 3 | Step 4 | Milestones |
+| Phase / step | 1 | 2 | 3 | 4 | Milestone IDs |
 | --- | :---: | :---: | :---: | :---: | --- |
 | Proof slice | 🔶 |  |  |  | M-02 (step 1) |
 | Complaints, first pass | 🟦 |  |  |  |  |
@@ -820,26 +837,16 @@ Ten blocks replace Complaints' Java, Spring and JavaScript while interoperating 
 
 | Building block (ServiceNow component) | Responsibility in target codebase | Dependencies |
 | --- | --- | --- |
-| `x_arkcase_complaint` | Complaint, close request and relation records. | Platform case and task tables. |
-| complaint tables | | |
-| `ComplaintService` | Provides the only documented public methods for complaint reads and writes. | Complaint tables, `ArkCaseRuntime`, `ArkCaseBridge`. |
-| complaint service | | |
-| `ComplaintApi` | Provides the REST operations in Implementation plan, Provided and required interface contracts. | `ComplaintService`, `ComplaintAccess`, `ComplaintFlows`. |
-| complaint REST resources | | |
-| `ComplaintRules` | Implements future-state rules in the Business Rule class. | Complaint tables, `ComplaintChannels`, `ArkCaseBridge`. |
-| record rules | | |
-| `ComplaintFlows` | Review, close review, disposition, documents and invoices. | `ComplaintService`, `ArkCaseBridge`. |
-| flows and subflows | | |
-| `ComplaintAccess` | Implements future-state rules in the access control class. | Complaint tables. |
-| roles and access rules | | |
-| `ComplaintChannels` | FBR-12, FBR-13 and FBR-24 to FBR-26, plus the capture adapter and outgoing mail. | `ComplaintApi`, `ComplaintService`, MID Server. |
-| mail, intake adapter and calendar | | |
-| `ComplaintWorkspace` | List, detail, forms and widgets. | `ComplaintApi`. |
-| pages, dashboard and reports | | |
-| `ArkCaseRuntime` | Paging, error form, audit context and parity logging for later modules. | None. |
-| reusable runtime | | |
-| `ArkCaseBridge` | Typed calls to modules still on ArkCase and change events in both directions. | MID Server, ArkCase. |
-| bridge and sync | | |
+| `x_arkcase_complaint` complaint tables | Complaint, close request and relation records. | Platform case and task tables. |
+| `ComplaintService` complaint service | Provides the only documented public methods for complaint reads and writes. | Complaint tables, `ArkCaseRuntime`, `ArkCaseBridge`. |
+| `ComplaintApi` complaint REST resources | Provides the REST operations in Implementation plan, Provided and required interface contracts. | `ComplaintService`, `ComplaintAccess`, `ComplaintFlows`. |
+| `ComplaintRules` record rules | Implements future-state rules in the Business Rule class. | Complaint tables, `ComplaintChannels`, `ArkCaseBridge`. |
+| `ComplaintFlows` flows and subflows | Review, close review, disposition, documents and invoices. | `ComplaintService`, `ArkCaseBridge`. |
+| `ComplaintAccess` roles and access rules | Implements future-state rules in the access control class. | Complaint tables. |
+| `ComplaintChannels` mail, intake adapter and calendar | FBR-12, FBR-13 and FBR-24 to FBR-26, plus the capture adapter and outgoing mail. | `ComplaintApi`, `ComplaintService`, MID Server. |
+| `ComplaintWorkspace` pages, dashboard and reports | List, detail, forms and widgets. | `ComplaintApi`. |
+| `ArkCaseRuntime` reusable runtime | Paging, error form, audit context and parity logging for later modules. | None. |
+| `ArkCaseBridge` bridge and sync | Typed calls to modules still on ArkCase and change events in both directions. | MID Server, ArkCase. |
 
 ### Provided and required interface contracts
 
@@ -849,15 +856,15 @@ Cross-module calls use typed Scripted REST and subflows, not shared state. Only 
 
 | Interface | Contract | Provided by | Required by (consumers) |
 | --- | --- | --- | --- |
-| List (BL-001), `GET /complaints` | Optional query parameters: integers `start` (0), `n` (10; page sends 32); Boolean `activeOnly` (true); Strings `s`, `filters`, `searchQuery` (empty). Apply active-status exclusions only when `activeOnly` is true and `filters` is blank. Return 200 with `response.numFound`, `response.start`, `response.docs`, even if empty. | `ComplaintApi` | `ComplaintWorkspace`, `ParityHarness` |
-| Detail (BL-002), `GET /complaints/{complaint_id}` | Required ServiceNow complaint ID in the path. Return 200 with the access-filtered complaint and relations; 404 if absent. | `ComplaintApi` | `ComplaintWorkspace`, `ParityHarness` |
-| Lookup by number (BL-003), `GET /complaints/by-number/{number}` | Required path String `number`. Return 200 with one complaint; 404 if absent. | `ComplaintApi` | `ComplaintWorkspace`, `ParityHarness` |
-| By user (BL-004), `GET /complaints/by-user/{user}` | Required path String `user`. Return 200: assigned complaints except `CLOSED`, newest created first, unpaged. | `ComplaintApi` | `ComplaintWorkspace`, `ParityHarness` |
-| By assigned user (BL-004), `GET /complaints/assigned` | Required query String `user`; optional integers `start` (0), `n` (5). Return 200: one page, earliest due date first. | `ComplaintApi` | `ComplaintWorkspace`, `ParityHarness` |
-| Save (BL-018 and BL-019), `POST /complaints` | Required complaint body; omitted ID creates, supplied ID updates. Return 200 with the saved complaint; 404 for unknown ID. | `ComplaintApi` | `ComplaintWorkspace`, `ParityHarness` |
-| Start review (BL-036), `POST /complaints/{complaint_id}/review` | Require path ID and accept approvers. The approver binding is not stated in the plan (see “Approver format”). Look up the complaint; return 400 for missing, zero or unresolved ID. Dispatch review only on acceptance. Return 200 with the persisted complaint. | `ComplaintApi` | `ComplaintWorkspace`, `ParityHarness` |
-| Close (BL-038), `POST /complaints/{complaint_id}/close-requests` | The path ID and body are required. The path complaint governs authorization and mutation. The body schema and String mode binding are not stated in the plan (“Close-request body” and “Close mode binding”). The API returns 400 for missing or invalid bodies or mismatched body and path IDs. It returns 409 only for non-edit closes on complaints already in `IN APPROVAL` or `CLOSED`. It refuses unresolved path complaints in any mode. The response status and body are not stated in the plan (“Close refusal parity”). Every refusal precedes any write, including saving the external referral association. On acceptance, the API saves any applicable association before saving the close request and returns 200 with the result. | `ComplaintApi` | `ComplaintWorkspace`, `ParityHarness` |
-| Scanned batch (BL-043), `POST /intake-batches` | Require a batch body. Its format and partial-failure behavior are not stated in the plan (see “Batch format” and “Partial failure”). Return 200 with created complaints. | `ComplaintApi` | `ComplaintChannels` capture adapter |
+| List (BL-001) | `GET /complaints` Optional query parameters: integers `start` (0), `n` (10; page sends 32); Boolean `activeOnly` (true); Strings `s`, `filters`, `searchQuery` (empty). Apply active-status exclusions only when `activeOnly` is true and `filters` is blank. Return 200 with `response.numFound`, `response.start`, `response.docs`, even if empty. | `ComplaintApi` | `ParityHarness`, `ComplaintWorkspace` |
+| Detail (BL-002) | `GET /complaints/{complaint_id}` Required ServiceNow complaint ID in the path. Return 200 with the access-filtered complaint and relations; 404 if absent. | `ComplaintApi` | `ParityHarness`, `ComplaintWorkspace` |
+| Lookup by number (BL-003) | `GET /complaints/by-number/{number}` Required path String `number`. Return 200 with one complaint; 404 if absent. | `ComplaintApi` | `ParityHarness`, `ComplaintWorkspace` |
+| By user (BL-004) | `GET /complaints/by-user/{user}` Required path String `user`. Return 200: assigned complaints except `CLOSED`, newest created first, unpaged. | `ComplaintApi` | `ParityHarness`, `ComplaintWorkspace` |
+| By assigned user (BL-004) | `GET /complaints/assigned` Required query String `user`; optional integers `start` (0), `n` (5). Return 200: one page, earliest due date first. | `ComplaintApi` | `ParityHarness`, `ComplaintWorkspace` |
+| Save (BL-018 and BL-019) | `POST /complaints` Required complaint body; omitted ID creates, supplied ID updates. Return 200 with the saved complaint; 404 for unknown ID. | `ComplaintApi` | `ParityHarness`, `ComplaintWorkspace` |
+| Start review (BL-036) | `POST /complaints/{complaint_id}/review` Require path ID and accept approvers. The approver binding is not stated in the plan (see “Approver format”). Look up the complaint; return 400 for missing, zero or unresolved ID. Dispatch review only on acceptance. Return 200 with the persisted complaint. | `ComplaintApi` | `ParityHarness`, `ComplaintWorkspace` |
+| Close (BL-038) | `POST /complaints/{complaint_id}/close-requests` The path ID and body are required. The path complaint governs authorization and mutation. The body schema and String mode binding are not stated in the plan (“Close-request body” and “Close mode binding”). The API returns 400 for missing or invalid bodies or mismatched body and path IDs. It returns 409 only for non-edit closes on complaints already in `IN APPROVAL` or `CLOSED`. It refuses unresolved path complaints in any mode. The response status and body are not stated in the plan (“Close refusal parity”). Every refusal precedes any write, including saving the external referral association. On acceptance, the API saves any applicable association before saving the close request and returns 200 with the result. | `ComplaintApi` | `ParityHarness`, `ComplaintWorkspace` |
+| Scanned batch (BL-043) | `POST /intake-batches` Require a batch body. Its format and partial-failure behavior are not stated in the plan (see “Batch format” and “Partial failure”). Return 200 with created complaints. | `ComplaintApi` | `ComplaintChannels` capture adapter |
 
 **Access, proposed.** Staff use platform sessions. The harness and intake adapter use OAuth, a standard for granting limited access through tokens. The dedicated intake principal has create-only access, limited to `POST /intake-batches`. `ComplaintAccess` checks scoped roles and permissions: explicit create for inserts, record write for updates. Detail serialization omits denied related records and restricted fields. Preconditions for capture, portal, MID Server or mail: verified callers or trusted ingress and authorization for each operation.
 
@@ -1002,17 +1009,15 @@ The delivery team checks permitted and denied access and accessibility for compl
 
 Each locator starts at the directory for the path root before the first slash. The `CJ` directory is relative to `CP`.
 
-| Subject | Locator | Tag |
-| --- | --- | --- |
-| Source scope | Repository `cda48134fe489ce6297030264da0abe886d58b7b`; `REPO/pom.xml:187-196`; Technical Specification, 2.1 Feature Catalog and 5.2 Components. | VERIFIED |
-| Source schema, retention and identity | Technical Specification, 6.2 Schema and retention, 6.3 Interfaces and queues, and 6.4 Authentication, authorization and audit. The count is the union of XML declarations across database branches. | VERIFIED |
-| Screens and accessibility | Technical Specification, 7.5 Screens and 7.7 Accessibility. Conformance is not established. | VERIFIED |
-| List and detail | `WEB/resources/modules/complaints/services/complaint-list.client.service.js:75-101`; `CJ/web/api/FindComplaintByIdAPIController.java:59-76`. | VERIFIED |
-| By-user reads | `CJ/dao/ComplaintDao.java:104-127`; `SEARCH/web/api/ComplaintsSearchByAssignedUserAPIController.java:60-81`. | VERIFIED |
-| Save and review | `CJ/web/api/CreateComplaintAPIController.java:68-105`; `CJ/web/api/ComplaintWorkflowAPIController.java:68-86`; `MVC/AcmSpringMvcErrorManager.java:86-91`. | VERIFIED |
-| Close and bridge | `CJ/service/CloseComplaintRequestService.java:93-147,173,315`; `CJ/web/api/CloseComplaintFormAPIController.java:58-98`. | VERIFIED |
-| Lock conflict | `MVC/AcmSpringMvcErrorManager.java:177-182`. | VERIFIED |
-| Benchmark reference and scope | Benchmark record, `BENCHMARK/blitzy/documentation/Project Guide.md:18-30,43-54` and `BENCHMARK/servicenow-case-management-poc/README.md:852-858`; `BENCHMARK/servicenow-case-management-poc/tables/x_casemgmt_case.xml:168`, `BENCHMARK/servicenow-case-management-poc/tables/x_casemgmt_case_task.xml:218` and `BENCHMARK/servicenow-case-management-poc/tables/x_casemgmt_case_party.xml:222`. | VERIFIED |
+- **Source scope.** Repository `cda48134fe489ce6297030264da0abe886d58b7b`; `REPO/pom.xml:187-196`; Technical Specification, 2.1 Feature Catalog and 5.2 Components. **VERIFIED**
+- **Source schema, retention and identity.** Technical Specification, 6.2 Schema and retention, 6.3 Interfaces and queues, and 6.4 Authentication, authorization and audit. The count is the union of XML declarations across database branches. **VERIFIED**
+- **Screens and accessibility.** Technical Specification, 7.5 Screens and 7.7 Accessibility. Conformance is not established. **VERIFIED**
+- **List and detail.** `WEB/resources/modules/complaints/services/complaint-list.client.service.js:75-101`; `CJ/web/api/FindComplaintByIdAPIController.java:59-76`. **VERIFIED**
+- **By-user reads.** `CJ/dao/ComplaintDao.java:104-127`; `SEARCH/web/api/ComplaintsSearchByAssignedUserAPIController.java:60-81`. **VERIFIED**
+- **Save and review.** `CJ/web/api/CreateComplaintAPIController.java:68-105`; `CJ/web/api/ComplaintWorkflowAPIController.java:68-86`; `MVC/AcmSpringMvcErrorManager.java:86-91`. **VERIFIED**
+- **Close and bridge.** `CJ/service/CloseComplaintRequestService.java:93-147,173,315`; `CJ/web/api/CloseComplaintFormAPIController.java:58-98`. **VERIFIED**
+- **Lock conflict.** `MVC/AcmSpringMvcErrorManager.java:177-182`. **VERIFIED**
+- **Benchmark reference and scope.** Benchmark record, `BENCHMARK/blitzy/documentation/Project Guide.md:18-30,43-54` and `BENCHMARK/servicenow-case-management-poc/README.md:852-858`; `BENCHMARK/servicenow-case-management-poc/tables/x_casemgmt_case.xml:168`, `BENCHMARK/servicenow-case-management-poc/tables/x_casemgmt_case_task.xml:218` and `BENCHMARK/servicenow-case-management-poc/tables/x_casemgmt_case_party.xml:222`. **VERIFIED**
 
 ### How each figure was measured
 

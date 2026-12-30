@@ -140,8 +140,8 @@ The complaint list and detail in [WP-01](../analysis/sample-plan.csv) form the t
 
 | View | Planned cases | Count |
 | --- | --- | ---: |
-| List | 🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟦⁠🟨⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜ | 10 + 2 + 4 = **16** |
-| Detail | 🟦⁠🟦⁠🟦⁠🟨⁠⬜⁠⬜⁠⬜⁠⬜⁠⬜ | 3 + 1 + 5 = **9** |
+| List | 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟨🟨⬜⬜⬜⬜ | 10 + 2 + 4 = **16** |
+| Detail | 🟦🟦🟦🟨⬜⬜⬜⬜⬜ | 3 + 1 + 5 = **9** |
 
 *Planned PS-01 cases by intended class and view*
 
@@ -333,35 +333,59 @@ Each accessibility report identifies the assessed interface and shows results ag
 
 The [repository analysis method](../analysis/method.md) identifies the source commit, interface crosswalk, Complaints behavior and proof-slice selection. Planned requirements, parity classes, ServiceNow artifacts and acceptance decisions are INFERRED.
 
-| Path root | Directory |
-| --- | --- |
-| `CP` | `acm-plugins/acm-default-plugins/acm-complaint-plugin/src/main` |
-| `CJ` | `CP/java/com/armedia/acm/plugins/complaint` |
-| `WEB` | `acm-standard-applications/arkcase/src/main/webapp` |
-| `MVC` | `acm-web/src/main/java/com/armedia/acm/web/api` |
-| `ACMWEB` | `acm-web/src/main` |
-| `SEARCH` | `acm-services/acm-service-search/src/main/java/com/armedia/acm/services/search` |
-| `AUDIT` | `acm-services/acm-service-audit/src/main/java/com/armedia/acm/audit` |
-| `ADMIN` | `acm-plugins/acm-default-plugins/acm-admin-plugin/src/main/java/com/armedia/acm/plugins/admin` |
-| `CASE` | `acm-plugins/acm-default-plugins/acm-case-file-plugin/src/main/java/com/armedia/acm/plugins/casefile` |
-| `CONSULTATION` | `acm-plugins/acm-default-plugins/acm-consultation-plugin/src/main/java/com/armedia/acm/plugins/consultation` |
-| `FOIA` | `acm-standard-applications/acm-foia/src/main` |
-| `PRIVACY` | `acm-standard-applications/acm-privacy/src/main` |
+**Path roots**
 
-| Evidence | Source | Tag |
-| --- | --- | --- |
-| ArkCase list request, screen paging and indexed response | `WEB/resources/services/object/object-list.client.service.js:37`; `WEB/resources/modules/complaints/services/complaint-list.client.service.js:73-101`; `SEARCH/web/api/SearchObjectByTypeAPIController.java:77-163` | VERIFIED |
-| Detail lookup, registration and separate viewed event | `CJ/web/api/FindComplaintByIdAPIController.java:59-102`; `CP/resources/spring/spring-web-complaint-api.xml:30` | VERIFIED |
-| Object-not-found, failed lookup, denied access and unhandled errors; plain-text body | `MVC/AcmSpringMvcErrorManager.java:79-91,128-140,205-241`; BR-137 | VERIFIED |
-| ArkCase list data-access filter and separate deny filter | `SEARCH/service/ExecuteSolrQuery.java:186-217,334-346,377-383,423-428` | VERIFIED |
-| Request-level plugin role check, separate from the detail method | `ACMWEB/resources/spring/appServlet/servlet-context.xml:89-105` | VERIFIED |
-| Audit settings and masking | Technical Specification 6.2.3; `AUDIT/service/AuditServiceImpl.java:75-109` | VERIFIED |
-| History cleanup and scheduler audit deletion | `ADMIN/service/HistoryCleanService.java:55-85`; `AUDIT/service/AuditServiceImpl.java:63-73`; `AUDIT/dao/AuditDao.java:70-98` | VERIFIED |
-| Hold queue purge and disposition | Repository analysis method, Frozen Complaints evidence, Regulated queues; WF-014 and WF-023 | VERIFIED |
-| Accessibility conformance and statutory retention period | Technical Specification 7.7 and 6.2.3 | NOT VERIFIED |
-| Source-supported complaint, case-file and consultation families | `CJ/model/Complaint.java:109`; `CASE/model/CaseFile.java:118`; `CONSULTATION/model/Consultation.java:117` | VERIFIED |
-| Profile conditions and case-file lookup | `FOIA/resources/spring/spring-extension-library-foia.xml:8`; `PRIVACY/resources/spring/spring-extension-library-privacy.xml:8`; `CASE/web/api/GetCaseTypesAPIController.java:66-67` | VERIFIED |
-| Personnel security case-file process | Repository analysis method, Case families and WF-005 | VERIFIED |
+- `CP`: `acm-plugins/acm-default-plugins/acm-complaint-plugin/src/main`
+- `CJ`: `CP/java/com/armedia/acm/plugins/complaint`
+- `WEB`: `acm-standard-applications/arkcase/src/main/webapp`
+- `MVC`: `acm-web/src/main/java/com/armedia/acm/web/api`
+- `ACMWEB`: `acm-web/src/main`
+- `SEARCH`: `acm-services/acm-service-search/src/main/java/com/armedia/acm/services/search`
+- `AUDIT`: `acm-services/acm-service-audit/src/main/java/com/armedia/acm/audit`
+- `ADMIN`: `acm-plugins/acm-default-plugins/acm-admin-plugin/src/main/java/com/armedia/acm/plugins/admin`
+- `CASE`: `acm-plugins/acm-default-plugins/acm-case-file-plugin/src/main/java/com/armedia/acm/plugins/casefile`
+- `CONSULTATION`: `acm-plugins/acm-default-plugins/acm-consultation-plugin/src/main/java/com/armedia/acm/plugins/consultation`
+- `FOIA`: `acm-standard-applications/acm-foia/src/main`
+- `PRIVACY`: `acm-standard-applications/acm-privacy/src/main`
+
+**Evidence**
+
+- **ArkCase list request, screen paging and indexed response**\
+  `WEB/resources/services/object/object-list.client.service.js:37`; `WEB/resources/modules/complaints/services/complaint-list.client.service.js:73-101`; `SEARCH/web/api/SearchObjectByTypeAPIController.java:77-163`\
+  **VERIFIED**
+- **Detail lookup, registration and separate viewed event**\
+  `CJ/web/api/FindComplaintByIdAPIController.java:59-102`; `CP/resources/spring/spring-web-complaint-api.xml:30`\
+  **VERIFIED**
+- **Object-not-found, failed lookup, denied access and unhandled errors; plain-text body**\
+  `MVC/AcmSpringMvcErrorManager.java:79-91,128-140,205-241`; BR-137\
+  **VERIFIED**
+- **ArkCase list data-access filter and separate deny filter**\
+  `SEARCH/service/ExecuteSolrQuery.java:186-217,334-346,377-383,423-428`\
+  **VERIFIED**
+- **Request-level plugin role check, separate from the detail method**\
+  `ACMWEB/resources/spring/appServlet/servlet-context.xml:89-105`\
+  **VERIFIED**
+- **Audit settings and masking**\
+  Technical Specification 6.2.3; `AUDIT/service/AuditServiceImpl.java:75-109`\
+  **VERIFIED**
+- **History cleanup and scheduler audit deletion**\
+  `ADMIN/service/HistoryCleanService.java:55-85`; `AUDIT/service/AuditServiceImpl.java:63-73`; `AUDIT/dao/AuditDao.java:70-98`\
+  **VERIFIED**
+- **Hold queue purge and disposition**\
+  Repository analysis method, Frozen Complaints evidence, Regulated queues; WF-014 and WF-023\
+  **VERIFIED**
+- **Accessibility conformance and statutory retention period**\
+  Technical Specification 7.7 and 6.2.3\
+  **NOT VERIFIED**
+- **Source-supported complaint, case-file and consultation families**\
+  `CJ/model/Complaint.java:109`; `CASE/model/CaseFile.java:118`; `CONSULTATION/model/Consultation.java:117`\
+  **VERIFIED**
+- **Profile conditions and case-file lookup**\
+  `FOIA/resources/spring/spring-extension-library-foia.xml:8`; `PRIVACY/resources/spring/spring-extension-library-privacy.xml:8`; `CASE/web/api/GetCaseTypesAPIController.java:66-67`\
+  **VERIFIED**
+- **Personnel security case-file process**\
+  Repository analysis method, Case families and WF-005\
+  **VERIFIED**
 
 ### How each figure was measured
 

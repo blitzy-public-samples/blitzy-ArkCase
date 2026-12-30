@@ -23,12 +23,12 @@ config:
 ---
 flowchart TB
     accTitle: Complaints interfaces and proposed ServiceNow mechanisms
-    accDescr: Inbound REST has 663 operations: 565 value-only, 89 no body, 8 stream-only and 1 mixed value/export-stream (IF-511). One inbound REST node lists 132 Complaints operations in four families. Separate inbound and outbound nodes cover email, directory and SSO, repository and content, and messaging. Search indexing separates internal queues from outbound dead-letter queues. A note lists unnumbered browser actions. Grouping does not show call paths.
+    accDescr: Inbound REST has 663 operations: 565 value-only, 89 no body, 8 stream-only and 1 mixed value/export-stream (IF-511). One inbound REST node lists 135 Complaints operations in four families. Separate inbound and outbound nodes cover email, directory and SSO, repository and content, and messaging. Search indexing separates internal queues from outbound dead-letter queues. A note lists unnumbered browser actions. Grouping does not show call paths.
 
     rest["<b>Inbound REST</b>
 Spring controllers to Scripted REST (design intent).
 663 operations: 565 value-only, 89 no body, 8 stream-only and 1 mixed value/export-stream (IF-511).
-132 Complaints operations in four families; 531 other REST operations. 706 estate entries; 148 for Complaints, 16 non-REST.
+135 Complaints operations in four families; 528 other REST operations. 706 estate entries; 151 for Complaints, 16 non-REST.
 <span class='rest-columns'><span class='rest-column'><b>Complaint, forms<br/>and search (33)</b>
 IF-148 Save complaint
 IF-149 Queue invoice email
@@ -59,10 +59,10 @@ IF-340 Locale and form settings
 IF-336 Lookups and file types
 IF-127 Case lookup by number
 IF-118 Audit history
-IF-193 Unlock complaint or file
-IF-194 Lock complaint or file
-IF-195 Lock permission
-IF-352 Object action rules</span><span class='rest-column'><b>Tasks, approvals<br/>and calendar (29)</b>
+IF-193 Release file lock
+IF-194 Lock file for checkout
+IF-195 Check WebDAV lock permission
+IF-352 Object action rules</span><span class='rest-column'><b>Tasks, approvals<br/>and calendar (32)</b>
 IF-252 Create ad hoc task
 IF-253 Update approval routing
 IF-254 Future approval tasks
@@ -90,13 +90,16 @@ IF-316 Read calendar
 IF-317 Calendar settings
 IF-320 Calendar enabled?
 IF-437 Eligible group lookup
-IF-440 Approver lookup
-IF-592 Current user profile
-<b>Documents and contacts (43)</b>
+IF-438 Approvers by privilege
+IF-439 Approvers by group
+IF-440 Approvers with current assignee
+IF-592 Signed-in user identity
+IF-231 Current user profile
+<b>Documents and contacts (44)</b>
 IF-023 Allow mail attachments
 IF-024 Allow documents in mail
-IF-025 Allow links in mail
-IF-601 ZyLAB review settings</span><span class='rest-column'><b>Documents and contacts (cont.)</b>
+IF-025 Allow links in mail</span><span class='rest-column'><b>Documents and contacts (cont.)</b>
+IF-601 ZyLAB review settings
 IF-329 Request ZIP archive
 IF-331 Retrieve ZIP archive
 IF-353 Stream file download
@@ -115,9 +118,10 @@ IF-382 Counts by parent record
 IF-383 Recycle folder
 IF-384 Move folder
 IF-386 Count by folder
+IF-387 List root folder contents
 IF-388 Rename folder
 IF-389 Create subfolder
-IF-391 Search folder content
+IF-390 Search root folder content
 IF-392 List folder children
 IF-394 Merge uploaded chunks
 IF-395 Move file
@@ -136,7 +140,7 @@ IF-207 Save person, optional photos
 IF-211 Person detail
 IF-096 Read active templates
 IF-341 Generate letter
-<b>Related records and notices (27)</b>
+<b>Related records and notices (26)</b>
 IF-185 Read references
 IF-186 Create or update reference
 IF-188 Remove reference
@@ -145,7 +149,6 @@ IF-303 Create invoice record
 IF-304 List billing items
 IF-305 Add billing item
 IF-346 List linked costsheets
-IF-350 Costsheet detail
 IF-351 Save costsheet
 IF-537 List linked timesheets
 IF-541 Timesheet detail
@@ -160,7 +163,7 @@ IF-523 Unsubscribe
 IF-524 Read subscription status
 IF-525 Subscribe
 IF-527 List defined tags
-IF-528 Create tag
+IF-529 Create tag
 IF-531 List associated tags
 IF-532 Detach tag
 IF-533 Attach tag</span></span>"]
@@ -221,6 +224,7 @@ Retained failure handling is open"]
     unmatched["<b>Unnumbered browser actions</b>
 No invoice document PUT handler;
 invoice creation generates the document.
+No registered subfolder search handler.
 Map handoff: retention and privacy approval open.
 Frevvo document callback: native form (BL-048).
 ZIP completion notice before archive retrieval."]
