@@ -585,27 +585,27 @@ S-01 records current behavior before step 1. Within step 1, S-02 closes PS-01, S
 
 ## Codebase boundary and benchmark
 
-Planning estimates for schedules and person-hours cover moving ArkCase's Java/Spring back end and JavaScript front end to one ServiceNow scoped application. Without Blitzy and With Blitzy cover the same codebase scope and automate dual-execution parity on the target branch.
+Planning estimates compare Without Blitzy and With Blitzy schedules and person-hours for moving ArkCase's entire Java/Spring and JavaScript estate to a ServiceNow scoped application. Architectural decomposition covers static code/configuration extraction, table/access-control normalization, platform replacements (server scripts, flows, UI), module translation and automated dual-execution parity on the target branch. Scope excludes ServiceNow instance provisioning and licensing, security authorization and penetration testing, user acceptance gates, live cutovers and hosting.
 
 | Constraint or benchmark | Specification and extrapolation implication |
 | --- | --- |
 | Codebase and data estate | The [module size inventory](../analysis/size-by-module.csv) counts 143 modules, 5,977 source files and 646,571 nonblank lines. Database branches declare 199 table names and 2,080 columns; the repository defines two content types. Declared counts do not establish the deployed schema. |
-| Blitzy benchmark | The `x_casemgmt` proof of concept covers cases, tasks, parties, access, portal and dashboards. Six named owners and two dashboard and reporting proxies represent its scope: 844 files and 97,421 lines. Their coverage is inferred. The planning slice uses 15 calendar days: 2 for reverse engineering, 8 for target code and 5 for platform build and parity. The record has ~833 person-hours total, of which ~783 are complete and ~50 remain. Using total and open work as approach rates gives ~783 saved (94%) on translation hours only. The benchmark is not PS-01. |
+| Blitzy benchmark | The `x_casemgmt` proof of concept covers cases, tasks, parties, access, portal and dashboards. Six named owners and two dashboard/reporting proxies span 844 files and 97,421 lines. Benchmark coverage is inferred. Planning slice: 15 calendar days (2 reverse engineering, 8 target code, 5 platform build and parity). Recorded proxies: ~833 person-hours total (Without Blitzy); ~50 person-hours open (With Blitzy). The difference is an estimated saving of ~783 person-hours (94%) on translation hours only. The benchmark is not PS-01. |
 | Target technical stack | Extensions of platform case and task tables, unlike the benchmark's stand-alone tables (ADR-002). Script Includes, Business Rules, Flow Designer flows, Scripted REST APIs, UI Builder or Service Portal, and ATF tests. |
 | Pure codebase scope boundary | Included: static code and configuration extraction, target table and access-control normalization, and platform primitive replacement (server scripts, flows, user interface). Also included: full module translation and automated dual-execution parity on the target application branch. Excluded: ServiceNow instance provisioning and licensing, security authorization and penetration testing, user acceptance gates, live cutovers and hosting. |
 | Rate and velocity basis | The benchmark calendar reflects autonomous build throughput, automated platform build and parity closure, and automated harness execution. The benchmark records no elapsed time. |
 
-**Basis note.** Planning assumptions allow 40 engineer hours per engineer per week and use 4.33 weeks per month. Without Blitzy, teams of 3, 5, 10 and 6 cover P1 to P4 respectively, with parallel pods in P3. With Blitzy, each phase uses a team of 3. Translation runs within the benchmark calendar, with fixed work alongside it. Fixed work does not compress like translation. Fixed hours and durations are planning estimates.
+**Basis note.** Fixed work does not scale with code size and compresses less than translation. Fixed hours and durations are planning estimates. Weekly capacity is team size times 40 hours per engineer. Team sizes (P1 to P4): 3, 5, 10, 6 Without Blitzy; 3 each With Blitzy. Without Blitzy divides displayed phase hours (fixed and translation) by weekly capacity. With Blitzy takes the longer of the benchmark calendar and fixed hours divided by weekly capacity. Translation runs inside the calendar alongside fixed work. P2 uses 15 days; P3's two 15-day cycles set both ends; P1 and P4 have no benchmark window. Phases run sequentially. Use 7 days per week and 4.33 weeks per month; show months when the high end reaches 13 weeks.
 
 ## Traditional delivery roadmap
 
-Without Blitzy, the estimate is **7.4 to 9.6 months** and **~9,700 to 11,800 person-hours**. A competent integrator uses artificial intelligence (AI) and custom static-analysis scripts to meet the same standard. AI tools include general-purpose large language models and developer copilots.
+Without Blitzy, the estimate is **7.4 to 9.6 months** and **~9,700 to 11,800 person-hours**. Artificial intelligence (AI) tools apply learned patterns to suggest code and help engineers interpret source. The integrator meets the same standard with general-purpose large language models, developer copilots and custom static-analysis scripts.
 
 Three bottlenecks dominate:
 
-- **Assisted schema and workflow extraction (5.0 to 8.3 weeks; ~600 to 1,000 person-hours):** Engineers trace Spring wiring and process definitions without whole-repository dependency graph closure.
+- **Assisted schema and workflow extraction (5.0 to 8.3 weeks; ~600 to 1,000 person-hours):** Engineers trace Spring wiring and process definitions. They lack whole-repository dependency graph closure.
 - **Complaints fidelity correction (6.3 to 7.8 weeks; ~1,250 to 1,550 person-hours):** Engineers hand-correct first-pass ServiceNow scripts and flows that fail recorded cases.
-- **Remaining module translation (P3: 4.1 to 4.5 months, ~7,050 to 7,850 person-hours; P4: 3.3 to 5.8 weeks, ~800 to 1,400 person-hours):** Parallel pods translate batches and triage replay mismatches.
+- **Remaining module translation (P3: 4.1 to 4.5 months, ~7,050 to 7,850 person-hours; P4: 3.3 to 5.8 weeks, ~800 to 1,400 person-hours):** Teams translate batches. They work in parallel and triage replay mismatches.
 
 ### Phased codebase schedule and sizing, Without Blitzy
 
@@ -623,11 +623,13 @@ Three bottlenecks dominate:
 
 The With Blitzy roadmap estimates codebase effort and duration across four sequential phases from notice to proceed. Estimates include discovery and the platform foundation.
 
-- **Direct extrapolation of the benchmark (15 planning days; ~783 person-hours saved):** Slice: 97,421 lines, 844 files. Stages: **2 days of reverse engineering**, **8 days of target code completion**, **5 days of platform build and parity closure**. From ~833 to ~50 person-hours, the reduction is **94%** on translation hours only.
-- **Full Complaints (M-03: 3.1 to 4.5 weeks):** A verification pod accompanies autonomous translation of 15,104 lines (one slice). Estimated savings: 8.1 to 11.6 weeks and ~1,530 to 1,960 person-hours. The P2 estimate assumes all three serial gate runs fit the last benchmark stage. Gate lengths and fit remain to be verified.
-- **Full estate (M-08: 9.1 to 12.1 weeks):** Four pipelines translate the remaining 631,467 lines as seven equivalents over two 15-day cycles. Line shares allocate equivalents. Cycle 1 runs one from Wave 1, two from Wave 2 and one from Wave 3. Cycle 2 runs the last Wave 3 equivalent and two from Wave 4, leaving one pipeline free. **M-04: 7.4 to 8.8 weeks. ~1,170 to 1,840 versus ~9,700 to 11,800 person-hours; ~8,530 to 9,960 saved.** Estimated time saved: 5.3 to 6.8 months.
+- **Direct extrapolation of the benchmark (15 planning days; ~783 person-hours saved):** Slice: 97,421 lines, 844 files. Stages: **2 days of reverse engineering**, **8 days of target code completion**, **5 days of platform build and parity closure**. Recorded person-hour proxies: Without Blitzy ~833 total; With Blitzy ~50 open. **94%** saved on translation hours only.
+- **Full Complaints (M-03: 3.1 to 4.5 weeks):** A verification pod (team checking translations) works beside Blitzy on 15,104 lines (one slice). Packages save ~800 person-hours on translation alone. M-03 (including discovery and foundation) saves 8.1 to 11.6 weeks and ~1,530 to 1,960 person-hours, low against low and high against high. P2 assumes three serial runs fit the final stage; gate lengths and fit remain to be verified.
+- **Full estate (M-08: 9.1 to 12.1 weeks):** Four pipelines translate 631,467 remaining lines over two 15-day cycles, allocating seven equivalents by line share. Cycle 1: Waves 1, 2, 3 (one, two, one). Cycle 2: last Wave 3 equivalent, two from Wave 4; one pipeline free. With Blitzy, M-04: 7.4 to 8.8 weeks. Savings pair low against low and high against high; time saved: 5.3 to 6.8 months. **M-08 Without Blitzy: 7.4 to 9.6 months, ~9,700 to 11,800 person-hours. With Blitzy: 9.1 to 12.1 weeks, ~1,170 to 1,840 person-hours. Saved: ~8,530 to 9,960 person-hours.**
 
 ### Phased codebase schedule and sizing, With Blitzy
+
+Savings compare low against low and high against high.
 
 | Codebase phase | Timeline (estimate) | Person-hours (estimate) | Autonomous codebase execution and verification |
 | --- | --- | ---: | --- |
@@ -639,7 +641,7 @@ The With Blitzy roadmap estimates codebase effort and duration across four seque
 
 **Data and content phase.** Each module enters separately after its code phase passes, with that release on test and passing ATF. The data release must meet its own promotion exit (Implementation plan, Implementation sequencing). Exit requires accepted tooling and a report reconciling record, field and attachment counts and checksums on test data. Attachments need repository content; the schedule excludes live migration and cutover.
 
-Savings compare low against low and high against high. P2 translation accounts for ~850 Without Blitzy and ~50 With Blitzy; P3 accounts for ~5,850 and ~350 person-hours, respectively. The two 15-day cycles set the P3 duration at both ends. If the first project's gates overrun, dependent finishes move.
+P2 translation accounts for ~850 Without Blitzy and ~50 With Blitzy; P3 accounts for ~5,850 and ~350 person-hours, respectively. The two 15-day cycles set the P3 duration at both ends. If the first project's gates overrun, dependent finishes move.
 
 ### Program milestones by sequence step
 
@@ -694,7 +696,7 @@ Both approaches measure estimated finishes from notice to proceed. M-02 to M-08 
 
 ### Milestone finish comparison
 
-**Pure codebase compression.** M-03 takes 2.6 to 3.7 months Without Blitzy and 3.1 to 4.5 weeks With Blitzy. M-08 takes 7.4 to 9.6 months Without Blitzy and 9.1 to 12.1 weeks With Blitzy.
+**Pure codebase compression.** Both finish estimates are from notice to proceed. M-03 finishes in 2.6 to 3.7 months Without Blitzy and 3.1 to 4.5 weeks With Blitzy. M-08 finishes in 7.4 to 9.6 months Without Blitzy and 9.1 to 12.1 weeks With Blitzy.
 
 🟧 Without Blitzy · 🟦 With Blitzy · one square per month to the high end, rounded up.
 
@@ -789,9 +791,9 @@ Estimated savings total ~8,530 to 9,960 person-hours.
 
 *Person-hours for sized codebase work (estimates)*
 
-**Sized work note.** Codebase engineering only. Complaints' three passes share one translation estimate. Interfaces, recording and expert input, technical governance and its reviews, automated parity review, and data tooling use planning assumptions. Interfaces and data tooling are least certain: callers per interface and content volumes are not stated in the plan. Totals count governance once, excluding its detail rows. Savings compare low against low and high against high.
+**Sized work note.** Codebase engineering only. Complaints' three passes share one translation estimate. Totals count governance once, excluding its detail rows. Savings compare low against low and high against high.
 
-| Workstream | Without Blitzy (estimate) | With Blitzy (estimate) | Saved (estimate) | Basis |
+| Workstream | Without Blitzy (esti​mate) | With Blitzy (esti​mate) | Saved (esti​mate) | Basis |
 | --- | ---: | ---: | ---: | --- |
 | Complaints, all three passes | ~850 | ~50 | ~800 | yes, 1 slice |
 | Proof slice | to be verified | to be verified | to be verified | no; part of the Complaints row |
@@ -814,7 +816,7 @@ Estimated savings total ~8,530 to 9,960 person-hours.
 
 ### Quantitative comparison summary
 
-Savings compare low against low and high against high. The person-hour saving is lower than on translation hours alone because fixed work compresses less.
+Savings compare low against low and high against high. Fixed work compresses less, lowering the percentage reduction in person-hours versus translation alone.
 
 | Codebase metric | Without Blitzy (AI-accelerated integrator, estimate) | With Blitzy (pure codebase scope, estimate) | **Net compression (estimate)** |
 | --- | --- | --- | --- |
@@ -825,11 +827,11 @@ Savings compare low against low and high against high. The person-hour saving is
 
 ## Phase 1 project scope
 
-First-project estimates include discovery and foundation through M-03. With Blitzy: 3.1 to 4.5 weeks and ~320 to 590 person-hours. Without Blitzy: 2.6 to 3.7 months and ~1,850 to 2,550 person-hours. Complaints uses the Java namespaces `com.armedia.acm.plugins.complaint` and `com.armedia.acm.form.closecomplaint`, plus the JavaScript `complaints` screen module. Its two source owners span 128 files and 15,104 nonblank lines in the [module size inventory](../analysis/size-by-module.csv). M-03 delivers three gated passes, a live coexistence bridge and a reusable runtime.
+Complaints comes first: the M-03 estimate covers three gated passes, a live coexistence bridge and a reusable runtime. Estimates include discovery and foundation, with finishes from notice to proceed. With Blitzy: 3.1 to 4.5 weeks and ~320 to 590 person-hours. Without Blitzy: 2.6 to 3.7 months and ~1,850 to 2,550 person-hours. Complaints uses the Java namespaces `com.armedia.acm.plugins.complaint` and `com.armedia.acm.form.closecomplaint`, plus the JavaScript `complaints` screen module. Its two source owners span 128 files and 15,104 nonblank lines in the [module size inventory](../analysis/size-by-module.csv).
 
 **Benchmark 15-day slice execution (~783 person-hours saved per slice on translation hours only · 1 slice = full Complaints):**
 
-- **Days 1 to 2 (autonomous reverse engineering, 2 days):** The stage packages the recorded Complaints baseline and case definitions with the frozen rule, workflow and interface inventory. Fixed hours cover baseline recording before step 1.
+- **Days 1 to 2 (autonomous reverse engineering, 2 days):** The stage packages Complaints' recorded baseline, case definitions and frozen rule, workflow and interface inventory. P2 foundation covers baseline recording; "before step 1" marks gate order, not an elapsed window.
 - **Days 3 to 10 (target code completion, 8 days):** Code covers tables, rules, flows, access rules, REST resources and pages for all three passes. Writing code does not enter a pass; its entry gate must permit promotion to test.
 - **Days 11 to 15 (platform build and parity closure, 5 days):** Deliverables: bridge and ATF suite. Test ATF and harness replay run with corrections in gate order: proof slice; remaining reads; writes, workflows and interfaces. Gate timing remains open under Implementation plan, Blitzy delivery roadmap.
 
@@ -1062,7 +1064,7 @@ Each locator starts at the directory for the path root before the first slash. T
 | Case-number lookup | IF-127 (BL-007, FR-062) requires an access-checked lookup for the close form by case number (String), not by ArkCase record ID. `ArkCaseBridge` supplies the lookup to `ComplaintService` while ArkCase owns the case. The callable contract is not stated in the plan. Before adoption, the delivery team agrees on the contract and verifies the match result. A match returns case number, title, creation date and priority. A lookup without a match leaves those fields empty; denial returns no case data. |
 | Complaint identifier and mapping | The BL-002 path takes the ServiceNow complaint ID. Before existing-record replay, the delivery team defines one typed map shared by `ComplaintApi`, `ArkCaseBridge` and `ParityHarness`. Before BL-002 detail replay for an existing complaint, `ParityHarness` maps the recorded ArkCase `Long` to the corresponding ServiceNow complaint ID. The harness translates path and body IDs through that map. It normalizes corresponding returned IDs through the same map before comparing responses and case state in a common namespace. If a required mapping is missing or ambiguous, the harness stops existing-record replay without selecting another record or reporting a match. PC-012 requires a contract-valid identifier for each endpoint and independent verification that each ID is absent in its own system before replay. PC-012 uses no existing-record map. A missing map entry does not establish that a complaint is absent. Adoption requires proof that the mapping works in both directions. The target ID format, wire type and mappings for records first created on ServiceNow are not stated in the plan. The bridge's handling of missing or ambiguous mappings is not stated in the plan. |
 | ArkCase read of ServiceNow-owned complaints | Before adoption, `ComplaintApi` provides an authorized read for the ArkCase consumer of ServiceNow-owned complaints. This is not `read_related_record` or a change event. `ComplaintApi` authenticates the ArkCase caller, resolves the complaint using the agreed identifier mapping, and enforces operation, record and field access. Endpoint, wire fields and identity mechanism are not stated in the plan. The delivery team verifies that ArkCase reads the correct ServiceNow-owned record and receives no data for denied or unmapped requests. |
-| Gate fit and phase basis | Gate fit remains open in Implementation plan, Blitzy delivery roadmap. The delivery team validates the planning assumptions. |
+| Gate fit and phase basis | Gate fit remains open in Implementation plan, Blitzy delivery roadmap. The delivery team validates the planning assumptions. It identifies and counts callers per interface, which are not stated in the plan. |
 | Deployed schema and content volumes | The deployed schema and attachment volumes are not stated in the plan. The delivery team confirms deployed declarations and measures attachment volumes before finalizing tooling. |
 | Deployed case types | The deployed case-type list is not stated in the plan. The delivery team confirms case-file lookup values and which FOIA and privacy profiles apply. |
 | Proposed and deployed roles | Reads require `x_arkcase.complaint_reader` and record read access. Writes require `x_arkcase.complaint_worker` plus explicit create permission for inserts or record write access for updates. Closing needs `x_arkcase.complaint_approver` where the flow asks for review. Deployed group and identity mappings are not stated in the plan. The delivery team confirms both mappings. |

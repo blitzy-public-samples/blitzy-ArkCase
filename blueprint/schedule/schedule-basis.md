@@ -120,7 +120,7 @@ Wave work follows M-03 and its passing test ATF result. Each wave enters in orde
 
 **Promotion gate.** Follow development, test, then production. An exit needs promotion to test, a passing Automated Test Framework (ATF) run on test, and readiness for production promotion. Later entries cite the preceding test release and ATF result. ATF never runs on production. The initial entry instead requires all three instances, ATF enabled on test, and an empty application promoted along the path. Production approval and customer acceptance are not timed codebase dependencies.
 
-**First slice.** M-01 and S-01 precede step 1; S-01 records current Complaints behavior. Days 3 to 10 may write code for all three passes. A pass enters only when its gate permits promotion to test. The With Blitzy P2 estimate assumes three serial test ATF and harness runs fit Days 11 to 15: S-02/M-02 for PS-01, S-03 for the remaining reads, then S-04/M-03 for writes, workflows and interfaces, with a role-based access check. If the runs overrun, retain their order and move the dependent finishes.
+**First slice.** M-01 precedes step 1. S-01 records current Complaints behavior and must be complete before the first proof-slice gate run. Days 3 to 10 may write code for all three passes. A pass enters only when its gate permits promotion to test. The With Blitzy P2 estimate assumes three serial test ATF and harness runs fit Days 11 to 15: S-02/M-02 for PS-01, S-03 for the remaining reads, then S-04/M-03 for writes, workflows and interfaces, with a role-based access check. If the runs overrun, retain their order and move the dependent finishes.
 
 The [milestone ledger](data/milestone-finishes.csv) records the steps, finishes from notice to proceed and detailed exit criteria. Each estimate uses the end of its phase, not a separate allocation to the gate. For cumulative hours saved, subtract With Blitzy from Without Blitzy using low against low and high against high.
 
@@ -164,30 +164,34 @@ For each approach and case, multiply each phase's fixed hours by its allocation 
 | P3 | 40% interfaces; 20% data tooling; 20% automated parity review; 20% technical governance |
 | P4 | 40% data tooling; 60% automated parity review |
 
-The [workstream ledger](data/workstream-hours.csv) holds the displayed values and endpoints. Subtract With Blitzy from Without Blitzy using low against low and high against high. The Complaints parent carries translation only; item counts do not measure effort for any of its three passes.
+The exact columns show estimated person-hours before display rounding. The [workstream ledger](data/workstream-hours.csv) holds the displayed values and endpoints. Subtract With Blitzy from Without Blitzy using low against low and high against high. The Complaints parent carries translation only; item counts do not measure effort for any of its three passes.
 
-| Workstream | Without Blitzy (estimate) | With Blitzy (estimate) | Saved (estimate) | Basis |
-| --- | ---: | ---: | ---: | --- |
-| Complaints, all three passes | ~850 | ~50 | ~800 | yes, 1 slice |
-| Proof slice | to be verified | to be verified | to be verified | no; part of the Complaints row |
-| Complaints, first pass | to be verified | to be verified | to be verified | no; part of the Complaints row |
-| Complaints, remainder | to be verified | to be verified | to be verified | no; part of the Complaints row |
-| Wave 1 | ~850 | ~50 | ~800 | yes, 1 equivalent |
-| Wave 2 | ~1,650 | ~100 | ~1,550 | yes, 2 equivalents |
-| Wave 3 | ~1,650 | ~100 | ~1,550 | yes, 2 equivalents |
-| Wave 4 | ~1,650 | ~100 | ~1,550 | yes, 2 equivalents |
-| Rounding, wave rows to the P3 row | ~50 | 0 | ~50 | reconciling line; exact translation total Without Blitzy: 6,664 |
-| Interfaces | ~480 to 800 | ~120 to 200 | ~360 to 600 | yes, planning assumption; least certain: callers per interface not stated |
-| Recording and expert input | ~460 to 780 | ~120 to 240 | ~340 to 540 | yes, planning assumption |
-| Technical governance | ~660 to 1,110 | ~165 to 310 | ~495 to 800 | yes, planning assumption |
-| Automated parity review | ~840 to 1,450 | ~225 to 430 | ~615 to 1,020 | yes, planning assumption |
-| Data tooling | ~560 to 960 | ~140 to 260 | ~420 to 700 | yes, planning assumption; least certain: content volumes not stated |
-| **Total** | **~9,700 to 11,800** | **~1,170 to 1,840** | **~8,530 to 9,960** | sum of displayed rows |
-| Architecture review | ~220 to 370 | ~55 to 103 | ~165 to 267 | yes, one third of technical governance, rounded |
-| Security review | ~220 to 370 | ~55 to 103 | ~165 to 267 | yes, one third of technical governance, rounded |
-| Release review | ~220 to 370 | ~55 to 103 | ~165 to 267 | yes, one third of technical governance, rounded |
+| Workstream | Exact Without | Exact With | Without Blitzy (estimate) | With Blitzy (estimate) | Saved (estimate) | Basis |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Complaints, all three passes | 833 | 50 | ~850 | ~50 | ~800 | yes, 1 slice |
+| Proof slice | to be verified | to be verified | to be verified | to be verified | to be verified | no; part of the Complaints row |
+| Complaints, first pass | to be verified | to be verified | to be verified | to be verified | to be verified | no; part of the Complaints row |
+| Complaints, remainder | to be verified | to be verified | to be verified | to be verified | to be verified | no; part of the Complaints row |
+| Wave 1 | 833 | 50 | ~850 | ~50 | ~800 | yes, 1 equivalent |
+| Wave 2 | 1,666 | 100 | ~1,650 | ~100 | ~1,550 | yes, 2 equivalents |
+| Wave 3 | 1,666 | 100 | ~1,650 | ~100 | ~1,550 | yes, 2 equivalents |
+| Wave 4 | 1,666 | 100 | ~1,650 | ~100 | ~1,550 | yes, 2 equivalents |
+| Rounding, wave rows to the P3 row | 0 | 0 | ~50 | 0 | ~50 | reconciling line; exact translation total Without Blitzy: 6,664 |
+| Interfaces | 480 to 800 | 120 to 200 | ~480 to 800 | ~120 to 200 | ~360 to 600 | yes, planning assumption; least certain: callers per interface not stated |
+| Recording and expert input | 460 to 780 | 120 to 240 | ~460 to 780 | ~120 to 240 | ~340 to 540 | yes, planning assumption |
+| Technical governance | 660 to 1,110 | 165 to 310 | ~660 to 1,110 | ~165 to 310 | ~495 to 800 | yes, planning assumption |
+| Automated parity review | 840 to 1,450 | 225 to 430 | ~840 to 1,450 | ~225 to 430 | ~615 to 1,020 | yes, planning assumption |
+| Data tooling | 560 to 960 | 140 to 260 | ~560 to 960 | ~140 to 260 | ~420 to 700 | yes, planning assumption; least certain: content volumes not stated |
+| **Total** | **9,664 to 11,764** | **1,170 to 1,840** | **~9,700 to 11,800** | **~1,170 to 1,840** | **~8,530 to 9,960** | sum of displayed rows |
+| Architecture review | 220 to 370 | 55 to 310/3 | ~220 to 370 | ~55 to 103 | ~165 to 267 | yes, one third of technical governance, rounded |
+| Security review | 220 to 370 | 55 to 310/3 | ~220 to 370 | ~55 to 103 | ~165 to 267 | yes, one third of technical governance, rounded |
+| Release review | 220 to 370 | 55 to 310/3 | ~220 to 370 | ~55 to 103 | ~165 to 267 | yes, one third of technical governance, rounded |
 
-**Exact P3 check:** `833 + 3 × 1,666 = 5,831`; `50 + 3 × 100 = 350`. **Display check:** `5,850 − (850 + 3 × 1,650) = 50`; `350 − (50 + 3 × 100) = 0`. The zero is a calculated rounding difference, not missing work. The five fixed workstreams sum to ~3,000 to 5,100 Without Blitzy and ~770 to 1,440 With Blitzy. Add these to the Complaints parent and the corrected wave sum. The three Complaints children and the three review details do not enter Total. The With Blitzy high-end reviews add to 309 after rounding, but technical governance retains its 310 hours.
+**Exact P3 check:** `833 + 3 × 1,666 = 5,831`; `50 + 3 × 100 = 350`. **Display check:** `5,850 − (850 + 3 × 1,650) = 50`; `350 − (50 + 3 × 100) = 0`. The reconciling row adjusts displayed values, not labor.
+
+Adding the Complaints parent to the exact P3 wave sum gives translation subtotals of 6,664 Without Blitzy and 400 With Blitzy. The displayed translation subtotals are ~6,700 Without Blitzy and ~400 With Blitzy. The five fixed workstreams sum to ~3,000 to 5,100 Without Blitzy and ~770 to 1,440 With Blitzy. The exact and displayed totals each add fixed work to their respective translation subtotals.
+
+The three Complaints children and the three review details do not enter Total. The With Blitzy high-end reviews add to 309 after rounding, but technical governance retains its 310 hours.
 
 **Savings.** Pair low against low and high against high. Divide each hours difference by the displayed Without Blitzy hours for that case. For time, subtract the unrounded finishes in weeks, then apply the duration-unit rule. Divide each unrounded time difference by the corresponding Without Blitzy finish, and round percentages to whole numbers.
 
@@ -197,7 +201,7 @@ The [workstream ledger](data/workstream-hours.csv) holds the displayed values an
 | First project (M-03) | ~1,850 to 2,550 | ~320 to 590 | ~1,530 to 1,960 | 83% to 77% | 8.1 to 11.6 weeks | 72% at both ends |
 | Full estate (M-08) | ~9,700 to 11,800 | ~1,170 to 1,840 | ~8,530 to 9,960 | 88% to 84% | 5.3 to 6.8 months | 72% to 71% |
 
-The displayed differences behind about 8,500 to 10,000 hours saved are 8,530 and 9,960. The program's hours reduction is lower than on translation alone because fixed work compresses less.
+The displayed differences behind about 8,500 to 10,000 hours saved are 8,530 and 9,960. The program's percentage reduction in person-hours is lower than for translation alone because fixed work compresses less.
 
 ## First-project slice and pod arithmetic
 
@@ -205,7 +209,7 @@ The displayed differences behind about 8,500 to 10,000 hours saved are 8,530 and
 
 | Assumed stage | Benchmark `name` key | Days | Length | Codebase work |
 | --- | --- | --- | ---: | --- |
-| Reverse engineering | `benchmark_reverse_engineering_days` | 1 to 2 | 2 days | Package the Complaints baseline already recorded before step 1, including its case definitions, with the frozen rule, workflow and interface inventory. S-01 remains a prior prerequisite; this stage adds no recording work. |
+| Reverse engineering | `benchmark_reverse_engineering_days` | 1 to 2 | 2 days | Package the Complaints baseline and its case definitions with the frozen rule, workflow and interface inventory. Recording counts toward P2 fixed work, not translation. |
 | Target code completion | `benchmark_target_code_completion_days` | 3 to 10 | 8 days | Complete tables, rules, flows, access controls, REST resources and pages; coding does not enter a later pass. |
 | Platform build and parity closure | `benchmark_platform_build_and_parity_days` | 11 to 15 | 5 days | Close PS-01, remaining reads and then write/workflow/interface gates with ATF and harness replay; include the bridge in the final pass. |
 | **Total** | `benchmark_planning_days` | **1 to 15** | **15 days** | **First-slice planning span.** |
@@ -237,6 +241,6 @@ The pod total equals P1 and P2 person-hours in the [phase ledger](data/phase-siz
 
 M-04 marks completion of all four waves; P3 also needs M-05 and M-06. M-07 waits for all three milestones, and M-08 waits for M-07.
 
-**Sequencing decision.** Steps begin after M-01. Each nominal step is about 3 weeks, so steps 1 to 4 cover about 12 weeks. With Blitzy, the low ends of M-07 and M-08 fall 8.1 weeks after M-01, inside the nominal span of step 3. Their high ends fall in step 4. Keep step 4 by gate order and retain the estimated finishes. Implementation sequencing continues to govern IDs, steps and gate order.
+**Sequencing decision.** The nominal step grid starts after M-01. S-01's place before step 1 describes gate order only; it has no computed step. Its timing within the P2 foundation is to be verified. Each nominal step is about 3 weeks, so steps 1 to 4 cover about 12 weeks. With Blitzy, the low ends of M-07 and M-08 fall 8.1 weeks after M-01, inside the nominal span of step 3. Their high ends fall in step 4. Keep step 4 by gate order and retain the estimated finishes. Implementation sequencing continues to govern IDs, steps and gate order.
 
 **Forward handoff.** The [benchmark ledger](data/benchmark.csv) separates benchmark evidence from planning assumptions. The [phase ledger](data/phase-sizing.csv) supplies duration and cumulative finishes from notice to proceed for both cases. The [milestone ledger](data/milestone-finishes.csv) supplies the catalog and finish comparison. The [workstream ledger](data/workstream-hours.csv) supplies the paired-hours breakdown and chart. Use the milestone-to-effort crosswalk to avoid double counting. The schedule inputs remain internal to the calculation record.
