@@ -237,7 +237,7 @@ The pod total equals P1 and P2 person-hours in the [phase ledger](data/phase-siz
 | Lengths and fit of three serial test ATF and harness runs | The length of each gate run, individual gate finishes and whether all three runs fit the last stage are to be verified. |
 | Wave-entry bridge or replacement readiness for each open link, including in-process links that need a target interface | Confirm readiness at each planned wave entry. A late bridge or replacement can move the P3 milestones and the dependent P4 finishes. |
 | Complaints pass effort split | The three pass allocations are to be verified. Use the translation-only parent without treating an unknown split as zero. |
-| Validate the supplied phase basis, capacity, team assumption and workstream split | Check the estimated fixed effort, usable weekly capacity, team sizes and allocations under both approaches before treating the ranges as commitments. |
+| Validate the supplied phase basis, capacity, team assumption and workstream split | Check the estimated fixed effort, usable weekly capacity, team sizes and allocations under both approaches before treating the ranges as commitments. Identify and count callers per interface to validate the Interfaces estimate, which feeds P3 hours. Measure deployed content and attachment volumes to validate the Data tooling estimate, which feeds P3 and P4 hours. Both estimates feed program totals. |
 
 M-04 marks completion of all four waves; P3 also needs M-05 and M-06. M-07 waits for all three milestones, and M-08 waits for M-07.
 
