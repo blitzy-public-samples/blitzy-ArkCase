@@ -166,7 +166,7 @@ The [workstream ledger](data/workstream-hours.csv) holds displayed values. Exact
 | Wave 3 | 1,666 | 100 | ~1,650 | ~100 | ~1,550 | 2 equivalents |
 | Wave 4 | 1,666 | 100 | ~1,650 | ~100 | ~1,550 | 2 equivalents |
 | Rounding, wave rows to the P3 row | 0 | 0 | ~50 | 0 | ~50 | P3 display less sum of displayed wave rows |
-| Interfaces | to be verified | to be verified | to be verified | to be verified | to be verified | Waits for callers per interface |
+| Interfaces | to be verified | to be verified | to be verified | to be verified | to be verified | Caller-driven work waits per interface for the first in-scope caller to pass its code gate on test. Inbound-only bindings IF-685 and IF-688 wait for the consuming module's code release on test and a passing ATF result there. |
 | Recording and expert input | to be verified | to be verified | to be verified | to be verified | to be verified | Waits for customer access |
 | Technical governance | to be verified | to be verified | to be verified | to be verified | to be verified | Waits for phase basis for architecture, security and release reviews |
 | Automated parity review | to be verified | to be verified | to be verified | to be verified | to be verified | Waits for a phase basis |
