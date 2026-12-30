@@ -24,7 +24,7 @@ The next technical decision is whether the proposed write and workflow replay me
 
 | Attribute | Delivery boundary |
 | --- | --- |
-| Project | All ArkCase modules have a delivery phase and move to one ServiceNow scoped application, including their data models, rules, workflows, pages and interfaces. See Technical Specification, 2.1 Feature Catalog for the capabilities. |
+| Project | All ArkCase modules have a delivery phase and move to one ServiceNow scoped application, including their data models, rules, workflows, pages and interfaces. ArkCase capabilities are listed in Technical Specification, 2.1 Feature Catalog. |
 | End state | ServiceNow serves every confirmed case type. Records and content transfer separately, and ArkCase retires after the last case type moves. |
 | Measured source | 143 modules, 5,977 files and 646,571 nonblank lines. The figure shows both Complaints modules separately. Each domain or roll-up shows up to two other modules ranked by source files and groups the rest. The [module size inventory](../analysis/size-by-module.csv) contains all 143 rows. A subject access request (SAR) asks for access to personal data. The Freedom of Information Act (FOIA) lets people request records from U.S. federal agencies. |
 
@@ -128,8 +128,8 @@ Shared platform groups modules whose names match no capability domain. It is not
 | --- | --- |
 | Source owners | `acm-complaint-plugin` and `acm-form-close-complaint`: 128 files and 15,104 nonblank lines. |
 | Screen code | 79 Complaints files belong to the `arkcase` module. The sample total excludes them. |
-| Workflows | Complaints owns one definition, WF-001. Close-request review also calls the shared WF-008. See the [workflow inventory](../analysis/workflows.csv) and Business rules, security and data, Business rules and workflow catalog. |
-| Entities | The [entity inventory](../analysis/data-entities.csv) lists three entities in the two owners: ENT-009 to ENT-011. See Business rules, security and data, Data and content model inventory for shared entities. |
+| Workflows | Complaints owns one definition, WF-001. Close-request review also calls the shared WF-008. Both definitions appear in the [workflow inventory](../analysis/workflows.csv) and in Business rules, security and data, Business rules and workflow catalog. |
+| Entities | The [entity inventory](../analysis/data-entities.csv) lists three entities in the two owners: ENT-009 to ENT-011. Shared entities are described in Business rules, security and data, Data and content model inventory. |
 
 The client chose Complaints in consultation. The sample shows how to record behavior, classify work, compare fields, bridge dependencies and close gates. It does not establish any other module's functions, business rules or workflow parity. It does not establish attachment volumes or behavior under the FOIA and privacy extensions.
 
@@ -527,7 +527,7 @@ Each gate connects a release to the evidence needed for the next decision. The p
 | Data | M-06 requires accepted tooling, test reconciliation and the promotion exit gate. No live records move. |
 | Whole-system parity | M-07 requires M-04, M-05 and M-06. |
 | Ready for cutover | M-08 follows whole-system parity. |
-| Live retirement per case type | After M-08, require accepted live transfer (AC-36). AC-37 then requires every module the case type runs on ServiceNow and, for Complaints, native records declaration and editing evidence. See Implementation plan, Migration strategy. |
+| Live retirement per case type | After M-08, require accepted live transfer (AC-36). AC-37 then requires every module the case type runs on ServiceNow and, for Complaints, native records declaration and editing evidence. Live retirement details are in Implementation plan, Migration strategy. |
 
 **Promotion path.** The scoped application moves from development to test to production. ATF runs on test, never on production. Each exit requires promotion to test, a passing ATF run there and readiness for production promotion. Each later entry cites its prerequisite release on test and that release's passing ATF result.
 
@@ -916,9 +916,9 @@ The data phase proves readiness on test before live ownership can change. Cutove
 
 | Mark | Decision or state |
 | --- | --- |
-| Adoption gate | Require the full AC-17 acceptance record for the case type, including the test rollback rehearsal. For bridge prerequisites, see Implementation plan, Migration strategy (the “Adoption” paragraph). See Requirements and acceptance, Acceptance criteria you sign off on. |
+| Adoption gate | Require the full AC-17 acceptance record for the case type, including the test rollback rehearsal. Bridge prerequisites are in the “Adoption” paragraph of Implementation plan, Migration strategy. AC-17 is defined in Requirements and acceptance, Acceptance criteria you sign off on. |
 | Hold adoption | If any adoption condition is unmet, ArkCase still owns all records for the type. |
-| Coexistence | Each system can read records the other owns. For the authorized reverse read, identifier mapping and delivery, see Implementation plan, Provided and required interface contracts, and Implementation plan, Evidence appendix. |
+| Coexistence | Each system can read records the other owns. The authorized reverse read, identifier mapping and delivery are addressed in Implementation plan, Provided and required interface contracts, and Implementation plan, Evidence appendix. |
 | New records | After adoption, ServiceNow is the system of record for new records. |
 | Earlier records | ArkCase remains the system of record until successful live transfer and acceptance. |
 | M-06: Test readiness | Accepted tooling and reconciled test data; no live transfer or ownership change. |
@@ -948,7 +948,7 @@ The data phase proves readiness on test before live ownership can change. Cutove
 | R-01 | Workflow parity is not established. Review and closure use different conditions and side effects. | Complaints, case files and modules with workflow definitions. | Replay recorded transitions; compare resulting records, tasks, audit and content. | Complaints, remainder; domain waves. |
 | R-02 | Repository content size and storage limits are not stated in the plan. | Content management and modules with attachments. | Verify storage prerequisites and reconcile attachment counts and checksums. | Data. |
 | R-03 | Platform transaction, result, flow, attachment, integration and cross-scope limits may affect parity. | Scoped application and external interfaces. | Confirm the release limits; verify paging, flow and integration behavior within them. | Proof slice, domain waves and cross-cutting. |
-| R-04 | An in-process dependency may have no existing interface for the bridge. | Complaints and case files; other pairs in the coexistence roster. | Provide a typed interface or a replacement before the dependent wave enters. See ADR-005. | Complaints, remainder; domain waves. |
+| R-04 | An in-process dependency may have no existing interface for the bridge. | Complaints and case files; other pairs in the coexistence roster. | Provide a typed interface or a replacement before the dependent wave enters. ADR-005 records the rationale for the bridge design. | Complaints, remainder; domain waves. |
 | R-05 | Deployed roles and object policies are not stated in the plan. | Access administration and every confirmed case type. | Confirm deployed policy and check role-based access against each type's acceptance cases. | Complaints, remainder; cross-cutting. |
 
 ## Master test strategy

@@ -643,7 +643,7 @@ Fit is not parity. Prefer customer-accepted platform behavior. The [65-row Compl
 | IF-423 | GET | /api/latest/service/forms/type/{propertyName} |
 | IF-466 | GET | /api/latest/service/object-title-config |
 | IF-497 | GET | /api/latest/plugin/search/advancedSearch |
-| IF-505 | GET | /api/latest/plugin/search/facetedSearch (source: acm-services/acm-service-search/src/main/java/com/armedia/acm/services/search/web/api/FacetedSearchAPIControllerV2.java:70-81) |
+| IF-505 | GET | /api/latest/plugin/search/facetedSearch; version 2 alias (source: acm-services/acm-service-search/src/main/java/com/armedia/acm/services/search/web/api/FacetedSearchAPIControllerV2.java:70-81) |
 | IF-507 | GET | /api/latest/plugin/search/suggest |
 | IF-509 | GET | /api/latest/plugin/search/{objectType} |
 | IF-153 | GET | /api/latest/plugin/complaint/forUser/{user:.+} |
