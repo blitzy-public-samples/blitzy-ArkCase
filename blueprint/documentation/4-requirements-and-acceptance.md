@@ -97,9 +97,9 @@ The [requirements register](data/4-requirements.csv) holds 165 planned requireme
 
 | Functional tag | Requirements | Meaning |
 | --- | ---: | --- |
-| Custom | 69 | Build scoped behavior where platform standard behavior does not meet the agreed requirement. |
-| Configured | 79 | Configure platform services or workspace behavior to meet the requirement. |
-| Out of the box | 12 | Adopt available platform behavior without rebuilding it. |
+| Custom | 69 | Custom work builds scoped behavior where standard platform behavior does not meet the agreed requirement. |
+| Configured | 79 | Configuration adapts platform services or workspace behavior to meet the requirement. |
+| Out of the box | 12 | The solution uses available platform behavior without rebuilding it. |
 
 The plan prefers platform standard behavior over custom code when the customer accepts it. The tag states the proposed realization, not a parity result.
 
@@ -250,11 +250,11 @@ Acceptance requires evidence for the technical gate and a separate approval reco
 | Correct gaps | The team addresses unmet criteria and repeats the checks. |
 | Customer sign-off and production approval where required | The approval record lists the two decisions separately from each other and from test results. AC-17 requires both decisions before adoption. |
 | Cutover ready? | Cutover readiness requires whole-system parity and a codebase ready for live transfer. |
-| AC-36: Accept live transfer? | Reconcile live record, field and attachment counts and checksums. Verify that the rollback delta still loads and reconciles, then obtain customer acceptance. |
-| Hold transfer | ArkCase stays in service and the ownership split stays unchanged. Reassess cutover readiness before retrying the transfer. |
+| AC-36: Accept live transfer? | AC-36 requires live record, field and attachment counts and checksums to reconcile. A live check verifies that the rollback delta can still be loaded into ArkCase and reconciled. The customer accepts the transfer only after both checks pass. |
+| Hold transfer | ArkCase stays in service and the ownership split stays unchanged. Cutover readiness is reassessed before a transfer retry. |
 | Live transfer accepted / ServiceNow owns all records / AC-37 met? | ServiceNow takes ownership of earlier records once the customer accepts and the transfer completes. AC-37 checks that all modules for the case type run on ServiceNow. For Complaints, it also requires passing evidence of automatic and manual records declaration and native document editing with the bridge unavailable. |
-| Hold retirement / ServiceNow owns all records | Leave the accepted transfer and ownership unchanged. Recheck only AC-37. |
-| Retire ArkCase for this case type | Retire the case type only when AC-37 is met. |
+| Hold retirement / ServiceNow owns all records | The accepted transfer and record ownership stay unchanged. Only AC-37 is rechecked. |
+| Retire ArkCase for this case type | ArkCase is retired for the case type only when AC-37 is met. |
 | Shut down ArkCase | AC-38 requires retirement across the full confirmed case-type inventory. |
 
 | Transition | From | To |

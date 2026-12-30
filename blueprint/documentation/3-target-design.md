@@ -124,7 +124,7 @@ The target separates user entry, case behavior, platform services and private in
 
 | Mark | Responsibility |
 | --- | --- |
-| Staff users | Perform case, review and administrative actions in a platform session. |
+| Staff users | Case, review and administrative actions in a platform session. |
 | Connected portal | Authenticates requesters separately and submits their requests. |
 | Capture system and intake adapter | External capture hands off batches; the adapter calls only the scoped intake resource. |
 | Platform single sign-on (SSO) | Establishes the staff session used by the workspace. |
@@ -209,7 +209,7 @@ Contracts and decision records: Implementation plan, Phase 1 project scope.
 | Inbound directory and SSO (inventory) | LDAP sign-in by default, with SAML, Kerberos and OpenID Connect alternatives. Target: platform SSO. |
 | Outbound directory and SSO (inventory) | LDAP user and group import via a MID Server. |
 | Inbound repository and content (inventory) | Scanned-batch adapter and Scripted REST; WebDAV replacement needs agreement. |
-| Outbound repository and content (inventory) | CMIS manages repository files and folders. Plan attachments, conditional legacy access, native forms and MID Server calendar integration. |
+| Outbound repository and content (inventory) | CMIS manages repository files and folders. Target: attachments, conditional legacy access, native forms and MID Server calendar integration. |
 | Inbound messaging | Two resolved queues, six resolved topics and two unresolved queue bindings. Platform events; IntegrationHub or MID Server for external queues. |
 | Outbound messaging | Two resolved queues, four unresolved queue bindings and one unresolved upload topic. Same target as inbound messaging. |
 | Internal search indexing | Two indexing queues to platform search and table queries. |
@@ -246,9 +246,9 @@ Each handler and its aliases share a row. Responses carry values unless noted. W
 | IF-195 | GET checks `FILE` lock permission before WebDAV (no body) | Check WebDAV edit eligibility through ComplaintAccess | BL-063 |
 | IF-300 | Read Frevvo launch ticket | Use the native form session | BL-048 |
 | IF-336 | Shared lookups | Scoped choices for file types, participants and close disposition | BL-005, BL-009, BL-010, BL-040, BL-052 |
-| IF-340 | Read `localeSettings` for document languages or `acm-forms` for hosted form configuration | Use scoped language choices for documents. BL-048 consumes the form configuration read and replaces the hosted launch with native forms. | BL-010 (document locale); BL-052 (form configuration) |
+| IF-340 | Read `localeSettings` for document languages or `acm-forms` for hosted form configuration | Documents use scoped language choices. BL-048 consumes the form configuration read and replaces the hosted launch with native forms. | BL-010 (document locale); BL-052 (form configuration) |
 | IF-352 | Object action rules | ComplaintAccess evaluates the applicable action rule | BL-032 |
-| IF-423 | Read form-type property | Provide read-only form selection settings. BL-048 consumes the read for form selection; ComplaintWorkspace uses native forms. | BL-052 |
+| IF-423 | Read form-type property | Form selection settings are read-only. BL-048 consumes the read for form selection; ComplaintWorkspace uses native forms. | BL-052 |
 | IF-466 | Read object-title policy | Apply scoped title settings in the intake form | BL-052 |
 | IF-497 | Advanced search | Platform search for complaint widgets | BL-016 |
 | IF-505 | Faceted reference and user search, version 2 | Search accessible references and users | BL-007 |
@@ -310,7 +310,7 @@ Each handler and its aliases share a row. Responses carry values unless noted. W
 | IF-201 | List organizations | List related organizations | BL-008 |
 | IF-204 | Organization detail | Read an organization record | BL-008 |
 | IF-206 | Search or list people | Search the related people list | BL-008 |
-| IF-207 | Multipart JSON person and optional picture files. Includes a separate event for each inserted picture. | Save the record and store pictures as person attachments under person-record access. Publish the save and per-picture events separately. | BL-023, BL-035 |
+| IF-207 | Multipart JSON person and optional picture files. Includes a separate event for each inserted picture. | The target saves the record and stores pictures as person attachments under person-record access. It publishes save and per-picture events separately. | BL-023, BL-035 |
 | IF-211 | Person detail | Read a person record under field access rules | BL-008 |
 | IF-329 | Request ZIP archive (no body) | Request an archive of readable files | BL-010 |
 | IF-331 | Retrieve ZIP archive (archive value) | Download the archive after browser completion notice | BL-010 |
@@ -342,8 +342,8 @@ Each handler and its aliases share a row. Responses carry values unless noted. W
 | IF-397 | Save folder participants | Update group or repository folder access through ComplaintAccess | BL-025 |
 | IF-399 | Replace file | Check in a replacement version with an optional version note | BL-025 |
 | IF-401 | Background upload consumes `multipart/form-data`. Its `application/json` response mapping returns the file list as JSON. | Attachment upload from the browser's background request | BL-025 |
-| IF-403 | Read upload settings | Read attachment upload settings. BL-025 consumes the settings to choose the upload path. | BL-010 |
-| IF-405 | Upload a whole file (`isFileChunk=false`) or stage chunks (`isFileChunk=true`) | Store whole files directly. Stage parts only when chunking is enabled and the file exceeds the part size, then finalize via IF-394. | BL-025 |
+| IF-403 | Read upload settings | BL-025 chooses the upload path from the retrieved attachment upload settings. | BL-010 |
+| IF-405 | Upload a whole file (`isFileChunk=false`) or stage chunks (`isFileChunk=true`) | Direct storage for whole files. Staging only when chunking is enabled and the file exceeds the part size; finalization then uses IF-394. | BL-025 |
 | IF-471 | Content participants | Read attachment participants and applicable access | BL-010 |
 | IF-601 | Read ZyLAB review settings | Read whether external document review is enabled | BL-010 |
 | IF-402 | Form upload consumes `multipart/form-data`. Its complementary `!application/json` response mapping sends the JSON file list as `text/plain`. | Attachment upload from the form request | BL-025 |
@@ -504,19 +504,19 @@ Build maps to **custom**, configure to **configure**, and adopt maps to **out of
 
 | Mark | Classification rule |
 | --- | --- |
-| Match ArkCase behavior? | Yes: matches. No: decide whether standard platform behavior replaces it. |
+| Match ArkCase behavior? | Yes: matches. No: the standard platform replacement question applies. |
 | Standard platform replacement? | Yes: replaced. No: intended difference. |
-| matches | Expect the recorded behavior. |
+| matches | The recorded behavior is expected. |
 | replaced | Requires customer confirmation of the standard platform behavior. |
-| intended difference | Name the planned deviation. |
+| intended difference | Named planned deviation. |
 
-Fit is not parity. Prefer customer-accepted platform behavior. The [65-row Complaints gap inventory](data/3-complaints-gaps.csv) lists every item. Within each tier, gaps rank by distinct interfaces per backlog item, most first, then by backlog ID. The repository's Complaints interface use ledger and backlog effect crosswalk supply the interface links.
+Fit is not parity. The plan favors customer-accepted platform behavior. The [65-row Complaints gap inventory](data/3-complaints-gaps.csv) lists every item. Within each tier, gaps rank by distinct interfaces per backlog item, most first, then by backlog ID. The repository's Complaints interface use ledger and backlog effect crosswalk supply the interface links.
 
 **T1: Read-only.**
 
 | Item | ArkCase function | Proposed ServiceNow gap closure | Fit |
 | --- | --- | --- | --- |
-| BL-010 | Folder listings, file duplicates, file and folder participants, active letter templates, document languages and types, email policy and ZyLAB review settings. Stream individual files; request ZIPs and retrieve them on completion. | Access-checked attachment and ZIP transfers; configure the corresponding templates, file options, email controls and review availability. | configure |
+| BL-010 | Folder listings, file duplicates, file and folder participants, active letter templates, document languages and types, email policy and ZyLAB review settings. Stream individual files; request ZIPs and retrieve them on completion. | Access-checked attachment and ZIP transfers; corresponding configuration for templates, file options, email controls and review availability. | configure |
 | BL-017 | Approval tasks, eligibility and approvers | Platform task and routing status views | configure |
 | BL-009 | Participants, eligible groups and user profile for actions | Workspace participant, directory and profile reads | configure |
 | BL-050 | Calendar, events and event attachments | Read-only workspace calendar view with related data | configure |
@@ -530,21 +530,21 @@ Fit is not parity. Prefer customer-accepted platform behavior. The [65-row Compl
 | BL-004 | Database and indexed assignee lists | Separate resources retain each sort and paging contract | custom |
 | BL-012 | Child task and object-history reads | Platform related tasks and activity history | out of the box |
 | BL-015 | Invoice and billing item lookups | Read-only related billing records | configure |
-| BL-001 | Solr defaults to `activeOnly=true`. Blank filters with active-only exclude COMPLETE, DELETE, CLOSED, CLOSE, INVALID and INACTIVE. | Keep access, paging, response shape, the `activeOnly=true` default and the same exclusions. Confirm the separate direct-table freshness change. | custom |
-| BL-002 | Database detail by ID returns 500 for missing records. | Apply BL-001 read controls; return 403 if denied and 404 if missing. Recorded fixtures supply related data until BL-049 replaces them before adoption. | custom |
-| BL-003 | Missing number: 500 from the single-result lookup. Found but unreadable: 403. | Keep record read checks and 403. The proposed missing-number response changes to 404. | custom |
-| BL-006 | Index filters, sorting and paging | Workspace controls; reject invalid parameters at ComplaintApi | configure |
+| BL-001 | Solr defaults to `activeOnly=true`. Blank filters with active-only exclude COMPLETE, DELETE, CLOSED, CLOSE, INVALID and INACTIVE. | Access, paging, response shape, the `activeOnly=true` default and the same exclusions remain. The separate direct-table freshness change needs confirmation. | custom |
+| BL-002 | Database detail by ID returns 500 for missing records. | BL-001 read controls apply: 403 if denied, 404 if missing. Recorded fixtures supply related data until BL-049 replaces them before adoption. | custom |
+| BL-003 | Missing number: 500 from the single-result lookup. Found but unreadable: 403. | Record read checks and 403 stay. The proposed missing-number response changes to 404. | custom |
+| BL-006 | Index filters, sorting and paging | Workspace controls; ComplaintApi rejects invalid parameters | configure |
 | BL-013 | Shared reference lookup | Related list of complaint associations | configure |
-| BL-051 | Subscription existence read | Read the user's platform follow state | configure |
+| BL-051 | Subscription existence read | User's platform follow state | configure |
 
 **T2: Record changes.**
 
 | Item | ArkCase function | Proposed ServiceNow gap closure | Fit |
 | --- | --- | --- | --- |
-| BL-025 | Save file and folder participants. Copy, link, move and recycle content, including selected duplicates; merge upload chunks. Check-in under lock allows notes; cancel unlocks. Frevvo stores attachments and XML with saved IDs. Close edits with container and folder IDs update XML and PDF. | Keep document actions, locks and notes. Use protected attachments and close PDFs without hosted XML. | configure |
-| BL-026 | Add, edit by existing note ID or remove notes; maintain tags and references. | Provide separate add, edit and remove actions, plus platform tags and scoped links. | configure |
-| BL-019 | REST and Frevvo update by ID, taking a prior snapshot. Saves take no record lock. | Native workspace editing with a record lock; confirm lock response | configure |
-| BL-022 | Subscribe or unsubscribe; clear stored events when a row is removed | Platform follow and unfollow with cleanup; publish outcomes in BL-035 | out of the box |
+| BL-025 | Save file and folder participants. Copy, link, move and recycle content, including selected duplicates; merge upload chunks. Check-in under lock allows notes; cancel unlocks. Frevvo stores attachments and XML with saved IDs. Close edits with container and folder IDs update XML and PDF. | The target retains document actions, locks and notes, with protected attachments and close PDFs but no hosted XML. | configure |
+| BL-026 | Add, edit by existing note ID or remove notes; maintain tags and references. | Distinct add, edit and remove actions, plus platform tags and scoped links | configure |
+| BL-019 | REST and Frevvo update by ID, taking a prior snapshot. Saves take no record lock. | Native workspace editing with a record lock; lock response needs confirmation | configure |
+| BL-022 | Subscribe or unsubscribe; clear stored events when a row is removed | Platform follow and unfollow with cleanup; BL-035 publishes outcomes | out of the box |
 | BL-023 | IF-207 saves multipart person data and optional pictures read by file ID. Both referral IDs trigger a person-organization link before close save. | Pictures are protected person attachments; the default picture is retained. Retrieval checks person and attachment access. Saving the referral link requires both referral IDs and precedes the close-request save. Disposition stays in BL-040. | configure |
 | BL-027 | Maintain linked timesheets and costsheets | Native forms and scoped links | configure |
 | BL-054 | Add or remove ad hoc task records | Platform task changes apart from lifecycle events | configure |
@@ -553,44 +553,44 @@ Fit is not parity. Prefer customer-accepted platform behavior. The [65-row Compl
 | BL-021 | Persist restriction flag | ComplaintService saves the flag; BL-032 applies access rules | custom |
 | BL-024 | Save participants, assignee and group | Participant editing through ComplaintService | configure |
 | BL-028 | Persist a billing item | Related billing record write apart from the event | configure |
-| BL-029 | Generate a letter using the template selected in BL-010 | Generate and store a complaint attachment; publish in BL-035 | custom |
-| BL-053 | Gather and save the complaint billing items on the invoice. | Keep the item set in the T2 write. BL-064 runs before BL-035 publication. | configure |
-| BL-060 | Native saves after validation and before PDF, status and dispatch. Frevvo saves after BL-038; edits replace prior participants or save a new request. | Save through ComplaintService after BL-038, before BL-059. Keep status, audit and dispatch separate. | configure |
+| BL-029 | Generate a letter using the template selected in BL-010 | Letter generation and storage as a complaint attachment; BL-035 publication. | custom |
+| BL-053 | Gather and save the complaint billing items on the invoice. | The T2 write retains the item set. BL-064 runs before BL-035 publication. | configure |
+| BL-060 | Native saves after validation and before PDF, status and dispatch. Frevvo saves after BL-038; edits replace prior participants or save a new request. | ComplaintService saves after BL-038, before BL-059. Status, audit and dispatch stay separate. | configure |
 
 **T3: Rules, workflows and interfaces.**
 
 | Item | ArkCase function | Proposed ServiceNow gap closure | Fit |
 | --- | --- | --- | --- |
-| BL-035 | Save, status and association events. Only two native save exceptions publish failure and return 400. Outcomes appear under Publication branches. | Preserve those platform events and the false flag on completed folder recycle. Keep BL-023, BL-025 and BL-026 writes separate. Intended difference: every failed native save publishes failure and returns an error (FBR-29). | custom |
+| BL-035 | Save, status and association events. Only two native save exceptions publish failure and return 400. Outcomes appear under Publication branches. | Those platform events and the false flag on completed folder recycle remain. BL-023, BL-025 and BL-026 writes stay separate. Intended difference: every failed native save publishes failure and returns an error (FBR-29). | custom |
 | BL-048 | Hosted Frevvo complaint and close forms submit XML and attachments; a configured tree callback opens document forms. | Native workspace forms replace hosted pages and callback without a Frevvo XML copy. | configure |
 | BL-046 | Complaint mail and mentions | Platform email actions and notifications | configure |
 | BL-056 | Create, update or delete Exchange events | ComplaintChannels calendar actions and MID Server manage events, not folders (BL-044) | custom |
-| BL-032 | Action roles, object rules and participant fallback. The enabled batch pages changed complaints, reapplies assignment and access rules, and saves each complaint. | Full role, record, field, query and attachment access. Reconcile changed complaints through an explicitly enabled job, separate from queries and indexing. | configure |
-| BL-034 | Save snapshots apart from comparisons. Audit each by-user result, detail view and completed download. Frevvo logs complaint creation and close-request creation or edit. Replace values for keys containing `password`, regardless of case. | Preserve separate history, audit, log and masking effects, including configured value patterns. | out of the box |
+| BL-032 | Action roles, object rules and participant fallback. The enabled batch pages changed complaints, reapplies assignment and access rules, and saves each complaint. | Full role, record, field, query and attachment access. An explicitly enabled job reconciles changed complaints separately from queries and indexing. | configure |
+| BL-034 | Save snapshots apart from comparisons. Audit each by-user result, detail view and completed download. Frevvo logs complaint creation and close-request creation or edit. Replace values for keys containing `password`, regardless of case. | Distinct history, audit, log and masking effects, including configured value patterns | out of the box |
 | BL-037 | Buckslip start, withdraw and reorder | ComplaintFlows routes platform approvals | custom |
-| BL-045 | Invoice creation event renders the saved invoice; mail queues a notification with the resolved PDF attached. | Render from the saved invoice after BL-035. Compare persisted items and invoice number against the PDF and across systems; keep mail queueing separate. | custom |
+| BL-045 | Invoice creation event renders the saved invoice; mail queues a notification with the resolved PDF attached. | The PDF uses the saved invoice after BL-035. The comparison checks persisted items and invoice number against the PDF and across systems. Mail queueing stays separate. | custom |
 | BL-041 | IF-677 feeds IF-672. Enabled filing requires a matching subject number; failure can prevent receipt. | The existing-complaint action keeps these gates, original email files, configured attachments and optional PDF conversion. Receipt requires email filing. | configure |
 | BL-042 | IF-677 feeds IF-673. Enabled, filtered intake creates complaints only for missing or unmatched numbers. When email has multiple parts, the inherited attachment helper reads unset parent configuration before its error handler. This can leave filed email without attachments or receipt. Handlers log save, filing and attachment failures separately. | The new-complaint action keeps these gates without PDF conversion. Configured attachments avoid the multipart stop (BR-380). Under FBR-25, a successful receipt follows any enabled attachment attempts and requires stored EML without filing errors. The action logs save, filing and handled attachment failures separately. A save failure or handled attachment failure alone does not block receipt. | configure |
-| BL-057 | REST stamps modifier and time before save. Solr later projects persisted changes and routes failed posts separately. | Use platform search and immediate table queries; confirm the freshness replacement. | configure |
+| BL-057 | REST stamps modifier and time before save. Solr later projects persisted changes and routes failed posts separately. | Platform search and immediate table queries; the freshness replacement needs confirmation. | configure |
 | BL-058 | Queue notices for complaint changes | ComplaintFlows status notification; ComplaintFlows priority notification; ComplaintFlows participant addition notification; ComplaintFlows participant removal notification | configure |
 | BL-061 | Review selected or newly uploaded documents | ComplaintFlows document review actions retain single-task and standard review branches | custom |
 | BL-031 | Missing repository folder and container | Record attachments replace the repository path (FBR-04) | custom |
 | BL-036 | ArkCase echoes submitted complaints with nonzero IDs without lookup (otherwise 400). Both endpoint branches publish a review-request event; neither directly starts WF-001. The repository does not establish the downstream binding. | The target looks up the complaint and records accepted and refused requests. It returns the saved complaint and dispatches ComplaintFlows only on acceptance (FBR-16, FBR-17). | custom |
-| BL-038 | Native validates inputs and applies the pre-save flag and guard. Frevvo rejects unresolved inputs and no-ops eligible non-edit repeats. | The path complaint governs authorization and mutation. 400: invalid body or mismatched complaint ID. 409, not native 200: non-edit close only, complaint already IN APPROVAL or CLOSED. Reject unresolved path complaints in any mode (response not stated in the plan). All rejections precede side effects. | custom |
+| BL-038 | Native validates inputs and applies the pre-save flag and guard. Frevvo rejects unresolved inputs and no-ops eligible non-edit repeats. | The path complaint governs authorization and mutation. 400: invalid body or mismatched complaint ID. 409, not native 200: non-edit close only, complaint already IN APPROVAL or CLOSED. The target rejects unresolved path complaints in any mode (response not stated in the plan). All rejections precede side effects. | custom |
 | BL-040 | Direct native CLOSED or approved review triggers disposition. Both referral IDs trigger pre-save person-organization linking (BL-023). | Close and refer remain. Open and link require a callable case-save contract while ArkCase serves the case module (BL-049). External referral contact remains open. | custom |
-| BL-043 | ArkCase attempts one save per eligible scan. Only a resolved folder ID and object type permit filing originals and matching attachments. It logs per-document save or upload failures without rethrowing. | Adapter OAuth grants only `POST /intake-batches` in ComplaintApi. Preserve filing gates and failure logs. Adapter transport, batch format and partial-failure handling are not stated in the plan. | custom |
+| BL-043 | ArkCase attempts one save per eligible scan. Only a resolved folder ID and object type permit filing originals and matching attachments. It logs per-document save or upload failures without rethrowing. | Adapter OAuth grants only `POST /intake-batches` in ComplaintApi. Filing gates and failure logs remain. Adapter transport, batch format and partial-failure handling are not stated in the plan. | custom |
 | BL-044 | Exchange calendar folder lifecycle | `ComplaintChannels` uses `apply_calendar_folder` through MID Server. On save rollback with a configured calendar user, it requests hard deletion by the folder ID retained from creation or an existing-folder update (FBR-12). On eligible closure, `remove` moves the folder to Deleted Items and clears its creator reference (FBR-13). | custom |
 | BL-047 | Successful creation finds or creates a dated records folder when enabled. Successful close with a complaint declares container files when enabled, except links and existing records. | ComplaintFlows complaint records folder setup uses native attachments. Retained folders and ComplaintFlows closed complaint record declaration require the pre-adoption content decision (IF-696). | custom |
 | BL-055 | Complete an approval with an outcome | ComplaintFlows platform approval task completion applies the outcome | configure |
 | BL-062 | Declare a file or folder as a record | ComplaintFlows manual records declaration requires staff authorization. Legacy declaration requires the content decision. | custom |
-| BL-063 | WebDAV document editing channel | Gate access-checked legacy editing or a native replacement on the content decision | custom |
+| BL-063 | WebDAV document editing channel | The content decision gates access-checked legacy editing or a native replacement. | custom |
 | BL-030 | Defaults, numbering and creator rules | ComplaintRules, FBR-01 to FBR-03, FBR-05, FBR-06 and FBR-30 to FBR-32 | custom |
 | BL-033 | Generate the complaint PDF outside Frevvo | ComplaintFlows generates and attaches the ordinary complaint document | custom |
-| BL-039 | Native dispatches after save, PDF and status. Frevvo dispatches after file storage. Eligible requests use WF-008, which updates only the PDF. Exact `CLOSE_COMPLAINT_REQUEST` and `APPROVE` close the request and complaint. | After status application, `review_close_request` resolves the exact saved PDF rendition by its persisted attachment reference. It also resolves the author and any supplied candidate owning groups from the saved request. Missing or mismatched required context blocks dispatch. Preserve native guards, PDF-only updates and exact `APPROVE`; eligible `CLOSED` requests bypass review (BL-040). | custom |
+| BL-039 | Native dispatches after save, PDF and status. Frevvo dispatches after file storage. Eligible requests use WF-008, which updates only the PDF. Exact `CLOSE_COMPLAINT_REQUEST` and `APPROVE` close the request and complaint. | After status application, `review_close_request` resolves the exact saved PDF rendition by its persisted attachment reference. It also resolves the author and any supplied candidate owning groups from the saved request. Missing or mismatched required context blocks dispatch. Native guards, PDF-only updates and exact `APPROVE` remain; eligible `CLOSED` requests bypass review (BL-040). | custom |
 | BL-049 | In-process Java case save, not REST. | Adoption requires callable typed interfaces replacing fixtures and authorized ArkCase reads of ServiceNow-owned records. Implementation plan, Migration strategy, specifies adoption prerequisites. Two-way events require a delivery agreement. | custom |
-| BL-059 | After validation and save, native flushes and generates the close PDF before status and dispatch. Frevvo stores submitted files instead (BL-025). | Attach the close PDF after BL-060, before BL-065 and BL-039. Failure stops dispatch. | custom |
-| BL-064 | The configured invoice rule runs between saves, before publication. | Use a custom step between BL-053 saves. Rule contents are not stated in the plan. | custom |
-| BL-065 | Native copies request status after validation, save and PDF, even on edit. After request save, Frevvo saves eligible non-edit complaints as IN APPROVAL. Then it stores form files (BL-025) and publishes its form event (BL-039). | Apply saved status before dispatch. BL-035 owns the update event; edits skip review dispatch. | custom |
+| BL-059 | After validation and save, native flushes and generates the close PDF before status and dispatch. Frevvo stores submitted files instead (BL-025). | The close PDF is attached after BL-060, before BL-065 and BL-039. Failure stops dispatch. | custom |
+| BL-064 | The configured invoice rule runs between saves, before publication. | A custom step runs between BL-053 saves. Rule contents are not stated in the plan. | custom |
+| BL-065 | Native copies request status after validation, save and PDF, even on edit. After request save, Frevvo saves eligible non-edit complaints as IN APPROVAL. Then it stores form files (BL-025) and publishes its form event (BL-039). | Saved status is applied before dispatch. BL-035 owns the update event; edits skip review dispatch. | custom |
 
 ## Evidence appendix
 
