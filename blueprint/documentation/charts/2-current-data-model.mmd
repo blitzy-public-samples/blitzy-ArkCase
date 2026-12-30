@@ -1,0 +1,72 @@
+---
+title: Complaints entity relationships today
+config:
+  theme: base
+  themeCSS: >-
+    .nodeLabel, .edgeLabel, .flowchartTitleText { font-family: Arial, sans-serif; }
+    .edgeLabel rect.background { fill: none; stroke: none; }
+    .edgeLabel text { stroke: #FFFFFF; stroke-width: 10px; stroke-linejoin: round; paint-order: stroke; }
+  themeVariables:
+    fontFamily: 'Arial, sans-serif'
+    fontSize: '22px'
+    lineColor: '#333333'
+    edgeLabelBackground: 'transparent'
+  flowchart:
+    htmlLabels: false
+    nodeSpacing: 20
+    rankSpacing: 42
+    padding: 12
+    curve: linear
+---
+flowchart TB
+    accTitle: Complaints entity relationships today
+    accDescr: Solid arrows are mapped joins, labeled from source to target. N means many. A dashed arrow shows a complaint ID of fixed type, and a dotted arrow shows the owner ID and type. A dash-dot arrow shows the disposition's case-number reference to Case file, whose table is shared by FOIA and privacy requests.
+
+    complaint["Complaint"]
+    closeRequest["Close request"]
+    disposition["Disposition"]
+    container["Container"]
+    folder["Folder"]
+    file["File and file version<br/>1:N versions (metadata)"]
+    objectAssociation["Object association"]
+    personAssociation["Person association"]
+    person["Person"]
+    organizationAssociation["Organization association"]
+    organization["Organization"]
+    personOrganizationAssociation["Person-organization<br/>association"]
+    participant["Participant"]
+    postalAddress["Postal address"]
+    hierarchy[["Case file (acm_case_file)<br/>FOIA and privacy requests<br/>inherit the same table"]]
+
+    closeRequest -.->|Plain ID, fixed type| complaint
+    complaint -->|1:1| disposition
+    closeRequest -->|1:1| disposition
+    complaint -->|1:1| container
+    container -.->|Typed owner ID and type| complaint
+    container -->|1:1 each, folder and attachment folder| folder
+    file -->|N:1| folder
+    complaint -->|1:N| objectAssociation
+    complaint -->|1:N| personAssociation
+    personAssociation -->|N:1| person
+    complaint -->|1:N| organizationAssociation
+    organizationAssociation -->|N:1| organization
+    personOrganizationAssociation -->|N:1| person
+    personOrganizationAssociation -->|N:1| organization
+    complaint -->|1:N| participant
+    closeRequest -->|1:N| participant
+    complaint -->|N:N addresses, N:1 default| postalAddress
+    disposition -.->|Existing case number| hierarchy
+
+    disposition ~~~ objectAssociation
+    objectAssociation ~~~ personAssociation
+    objectAssociation ~~~ organizationAssociation
+    container ~~~ organizationAssociation
+
+    classDef default fill:#BFBFBF,stroke:#333333,color:#111111
+    classDef sample fill:#E69F00,stroke:#333333,color:#111111
+    classDef inheritance fill:#F0E442,stroke:#333333,color:#111111
+    class complaint,closeRequest,disposition sample
+    class hierarchy inheritance
+    linkStyle 0 stroke:#333333,stroke-width:2px,stroke-dasharray:8 5
+    linkStyle 4 stroke:#333333,stroke-width:2px,stroke-dasharray:2 4
+    linkStyle 17 stroke:#333333,stroke-width:2px,stroke-dasharray:12 4 2 4

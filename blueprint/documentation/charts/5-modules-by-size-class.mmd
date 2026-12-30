@@ -1,0 +1,34 @@
+---
+config:
+  theme: base
+  fontFamily: Arial, sans-serif
+  themeCSS: |
+    .top-axis .label text { font-size: 15px; }
+    .top-axis .label text:last-child { text-anchor: end; }
+  themeVariables:
+    xyChart:
+      backgroundColor: "#FFFFFF"
+      plotColorPalette: "#0072B2"
+      titleColor: "#1A1A1A"
+      dataLabelColor: "#1A1A1A"
+      xAxisLabelColor: "#1A1A1A"
+      yAxisLabelColor: "#1A1A1A"
+      yAxisTitleColor: "#1A1A1A"
+  xyChart:
+    width: 680
+    height: 290
+    titleFontSize: 22
+    showDataLabel: true
+    showDataLabelOutsideBar: true
+    xAxis:
+      labelFontSize: 17
+    yAxis:
+      labelFontSize: 0
+      labelPadding: 18
+      titleFontSize: 17
+---
+xychart horizontal
+    title "Modules by size class"
+    x-axis ["S", "M", "L", "XL"]
+    y-axis "Module count" 0 --> 80
+    bar [49, 73, 16, 5]

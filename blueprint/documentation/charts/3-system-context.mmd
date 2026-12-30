@@ -1,0 +1,99 @@
+---
+title: Proposed ServiceNow context for ArkCase domains, users and external services
+config:
+  theme: base
+  look: classic
+  themeCSS: >-
+    .nodeLabel, .edgeLabel, .cluster-label, .flowchartTitleText { font-family: Arial, sans-serif; }
+    .edgeLabel rect.background { fill: #FFFFFF; opacity: 1; }
+    .cluster[id$="-target"] .cluster-label text,
+    .cluster[id$="-network"] .cluster-label text { transform-box: fill-box; transform: translateX(-75%); }
+  themeVariables:
+    fontFamily: 'Arial, sans-serif'
+    fontSize: '18px'
+    lineColor: '#333333'
+    edgeLabelBackground: '#FFFFFF'
+  flowchart:
+    htmlLabels: false
+    nodeSpacing: 10
+    rankSpacing: 9
+    padding: 5
+    diagramPadding: 4
+    wrappingWidth: 164
+---
+flowchart TB
+    accTitle: Proposed ServiceNow context for ArkCase domains, users and external services
+    accDescr: Staff sign in through platform SSO. Requesters sign in at the connected portal, which uses a separate REST boundary. The capture system sends batches through an adapter with an integration account. One scope contains the capability domains and a separate roll-up. The customer network hosts the MID Server. Dashed links to the content repository and ArkCase apply only during coexistence.
+
+    subgraph users["Users"]
+        staff["Case workers,<br/>reviewers and<br/>administrators"]
+        requesters["External requesters"]
+    end
+
+    subgraph external["External services"]
+        portal["Connected portal"]
+        capture["Capture system"]
+        adapter["Intake adapter"]
+    end
+
+    subgraph target["ServiceNow (proposed)"]
+        sso["Platform SSO"]
+        subgraph scope["Scoped application: x_arkcase"]
+            direction TB
+            caseManagement["Case management"]
+            workManagement["Work management"]
+            referenceData["Reference data"]
+            contentManagement["Content management"]
+            discovery["Discovery"]
+            accessAdministration["Access administration"]
+            oversight["Oversight"]
+            operationalVisibility["Operational visibility"]
+            externalRequest["External request<br/>integration"]
+            foia["U.S. Government<br/>FOIA extension"]
+            privacy["Privacy/SAR extension"]
+            caseSupport["Case support"]
+            financialSupport["Financial support"]
+            rollup["Shared platform<br/>(roll-up, not a domain)"]
+
+            caseManagement ~~~ oversight
+            workManagement ~~~ operationalVisibility
+            referenceData ~~~ externalRequest ~~~ financialSupport
+            contentManagement ~~~ foia ~~~ rollup
+            discovery ~~~ privacy
+            accessAdministration ~~~ caseSupport
+        end
+    end
+
+    subgraph network["Customer network"]
+        mid["MID Server"]
+        directory["On-premises directory"]
+        repository["Content repository"]
+        calendar["Calendar server"]
+        arkcase["ArkCase"]
+    end
+
+    staff --> sso
+    sso --> scope
+    requesters -->|Portal sign-in| portal
+    portal -->|Separate REST boundary| scope
+    capture -->|Scanned batches| adapter
+    adapter -->|Integration account| scope
+    scope -->|On-premises integration| mid
+    mid --> directory
+    mid -.->|Coexistence only| repository
+    mid --> calendar
+    mid -.->|Coexistence only| arkcase
+
+    classDef domain fill:#0072B2,stroke:#0072B2,color:#FFFFFF
+    classDef neutral fill:#BFBFBF,stroke:#333333,color:#111111
+    classDef channel fill:#E69F00,stroke:#333333,color:#111111
+    classDef transitional fill:#F0E442,stroke:#333333,color:#111111
+    class caseManagement,workManagement,referenceData,contentManagement,discovery,accessAdministration,oversight,operationalVisibility,externalRequest,foia,privacy,caseSupport,financialSupport domain
+    class staff,requesters,rollup,directory,calendar neutral
+    class portal,capture,adapter,sso,mid channel
+    class repository,arkcase transitional
+    style users fill:none,stroke:#BFBFBF,color:#111111
+    style external fill:none,stroke:#BFBFBF,color:#111111
+    style network fill:none,stroke:#BFBFBF,color:#111111
+    style target fill:none,stroke:#0072B2,color:#111111
+    style scope fill:none,stroke:#0072B2,color:#111111

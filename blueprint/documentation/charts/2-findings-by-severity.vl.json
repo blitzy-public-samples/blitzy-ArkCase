@@ -1,0 +1,56 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": "Findings by severity",
+  "background": "white",
+  "padding": 16,
+  "width": 320,
+  "height": 128,
+  "data": {
+    "values": [
+      { "severity": "Critical", "status": "not stated in the plan" },
+      { "severity": "High", "status": "not stated in the plan" },
+      { "severity": "Medium", "status": "not stated in the plan" },
+      { "severity": "Low", "status": "not stated in the plan" }
+    ]
+  },
+  "encoding": {
+    "y": {
+      "field": "severity",
+      "type": "nominal",
+      "sort": ["Critical", "High", "Medium", "Low"],
+      "axis": null
+    }
+  },
+  "layer": [
+    {
+      "mark": { "type": "text", "fontWeight": "bold" },
+      "encoding": {
+        "x": { "value": 0 },
+        "text": { "field": "severity", "type": "nominal" }
+      }
+    },
+    {
+      "mark": "text",
+      "encoding": {
+        "x": { "value": 112 },
+        "text": { "field": "status", "type": "nominal" }
+      }
+    }
+  ],
+  "config": {
+    "font": "sans-serif",
+    "title": {
+      "anchor": "start",
+      "color": "#262626",
+      "fontSize": 20,
+      "offset": 12
+    },
+    "text": {
+      "align": "left",
+      "baseline": "middle",
+      "color": "#262626",
+      "fontSize": 17
+    },
+    "view": { "stroke": null }
+  }
+}

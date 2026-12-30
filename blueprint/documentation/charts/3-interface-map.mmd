@@ -1,0 +1,252 @@
+---
+title: Complaints interfaces and proposed ServiceNow mechanisms
+config:
+  theme: base
+  look: classic
+  htmlLabels: true
+  themeCSS: >-
+    .flowchartTitleText { font-family: Arial, sans-serif; }
+    .node .label div { line-height: 1.08 !important; text-align: left !important; font-family: "Liberation Sans Narrow", Arial, sans-serif !important; }
+    .rest-columns { display: inline-flex; column-gap: 6px; }
+    .rest-column { white-space: nowrap; }
+    .rest-column + .rest-column { border-left: 1px solid #333333; padding-left: 5px; }
+  themeVariables:
+    fontFamily: 'Liberation Sans Narrow, Arial, sans-serif'
+    fontSize: '15px'
+    lineColor: '#333333'
+  flowchart:
+    wrappingWidth: 800
+    nodeSpacing: 8
+    rankSpacing: 8
+    padding: 4
+    curve: linear
+---
+flowchart TB
+    accTitle: Complaints interfaces and proposed ServiceNow mechanisms
+    accDescr: Inbound REST has 663 operations: 565 value-only, 89 no body, 8 stream-only and 1 mixed value/export-stream (IF-511). One inbound REST node lists 135 Complaints operations in four families. Separate inbound and outbound nodes cover email, directory and SSO, repository and content, and messaging. Search indexing separates internal queues from outbound dead-letter queues. A note lists unnumbered browser actions. Grouping does not show call paths.
+
+    rest["<b>Inbound REST</b>
+Spring controllers to Scripted REST (design intent).
+663 operations: 565 value-only, 89 no body, 8 stream-only and 1 mixed value/export-stream (IF-511).
+135 Complaints operations in four families; 528 other REST operations. 706 estate entries; 151 for Complaints, 16 non-REST.
+<span class='rest-columns'><span class='rest-column'><b>Complaint, forms<br/>and search (33)</b>
+IF-148 Save complaint
+IF-149 Queue invoice email
+IF-150 Detail by ID
+IF-151 Lookup by number
+IF-152 Close by mode
+IF-153 Assignee list (database)
+IF-466 Object-title policy
+IF-154 Complaint priorities
+IF-155 Complaint types
+IF-156 Review request
+IF-509 List by object type
+IF-503 Assignee list (index)
+IF-504 Created-date search
+IF-505 Faceted search, version 2
+IF-507 Tag autocomplete
+IF-497 Advanced search
+IF-169 Dashboard layout
+IF-171 Dashboard widgets
+IF-045 Form-workflow settings
+IF-063 Document form types
+IF-300 Frevvo launch ticket
+IF-423 Form-type property
+IF-424 Frevvo action reads
+IF-425 Frevvo initialization
+IF-426 Frevvo submission
+IF-340 Locale and form settings
+IF-336 Lookups and file types
+IF-127 Case lookup by number
+IF-118 Audit history
+IF-193 Release file lock
+IF-194 Lock file for checkout
+IF-195 Check WebDAV lock permission
+IF-352 Object action rules</span><span class='rest-column'><b>Tasks, approvals<br/>and calendar (32)</b>
+IF-252 Create ad hoc task
+IF-253 Update approval routing
+IF-254 Future approval tasks
+IF-255 Can routing start?
+IF-256 Start approval routing
+IF-257 Past tasks by process
+IF-258 Can routing stop?
+IF-259 Past tasks by object
+IF-260 Read process variable
+IF-262 Task detail
+IF-264 Complete approval task
+IF-267 Remove ad hoc task
+IF-270 Review saved files
+IF-274 Review new uploads
+IF-275 Routing for child tasks
+IF-279 Withdraw routing
+IF-501 List child tasks
+IF-307 Create calendar event
+IF-308 Update calendar event
+IF-309 Read event attachment
+IF-310 Read calendar event
+IF-312 Delete calendar event
+IF-313 List calendar events
+IF-316 Read calendar
+IF-317 Calendar settings
+IF-320 Calendar enabled?
+IF-437 Eligible group lookup
+IF-438 Approvers by privilege
+IF-439 Approvers by group
+IF-440 Approvers with current assignee
+IF-592 Signed-in user identity
+IF-231 Current user profile
+<b>Documents and contacts (44)</b>
+IF-023 Allow mail attachments
+IF-024 Allow documents in mail
+IF-025 Allow links in mail</span><span class='rest-column'><b>Documents and contacts (cont.)</b>
+IF-601 ZyLAB review settings
+IF-329 Request ZIP archive
+IF-331 Retrieve ZIP archive
+IF-353 Stream file download
+IF-361 Copy file
+IF-362 Link to file
+IF-366 Declare file or folder
+IF-368 Recycle file or delete link
+IF-370 Update file metadata
+IF-371 Read file metadata
+IF-372 Set active file version
+IF-373 Rename file
+IF-377 Read file duplicates
+IF-380 Copy folder
+IF-381 Link to folder
+IF-382 Counts by parent record
+IF-383 Recycle folder
+IF-384 Move folder
+IF-386 Count by folder
+IF-387 List root folder contents
+IF-388 Rename folder
+IF-389 Create subfolder
+IF-390 Search root folder content
+IF-392 List folder children
+IF-394 Merge uploaded chunks
+IF-395 Move file
+IF-396 Save file participants
+IF-397 Save folder participants
+IF-399 Check in new version
+IF-401 Upload file (XHR)
+IF-402 Upload file (non-XHR)
+IF-403 Read upload settings
+IF-405 Upload whole file or chunk
+IF-471 Content participants
+IF-201 List organizations</span><span class='rest-column'><b>Documents and contacts (cont.)</b>
+IF-204 Organization detail
+IF-206 Search or list people
+IF-207 Save person, optional photos
+IF-211 Person detail
+IF-096 Read active templates
+IF-341 Generate letter
+<b>Related records and notices (26)</b>
+IF-185 Read references
+IF-186 Create or update reference
+IF-188 Remove reference
+IF-302 List invoices
+IF-303 Create invoice record
+IF-304 List billing items
+IF-305 Add billing item
+IF-346 List linked costsheets
+IF-351 Save costsheet
+IF-537 List linked timesheets
+IF-541 Timesheet detail
+IF-542 Save timesheet
+IF-411 Send plain email
+IF-458 Queue manual email
+IF-459 Notify mentioned users
+IF-453 Add or edit note
+IF-454 Remove note
+IF-456 Read notes by page
+IF-523 Unsubscribe
+IF-524 Read subscription status
+IF-525 Subscribe
+IF-527 List defined tags
+IF-529 Create tag
+IF-531 List associated tags
+IF-532 Detach tag
+IF-533 Attach tag</span></span>"]
+
+    mailIn["<b>Inbound email (inventory)</b>
+IF-677 Adapter feeds two channels
+IF-672 File mail to a complaint
+IF-673 Open complaint from mail
+Target: two inbound email actions"]
+    mailOut["<b>Outbound email (inventory)</b>
+IF-674 Exchange mail
+IF-676 SMTP/SMTPS transport
+Target: platform notifications"]
+    directoryIn["<b>Inbound directory and SSO<br/>(inventory)</b>
+IF-669 LDAP sign-in (default)
+Also SAML, Kerberos and
+OpenID Connect
+Target: platform SSO"]
+    directoryOut["<b>Outbound directory and SSO<br/>(inventory)</b>
+IF-668 LDAP user and group import
+Target: import via MID Server"]
+    contentIn["<b>Inbound repository<br/>and content (inventory)</b>
+IF-695 Scanned batch file drop
+IF-701 WebDAV editing
+Intake: adapter, Scripted REST
+WebDAV replacement is open"]
+    contentOut["<b>Outbound repository<br/>and content (inventory)</b>
+IF-696 Folder and declaration
+IF-697 CMIS folders and files
+IF-699 Hosted Frevvo form
+IF-700 Exchange calendar
+Target: attachments; legacy
+access conditional. Native forms;
+MID Server for calendar."]
+    messagingIn["<b>Inbound messaging</b>
+2 resolved queues, 6 topics
+2 unresolved queue bindings
+Target: platform events
+External queues: IntegrationHub
+or MID Server"]
+    messagingOut["<b>Outbound messaging</b>
+2 resolved queues
+4 unresolved queue bindings
+IF-678 Upload progress topic
+Per-user and unresolved
+Target: platform events
+External queues: IntegrationHub
+or MID Server"]
+    indexingInternal["<b>Internal search indexing</b>
+2 indexing queues, including
+IF-706 solrAdvancedSearch.in
+Target: platform search
+and table queries"]
+    indexingOut["<b>Outbound search indexing</b>
+2 dead-letter queues, including
+IF-704 DLQ.solrAdvancedSearch.in
+Retained failure handling is open"]
+    unmatched["<b>Unnumbered browser actions</b>
+No invoice document PUT handler;
+invoice creation generates the document.
+No registered subfolder search handler.
+Map handoff: retention and privacy approval open.
+Frevvo document callback: native form (BL-048).
+ZIP completion notice before archive retrieval."]
+
+    rest ~~~ mailIn
+    rest ~~~ mailOut
+    rest ~~~ directoryIn
+    rest ~~~ directoryOut
+    mailIn ~~~ contentIn
+    mailOut ~~~ contentOut
+    directoryIn ~~~ messagingIn
+    directoryOut ~~~ messagingOut
+    contentIn ~~~ indexingInternal
+    contentOut ~~~ indexingOut
+    messagingIn ~~~ unmatched
+    messagingOut ~~~ unmatched
+
+    classDef sample fill:#E69F00,stroke:#333333,color:#111111
+    classDef target fill:#0072B2,stroke:#0072B2,color:#FFFFFF
+    classDef inventory fill:#BFBFBF,stroke:#333333,color:#111111
+    classDef exception fill:#F0E442,stroke:#333333,color:#111111,stroke-dasharray:5 3
+    class rest sample
+    class messagingIn,messagingOut,indexingInternal,indexingOut target
+    class mailIn,directoryIn,contentIn,mailOut,directoryOut,contentOut inventory
+    class unmatched exception

@@ -1,0 +1,69 @@
+---
+title: Planned acceptance lifecycle
+config:
+  theme: base
+  layout: dagre
+  look: classic
+  htmlLabels: false
+  themeCSS: 'text { font-family: Arial, sans-serif; } .edgeLabel rect.background { fill: none; } .edgeLabel text { paint-order: stroke; stroke: #FFFFFF; stroke-width: 10px; stroke-linejoin: round; }'
+  themeVariables:
+    fontFamily: Arial, sans-serif
+    fontSize: '18px'
+    lineColor: '#333333'
+    edgeLabelBackground: 'transparent'
+  flowchart:
+    wrappingWidth: 270
+    nodeSpacing: 18
+    rankSpacing: 22
+    padding: 3
+    curve: linear
+---
+flowchart TB
+    accTitle: Planned acceptance lifecycle
+    accDescr: Agree on the criterion and check release eligibility. Hold entry if prerequisites are unmet and recheck them before collecting phase evidence. Run ATF only on test. For adoption, add accessibility and role checks for the confirmed case type and a rollback rehearsal on test. If evidence falls short, correct the gaps and repeat the checks. Record customer sign-off and production approval independently where required. At cutover, check readiness before evaluating AC-36. Reconcile live record, field and attachment counts and checksums, verify that the rollback delta loads and reconciles, and obtain customer acceptance. If readiness or AC-36 is unmet, hold transfer, leave ownership unchanged and reassess readiness. Once AC-36 is met and transfer completes, ServiceNow owns all records for the case type. Evaluate AC-37 separately, including native records declaration and editing evidence for Complaints. If AC-37 is unmet, hold only retirement and recheck AC-37 without reopening transfer or changing ownership. If AC-37 is met, retire ArkCase for that type. AC-38 allows shutdown only after every confirmed type retires.
+
+    criterion(["Agree on the criterion"])
+    eligible["Check release eligibility"]
+    entryHold["Hold entry"]
+    phase["Phase evidence"]
+    adoption["Evidence for each<br/>confirmed case type"]
+    review{{"Evidence meets<br/>the criterion?"}}
+    correction["Correct gaps"]
+    approval(["Customer sign-off and<br/>production approval<br/>where required"])
+    readiness{{"Cutover ready?"}}
+    acceptance{{"AC-36: Accept live transfer?<br/>Reconcile record, field and<br/>attachment counts and checksums<br/>Verify the rollback delta<br/>Obtain customer acceptance"}}
+    hold["Hold transfer"]
+    retirementGate{{"Live transfer accepted<br/>ServiceNow owns all records<br/>AC-37 met?"}}
+    holdRetirement["Hold retirement<br/>ServiceNow owns all records"]
+    retirement["Retire ArkCase<br/>for this case type"]
+    shutdown(["Shut down ArkCase"])
+
+    criterion -->|Agreed| eligible
+    eligible -..->|Entry gate unmet| entryHold
+    entryHold -.->|Recheck entry| eligible
+    eligible -->|Entry gate met| phase
+    phase -->|Adoption| adoption
+    phase -->|Other gates| review
+    adoption -->|Submit evidence| review
+    review -.->|Unmet| correction
+    correction -.->|Repeat checks| eligible
+    review -->|Met| approval
+    approval -->|At cutover| readiness
+    hold -.->|Reassess| readiness
+    acceptance -.->|AC-36 unmet| hold
+    readiness -...->|Not ready| hold
+    readiness -->|Ready| acceptance
+    acceptance -->|AC-36 met| retirementGate
+    retirementGate -.->|AC-37 unmet| holdRetirement
+    holdRetirement -.->|Recheck AC-37| retirementGate
+    retirementGate -->|AC-37 met| retirement
+    retirement -->|Every confirmed type retired| shutdown
+
+    classDef action fill:#0072B2,stroke:#333333,color:#FFFFFF
+    classDef evidence fill:#BFBFBF,stroke:#333333,color:#111111
+    classDef gate fill:#F0E442,stroke:#333333,color:#111111
+    classDef rework fill:#E69F00,stroke:#333333,color:#111111
+    class criterion,approval,retirement,shutdown action
+    class phase,adoption evidence
+    class eligible,review,readiness,acceptance,retirementGate gate
+    class entryHold,correction,hold,holdRetirement rework

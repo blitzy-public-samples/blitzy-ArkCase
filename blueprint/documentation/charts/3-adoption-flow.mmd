@@ -1,0 +1,64 @@
+---
+title: Proposed adoption flow for one case type
+config:
+  layout: dagre
+  theme: base
+  handDrawnSeed: 1
+  themeCSS: '.nodeLabel, .edgeLabel, .flowchartTitleText { font-family: Arial, sans-serif; } .edge-pattern-dotted { stroke-dasharray: 3 3 !important; } .edgeLabel rect { opacity: 1 !important; }'
+  themeVariables:
+    fontFamily: 'Arial, sans-serif'
+    fontSize: '18px'
+    lineColor: '#333333'
+    edgeLabelBackground: '#FFFFFF'
+  flowchart:
+    htmlLabels: false
+    nodeSpacing: 24
+    rankSpacing: 26
+    padding: 8
+    wrappingWidth: 320
+    curve: basis
+---
+flowchart TB
+    accTitle: Proposed adoption flow for one case type
+    accDescr: Adoption requires AC-17 and resolved bridge decisions on authorized reverse read, identifier mapping and event delivery. If any condition is unmet, hold adoption and stay on ArkCase. In coexistence, ServiceNow owns new records and ArkCase owns earlier records. M-06 verifies test readiness only, without live transfer or ownership changes. Live transfer starts after M-08 only if every module the case type runs is on ServiceNow. Hold transfer and keep the ownership split if readiness or acceptance is unmet or transfer is incomplete. ServiceNow owns all records only after AC-36 is met and transfer is complete. AC-37 separately permits retirement for the case type. If AC-37 is unmet, hold retirement and keep all records on ServiceNow. During coexistence, rollback requires a reconciled restore, a completed handoff and stopped ServiceNow writes. Then both cohorts return to ArkCase. If any condition is unmet, hold rollback and leave ownership unchanged. See Implementation plan, Migration strategy.
+
+    arkcase(["ArkCase service"])
+    adoption["Adoption gate<br/>AC-17 and resolved bridge decisions:<br/>Authorized reverse read,<br/>identifier mapping, event delivery"]
+    coexistence["Coexistence<br/>Both systems active"]
+    tooling["M-06: Test readiness<br/>Ownership unchanged"]
+    readiness[/"Transfer readiness<br/>M-08 met and all modules<br/>for this type on ServiceNow"\]
+    acceptance["Transfer acceptance<br/>AC-36"]
+    retirementGate["Retirement gate<br/>AC-37"]
+    retirement(["ArkCase retired for this case type"])
+    holdRetirement["Hold retirement<br/>ServiceNow owns all records"]
+    recovery["Rollback gate<br/>Reconciled restore, completed handoff,<br/>ServiceNow writes stopped"]
+    rollback(["Roll back to ArkCase<br/>Both cohorts return"])
+    holdAdoption["Hold adoption<br/>Stay on ArkCase"]
+    holdRollback["Hold rollback<br/>Ownership unchanged"]
+    hold["Hold transfer<br/>Stay in coexistence"]
+
+    arkcase --> adoption
+    adoption -->|All conditions met| coexistence
+    adoption -.->|Any condition unmet| holdAdoption
+    coexistence -.->|Rollback requested| recovery
+    recovery -->|All conditions met| rollback
+    recovery -.->|Any condition unmet| holdRollback
+    coexistence --> readiness
+    tooling -.->|Test prerequisite only| readiness
+    readiness -->|Ready: start live transfer| acceptance
+    readiness -.->|Not ready| hold
+    acceptance -->|AC-36 met and transfer complete| retirementGate
+    acceptance -.->|Either condition unmet| hold
+    retirementGate -->|AC-37 met| retirement
+    retirementGate -.->|AC-37 unmet| holdRetirement
+
+    classDef legacy fill:#E69F00,stroke:#333333,color:#111111;
+    classDef target fill:#0072B2,stroke:#005984,color:#FFFFFF;
+    classDef gate fill:#F0E442,stroke:#333333,color:#111111;
+    classDef shared fill:#F0E442,stroke:#333333,stroke-width:3px,color:#111111;
+    classDef paused fill:#BFBFBF,stroke:#333333,color:#111111;
+    class arkcase,rollback legacy;
+    class retirement target;
+    class adoption,acceptance,retirementGate,recovery gate;
+    class readiness shared;
+    class coexistence,tooling,hold,holdAdoption,holdRollback,holdRetirement paused;

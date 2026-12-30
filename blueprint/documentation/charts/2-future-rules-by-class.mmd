@@ -1,0 +1,33 @@
+---
+config:
+  theme: base
+  fontFamily: Arial, sans-serif
+  themeCSS: |
+    .top-axis .label text { font-size: 14px; }
+  themeVariables:
+    xyChart:
+      backgroundColor: "#FFFFFF"
+      plotColorPalette: "#0072B2"
+      titleColor: "#1A1A1A"
+      dataLabelColor: "#1A1A1A"
+      xAxisLabelColor: "#1A1A1A"
+      yAxisLabelColor: "#1A1A1A"
+      yAxisTitleColor: "#1A1A1A"
+  xyChart:
+    width: 760
+    height: 320
+    titleFontSize: 22
+    showDataLabel: true
+    showDataLabelOutsideBar: true
+    xAxis:
+      labelFontSize: 16
+    yAxis:
+      labelFontSize: 0
+      labelPadding: 18
+      titleFontSize: 16
+---
+xychart horizontal
+    title "Future-state Complaints rules by realization class"
+    x-axis ["Business Rule", "Access control", "Out-of-the-box capability", "Flow", "Service level definition"]
+    y-axis "Planned rules" 0 --> 25
+    bar [20, 6, 8, 22, 1]

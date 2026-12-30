@@ -1,0 +1,138 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Program milestones by sequence step (estimates)",
+    "subtitle": [
+      "Solid blue: phase span · Dashed yellow: conditional phase span · Amber diamond: program milestone",
+      "Estimated grid: each step is about 3 weeks; steps 1 to 4 span about 12 weeks.",
+      "M-01 (prerequisite before step 1; no computed step)",
+      "M-05 to M-08 hold their steps by gate order. The grid does not date live retirement."
+    ],
+    "anchor": "start"
+  },
+  "background": "white",
+  "width": 478,
+  "height": {"step": 28},
+  "padding": 10,
+  "data": {
+    "values": [
+      {"phase": "Proof slice", "step_1": "M-02", "step_2": null, "step_3": null, "step_4": null},
+      {"phase": "Complaints, first pass", "step_1": "active", "step_2": null, "step_3": null, "step_4": null},
+      {"phase": "Complaints, remainder", "step_1": "M-03", "step_2": null, "step_3": null, "step_4": null},
+      {"phase": "Wave 1", "step_1": "active", "step_2": "active", "step_3": null, "step_4": null},
+      {"phase": "Wave 2", "step_1": "active", "step_2": "active", "step_3": null, "step_4": null},
+      {"phase": "Wave 3", "step_1": "active", "step_2": "active", "step_3": "active", "step_4": null},
+      {"phase": "Wave 4", "step_1": null, "step_2": "active", "step_3": "M-04", "step_4": null},
+      {"phase": "Cross-cutting", "step_1": "conditional", "step_2": "conditional", "step_3": "M-05", "step_4": null},
+      {"phase": "Data", "step_1": "conditional", "step_2": "conditional", "step_3": "M-06", "step_4": null},
+      {"phase": "Retirement of ArkCase", "step_1": null, "step_2": null, "step_3": null, "step_4": "M-07, M-08"}
+    ]
+  },
+  "transform": [
+    {"fold": ["step_1", "step_2", "step_3", "step_4"], "as": ["step", "state"]},
+    {"calculate": "toNumber(slice(datum.step, 5))", "as": "step_number"}
+  ],
+  "encoding": {
+    "x": {
+      "field": "position",
+      "type": "quantitative",
+      "scale": {"domain": [0.5, 6.3], "nice": false, "zero": false},
+      "axis": {
+        "orient": "top",
+        "title": null,
+        "values": [1, 2, 3, 4, 4.7],
+        "labelExpr": "datum.value < 4.5 ? 'Step ' + datum.value : 'Milestones'",
+        "labelAlign": {"expr": "datum.value < 4.5 ? 'center' : 'left'"},
+        "labelFontWeight": "bold",
+        "labelPadding": 8,
+        "domain": false,
+        "grid": false,
+        "ticks": false
+      }
+    },
+    "y": {
+      "field": "phase",
+      "type": "nominal",
+      "sort": ["Proof slice", "Complaints, first pass", "Complaints, remainder", "Wave 1", "Wave 2", "Wave 3", "Wave 4", "Cross-cutting", "Data", "Retirement of ArkCase"],
+      "scale": {"paddingInner": 0, "paddingOuter": 0},
+      "axis": {"title": null, "labelLimit": 170, "labelPadding": 9, "domain": false, "ticks": false}
+    }
+  },
+  "layer": [
+    {
+      "transform": [
+        {"calculate": "datum.step_number - 0.5", "as": "position"},
+        {"calculate": "datum.step_number + 0.5", "as": "end"}
+      ],
+      "mark": {"type": "rect", "fill": "white", "stroke": "#BFBFBF", "strokeWidth": 0.7, "aria": false},
+      "encoding": {"x2": {"field": "end"}}
+    },
+    {
+      "transform": [
+        {"filter": "datum.state === 'active' || datum.state === 'conditional'"},
+        {
+          "aggregate": [
+            {"op": "min", "field": "step_number", "as": "first_step"},
+            {"op": "max", "field": "step_number", "as": "last_step"}
+          ],
+          "groupby": ["phase", "state"]
+        }
+      ],
+      "layer": [
+        {
+          "transform": [
+            {"calculate": "datum.first_step - 0.45", "as": "position"},
+            {"calculate": "datum.last_step + 0.45", "as": "end"}
+          ],
+          "mark": {"type": "bar", "size": 18, "stroke": "#222222", "aria": false},
+          "encoding": {
+            "x2": {"field": "end"},
+            "fill": {"condition": {"test": "datum.state === 'conditional'", "value": "#F0E442"}, "value": "#0072B2"},
+            "strokeDash": {"condition": {"test": "datum.state === 'conditional'", "value": [4, 2]}, "value": [1, 0]},
+            "strokeWidth": {"condition": {"test": "datum.state === 'conditional'", "value": 1.4}, "value": 0}
+          }
+        },
+        {
+          "transform": [
+            {"calculate": "(datum.first_step + datum.last_step) / 2", "as": "position"},
+            {"calculate": "datum.state === 'conditional' ? 'Conditional' : 'Active'", "as": "span_label"}
+          ],
+          "mark": {"type": "text", "fontSize": 12, "fontWeight": "bold"},
+          "encoding": {
+            "text": {"field": "span_label"},
+            "color": {"condition": {"test": "datum.state === 'conditional'", "value": "#222222"}, "value": "white"}
+          }
+        }
+      ]
+    },
+    {
+      "transform": [
+        {"filter": "isString(datum.state) && substring(datum.state, 0, 2) === 'M-'"},
+        {"calculate": "datum.state + ' (step ' + datum.step_number + ')'", "as": "milestone_label"}
+      ],
+      "layer": [
+        {
+          "transform": [{"calculate": "datum.step_number", "as": "position"}],
+          "mark": {"type": "point", "shape": "diamond", "size": 175, "filled": true, "opacity": 1, "color": "#E69F00", "stroke": "#222222", "strokeWidth": 0.8},
+          "encoding": {
+            "tooltip": [
+              {"field": "phase", "type": "nominal", "title": "Phase"},
+              {"field": "milestone_label", "type": "nominal", "title": "Milestones"}
+            ]
+          }
+        },
+        {
+          "transform": [{"calculate": "4.7", "as": "position"}],
+          "mark": {"type": "text", "align": "left", "fontSize": 12, "color": "#222222"},
+          "encoding": {"text": {"field": "milestone_label"}}
+        }
+      ]
+    }
+  ],
+  "config": {
+    "font": "sans-serif",
+    "view": {"stroke": null},
+    "axis": {"labelFontSize": 12, "labelColor": "#222222"},
+    "title": {"fontSize": 16, "subtitleFontSize": 12, "subtitlePadding": 6, "offset": 12}
+  }
+}

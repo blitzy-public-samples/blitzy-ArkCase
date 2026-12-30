@@ -1,0 +1,104 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": "Entities and persistent fields by domain",
+  "background": "white",
+  "data": {
+    "values": [
+      {"domain": "Case management", "entities": 10, "field_count": 156},
+      {"domain": "Work management", "entities": 5, "field_count": 33},
+      {"domain": "Reference data", "entities": 14, "field_count": 204},
+      {"domain": "Content management", "entities": 15, "field_count": 201},
+      {"domain": "Discovery", "entities": 0, "field_count": 0},
+      {"domain": "Access administration", "entities": 12, "field_count": 123},
+      {"domain": "Oversight", "entities": 4, "field_count": 49},
+      {"domain": "Operational visibility", "entities": 6, "field_count": 23},
+      {"domain": "External request integration", "entities": 0, "field_count": 0},
+      {"domain": "U.S. Government FOIA extension", "entities": 12, "field_count": 101},
+      {"domain": "Privacy/SAR extension", "entities": 8, "field_count": 33},
+      {"domain": "Case support", "entities": 2, "field_count": 38},
+      {"domain": "Financial support", "entities": 6, "field_count": 86},
+      {"domain": "Shared platform", "entities": 9, "field_count": 85}
+    ]
+  },
+  "transform": [{"window": [{"op": "row_number", "as": "domain_order"}]}],
+  "spacing": 20,
+  "hconcat": [
+    {
+      "width": 194,
+      "height": {"step": 24},
+      "encoding": {
+        "y": {
+          "field": "domain",
+          "type": "nominal",
+          "sort": {"field": "domain_order", "op": "min"},
+          "axis": {"title": null, "labelLimit": 240, "labelPadding": 8, "ticks": false, "domain": false}
+        }
+      },
+      "layer": [
+        {
+          "transform": [{"filter": "datum.domain !== 'not stated in the plan' && isNumber(datum.entities) && datum.entities > 0"}],
+          "mark": {"type": "bar", "orient": "horizontal", "size": 14, "color": "#0072B2"},
+          "encoding": {
+            "x": {
+              "field": "entities",
+              "type": "quantitative",
+              "stack": null,
+              "scale": {"zero": true, "range": [0, 157]},
+              "axis": {"title": "Entities (count)", "format": "d", "tickCount": 4, "tickMinStep": 1, "grid": true}
+            }
+          }
+        },
+        {
+          "transform": [{"calculate": "isNumber(datum.entities) ? format(datum.entities, ',d') : datum.entities", "as": "count_label"}],
+          "mark": {"type": "text", "align": "right", "baseline": "middle", "fontSize": 13},
+          "encoding": {
+            "x": {"value": "width"},
+            "text": {"field": "count_label", "type": "nominal"}
+          }
+        }
+      ]
+    },
+    {
+      "width": 194,
+      "height": {"step": 24},
+      "encoding": {
+        "y": {
+          "field": "domain",
+          "type": "nominal",
+          "sort": {"field": "domain_order", "op": "min"},
+          "axis": null
+        }
+      },
+      "layer": [
+        {
+          "transform": [{"filter": "datum.domain !== 'not stated in the plan' && isNumber(datum.field_count) && datum.field_count > 0"}],
+          "mark": {"type": "bar", "orient": "horizontal", "size": 14, "color": "#0072B2"},
+          "encoding": {
+            "x": {
+              "field": "field_count",
+              "type": "quantitative",
+              "stack": null,
+              "scale": {"zero": true, "range": [0, 157]},
+              "axis": {"title": "Persistent fields (count)", "format": "d", "tickCount": 4, "tickMinStep": 1, "grid": true}
+            }
+          }
+        },
+        {
+          "transform": [{"calculate": "isNumber(datum.field_count) ? format(datum.field_count, ',d') : datum.field_count", "as": "count_label"}],
+          "mark": {"type": "text", "align": "right", "baseline": "middle", "fontSize": 13},
+          "encoding": {
+            "x": {"value": "width"},
+            "text": {"field": "count_label", "type": "nominal"}
+          }
+        }
+      ]
+    }
+  ],
+  "resolve": {"scale": {"x": "independent", "y": "shared"}},
+  "config": {
+    "font": "sans-serif",
+    "title": {"anchor": "start", "fontSize": 17, "offset": 14},
+    "axis": {"labelFontSize": 12, "titleFontSize": 13, "titlePadding": 8, "gridColor": "#BFBFBF", "gridOpacity": 0.55},
+    "view": {"stroke": null}
+  }
+}

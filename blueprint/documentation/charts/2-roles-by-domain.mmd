@@ -1,0 +1,24 @@
+---
+title: Roles and permission groups by domain
+config:
+  theme: base
+  fontFamily: 'Arial, sans-serif'
+  themeVariables:
+    fontFamily: 'Arial, sans-serif'
+    fontSize: 17px
+---
+block-beta
+  columns 9
+  heading["Roles and permission groups by domain"]:9
+  access["Access administration"]:5 accessCount["3"]:3 space
+  foia["U.S. Government FOIA extension"]:5 foiaCount["4"]:4
+  unmapped["not stated in the plan"]:5 unmappedCount["1"] space:3
+
+  classDef titleStyle fill:none,stroke:#FFFFFF,color:#161616,font-weight:bold
+  classDef label fill:none,stroke:#FFFFFF,color:#161616
+  classDef mapped fill:#0072B2,stroke:#0072B2,color:#FFFFFF
+  classDef unknown fill:#F0E442,stroke:#F0E442,color:#161616
+  class heading titleStyle
+  class access,foia,unmapped label
+  class accessCount,foiaCount mapped
+  class unmappedCount unknown

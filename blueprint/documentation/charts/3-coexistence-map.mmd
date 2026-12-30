@@ -1,0 +1,45 @@
+---
+title: Coexistence links by phase and wave
+config:
+  theme: base
+  themeVariables:
+    fontFamily: 'Arial, sans-serif'
+    fontSize: '18px'
+  themeCSS: '.nodeLabel p { font-family: Arial, sans-serif; line-height: 1.25; }'
+  block:
+    padding: 8
+---
+block-beta
+    columns 4
+
+    heading["<b>Coexistence links by phase and wave</b><br/>Planned coexistence: earlier ServiceNow modules to later ArkCase modules<br/>Pair breakdown order: bridge / replace / confirm"]:4
+
+    complaints["Complaints"]
+    complaintsToLater<["53 pairs"]>(right)
+    fromComplaints["<b>Wave 1:</b> 9 pairs (9/0/0) · 103 static references<br/><b>Wave 2:</b> 21 pairs (19/1/1) · 162 static references<br/><b>Wave 3:</b> 13 pairs (11/0/2) · 86 static references<br/><b>Wave 4:</b> 10 pairs (10/0/0) · 29 static references"]:2
+
+    wave1["Wave 1"]
+    wave1ToLater<["197 pairs"]>(right)
+    fromWave1["<b>Wave 2:</b> 125 pairs (105/19/1) · 746 static references<br/><b>Wave 3:</b> 47 pairs (46/1/0) · 292 static references<br/><b>Wave 4:</b> 25 pairs (24/1/0) · 73 static references"]:2
+
+    wave2["Wave 2"]
+    wave2ToLater<["51 pairs"]>(right)
+    fromWave2["<b>Wave 3:</b> 41 pairs (39/2/0) · 222 static references<br/><b>Wave 4:</b> 10 pairs (10/0/0) · 20 static references"]:2
+
+    wave3["Wave 3"]
+    wave3ToLater<["6 pairs"]>(right)
+    fromWave3["<b>Wave 4:</b> 6 pairs (4/0/2) · 21 static references"]:2
+
+    key["Totals and link-kind definitions: Implementation plan, Work dependency matrix.<br/>Wave 4: no later pairs, 0 static references.<br/>Static references are not observed calls and do not prove API reachability."]:4
+    caseSave["Case save (included in Complaints to Wave 1)<br/>Complaint close calls case-file saveCase in-process.<br/>A live bridge needs a new interface."]:4
+
+    classDef sample fill:#E69F00,stroke:#333333,color:#111111
+    classDef earlier fill:#0072B2,stroke:#0072B2,color:#FFFFFF
+    classDef later fill:#BFBFBF,stroke:#333333,color:#111111
+    classDef explanation fill:none,stroke:#333333,color:#111111
+    classDef boundary fill:#F0E442,stroke:#333333,color:#111111
+    class complaints sample
+    class wave1,wave2,wave3 earlier
+    class fromComplaints,fromWave1,fromWave2,fromWave3 later
+    class heading,complaintsToLater,wave1ToLater,wave2ToLater,wave3ToLater,key explanation
+    class caseSave boundary

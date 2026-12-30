@@ -1,0 +1,88 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Planned PS-01 cases by intended class and view",
+    "subtitle": "Classes describe planned behavior, not results.",
+    "anchor": "start"
+  },
+  "background": "white",
+  "width": 440,
+  "height": {"step": 42},
+  "padding": 10,
+  "data": {
+    "values": [
+      {"view": "List", "matches": 10, "replaced": 2, "intended_difference": 4, "total": 16},
+      {"view": "Detail", "matches": 3, "replaced": 1, "intended_difference": 5, "total": 9}
+    ]
+  },
+  "transform": [
+    {"fold": ["matches", "replaced", "intended_difference"], "as": ["class_key", "case_count"]},
+    {"filter": "datum.case_count > 0"},
+    {"calculate": "datum.class_key === 'intended_difference' ? 'intended difference' : datum.class_key", "as": "intended_class"},
+    {"calculate": "indexof(['matches', 'replaced', 'intended_difference'], datum.class_key)", "as": "class_order"},
+    {
+      "stack": "case_count",
+      "groupby": ["view"],
+      "sort": [{"field": "class_order", "order": "ascending"}],
+      "as": ["stack_start", "stack_end"]
+    },
+    {"calculate": "(datum.stack_start + datum.stack_end) / 2", "as": "stack_center"},
+    {"calculate": "upper(slice(datum.intended_class, 0, 1)) + ' ' + datum.case_count", "as": "segment_label"}
+  ],
+  "encoding": {
+    "y": {
+      "field": "view",
+      "type": "nominal",
+      "sort": ["List", "Detail"],
+      "axis": {"title": null, "labelPadding": 8, "ticks": false, "domain": false}
+    }
+  },
+  "layer": [
+    {
+      "mark": {"type": "bar", "size": 26, "stroke": "white", "strokeWidth": 1},
+      "encoding": {
+        "x": {
+          "field": "stack_start",
+          "type": "quantitative",
+          "axis": {"title": "Planned cases", "tickMinStep": 1, "format": "d"}
+        },
+        "x2": {"field": "stack_end"},
+        "color": {
+          "field": "intended_class",
+          "type": "nominal",
+          "scale": {
+            "domain": ["matches", "replaced", "intended difference"],
+            "range": ["#0072B2", "#F0E442", "#BFBFBF"]
+          },
+          "legend": {
+            "title": "Intended class",
+            "orient": "top",
+            "direction": "horizontal",
+            "labelExpr": "upper(slice(datum.label, 0, 1)) + ': ' + datum.label"
+          }
+        },
+        "tooltip": [
+          {"field": "view", "type": "nominal", "title": "View"},
+          {"field": "intended_class", "type": "nominal", "title": "Intended class"},
+          {"field": "case_count", "type": "quantitative", "title": "Planned cases", "format": "d"},
+          {"field": "total", "type": "quantitative", "title": "View total", "format": "d"}
+        ]
+      }
+    },
+    {
+      "mark": {"type": "text", "fontSize": 13, "fontWeight": "bold", "aria": false},
+      "encoding": {
+        "x": {"field": "stack_center", "type": "quantitative"},
+        "text": {"field": "segment_label", "type": "nominal"},
+        "color": {"condition": {"test": "datum.class_key === 'matches'", "value": "white"}, "value": "#222222"}
+      }
+    }
+  ],
+  "config": {
+    "font": "sans-serif",
+    "view": {"stroke": null},
+    "axis": {"labelFontSize": 12, "titleFontSize": 12, "gridColor": "#BFBFBF", "gridOpacity": 0.45},
+    "legend": {"labelFontSize": 12, "titleFontSize": 12},
+    "title": {"fontSize": 16, "subtitleFontSize": 12, "offset": 10}
+  }
+}

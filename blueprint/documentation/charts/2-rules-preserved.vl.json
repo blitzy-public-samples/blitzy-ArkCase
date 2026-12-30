@@ -1,0 +1,91 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Complaints rules and workflow branches by preservation decision",
+    "subtitle": "Preserved on the left; not preserved on the right",
+    "anchor": "start"
+  },
+  "background": "white",
+  "width": 460,
+  "height": {"step": 34},
+  "padding": 8,
+  "data": {
+    "values": [
+      {"rule_area": "Record defaults", "preserved": 15, "not_preserved": 12, "total": 27},
+      {"rule_area": "Access", "preserved": 14, "not_preserved": 2, "total": 16},
+      {"rule_area": "List and history", "preserved": 38, "not_preserved": 14, "total": 52},
+      {"rule_area": "Documents and calendar", "preserved": 16, "not_preserved": 2, "total": 18},
+      {"rule_area": "Review", "preserved": 7, "not_preserved": 32, "total": 39},
+      {"rule_area": "Closure", "preserved": 64, "not_preserved": 88, "total": 152},
+      {"rule_area": "Channels", "preserved": 55, "not_preserved": 66, "total": 121}
+    ]
+  },
+  "transform": [
+    {"fold": ["preserved", "not_preserved"], "as": ["status", "count"]},
+    {"filter": "datum.count > 0"},
+    {"calculate": "datum.status === 'preserved' ? 'Preserved' : 'Not preserved'", "as": "decision"},
+    {"calculate": "datum.status === 'preserved' ? 0 : 1", "as": "stack_order"},
+    {
+      "stack": "count",
+      "groupby": ["rule_area"],
+      "sort": [{"field": "stack_order", "order": "ascending"}],
+      "as": ["start", "end"]
+    },
+    {"calculate": "(datum.start + datum.end) / 2", "as": "midpoint"}
+  ],
+  "encoding": {
+    "y": {
+      "field": "rule_area",
+      "type": "nominal",
+      "sort": ["Record defaults", "Access", "List and history", "Documents and calendar", "Review", "Closure", "Channels"],
+      "axis": {"title": null, "labelLimit": 170, "labelPadding": 8, "ticks": false, "domain": false}
+    }
+  },
+  "layer": [
+    {
+      "mark": {"type": "bar", "size": 23, "stroke": "white", "strokeWidth": 1},
+      "encoding": {
+        "x": {
+          "field": "start",
+          "type": "quantitative",
+          "axis": {"title": "Rules and workflow branches", "tickMinStep": 1}
+        },
+        "x2": {"field": "end"},
+        "color": {
+          "field": "decision",
+          "type": "nominal",
+          "scale": {"domain": ["Preserved", "Not preserved"], "range": ["#0072B2", "#BFBFBF"]},
+          "legend": {"title": null, "orient": "top", "direction": "horizontal"}
+        },
+        "tooltip": [
+          {"field": "rule_area", "type": "nominal", "title": "Rule area"},
+          {"field": "decision", "type": "nominal", "title": "Decision"},
+          {"field": "count", "type": "quantitative", "title": "Count", "format": ",d"},
+          {"field": "total", "type": "quantitative", "title": "Area total", "format": ",d"}
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "aria": false,
+        "align": {"expr": "datum.status === 'not_preserved' && scale('x', datum.end) - scale('x', datum.start) < 8 * length(format(datum.count, ',d')) + 4 ? 'left' : 'center'"},
+        "dx": {"expr": "datum.status === 'not_preserved' && scale('x', datum.end) - scale('x', datum.start) < 8 * length(format(datum.count, ',d')) + 4 ? scale('x', datum.end) - scale('x', datum.midpoint) + 4 : 0"}
+      },
+      "encoding": {
+        "x": {"field": "midpoint", "type": "quantitative"},
+        "text": {"field": "count", "type": "quantitative", "format": ",d"},
+        "color": {"condition": {"test": "datum.status === 'preserved'", "value": "white"}, "value": "#222222"}
+      }
+    }
+  ],
+  "config": {
+    "font": "sans-serif",
+    "view": {"stroke": null},
+    "axis": {"labelFontSize": 12, "titleFontSize": 12, "gridColor": "#BFBFBF", "gridOpacity": 0.45},
+    "legend": {"labelFontSize": 12},
+    "title": {"fontSize": 16, "subtitleFontSize": 12, "offset": 10}
+  }
+}
