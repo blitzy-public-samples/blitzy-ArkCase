@@ -47,8 +47,8 @@ flowchart TB
         calendar["Private calendar server"]
     end
 
-    workspace -->|List and detail| api
     adapter -.->|OAuth: BL-043 intake| api
+    workspace -->|List and detail| api
     api -->|Read access| access
     api -->|Read methods| service
     service -->|Request support| runtime
